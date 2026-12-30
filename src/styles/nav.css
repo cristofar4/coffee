@@ -35,12 +35,14 @@
 .bar-slot { position: relative; display: block; height: 44px; transition: width 0.5s var(--soft); }
 .bar-more { position: absolute; right: 2px; top: 12px; font-size: 14px; }
 .bar-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
-.bar-cup { min-height: 46px; padding: 0 20px; border-radius: 99px; background: currentColor; font-weight: 600; min-width: 104px; transition: transform 0.45s var(--spring); }
+.bar-cup { min-height: 46px; padding: 0 20px; border-radius: 99px; background: currentColor; font-weight: 600; min-width: 110px; transition: transform 0.45s var(--spring); }   /* as wide as any price up to 99,999, so nothing beside it moves when the price changes */
 .bar-cup > *, .bar-cup { -webkit-text-fill-color: var(--milk); }
 .cup-ghost .bar-cup, .cup-ghost .bar-cup > * { -webkit-text-fill-color: var(--coffee); }
 .bar-cup:active { transform: scale(0.93); }
 .bar-dot { width: 9px; height: 9px; border-radius: 50%; background: #38c07f; animation: pulse 1.6s infinite; }
 @keyframes pulse { 50% { transform: scale(0.6); opacity: 0.6; } }
+@media (max-width: 1109px) { .bar-long { display: none; } }
+@media (max-width: 1023px) { .bar nav a, .bar-live { padding: 0 9px; } }
 
 .floater { position: absolute; left: 0; top: 0; width: 42px; height: 42px; border-radius: 50%; box-shadow: 0 0 0 2.5px var(--milk), 0 3px 8px rgb(0 0 0 / 0.25); will-change: transform; }
 .floater img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }

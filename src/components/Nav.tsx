@@ -72,11 +72,10 @@ export function Nav() {
 
   // What the buttons leave over on this screen is for the drinks.
   useLayoutEffect(() => {
-    if (!phone) { setRoom(Infinity); return }
     const fit = () => {
       const kids = [...(bar.current?.children ?? [])] as HTMLElement[]
       const taken = kids.reduce((w, e) => w + (e.classList.contains('bar-slot') ? 0 : e.offsetWidth + 4), 0)
-      setRoom(document.documentElement.clientWidth - 24 - 12 - 4 - taken)
+      setRoom(document.documentElement.clientWidth - 24 - (phone ? 12 : 34) - 4 - taken)
     }
     fit()
     void document.fonts?.ready.then(fit)
@@ -153,7 +152,7 @@ function Bar({ lines, total, sound, phone, live, slot, more, inner }: BarProps) 
         </>
       )}
       <span className="bar-slot" style={{ width: slot }}>{slot > 0 && more > 0 && <span className="bar-more num">+{more}</span>}</span>
-      {live && <a className="bar-live" href={`#order-${live.toLowerCase()}`}><span className="bar-dot" />{phone ? 'Track' : 'Track my order'}</a>}
+      {live && <a className="bar-live" href={`#order-${live.toLowerCase()}`}><span className="bar-dot" />{phone ? 'Track' : <span>Track<span className="bar-long"> my order</span></span>}</a>}
       {!phone && (
         <button className="bar-icon" onClick={() => { set({ sound: !sound }); if (!sound) sfx.pop(3) }} aria-label={sound ? 'Turn bubble sounds off' : 'Turn bubble sounds on'}>
           <Icon name={sound ? 'sound' : 'mute'} />

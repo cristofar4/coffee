@@ -382,6 +382,42 @@ check('hero: next drink, what’s inside, add', {}, async ({ page, saved }) => {
   assert.equal((await saved()).lines[0].id, 'swirl')
 })
 
+const SIX = ['crumble', 'swirl', 'cloud', 'velvet', 'black', 'latte'].map((id) => line(id, 'm'))
+const ONWAY = { no: 'BNA-421', placed: Date.parse(MORNING + '+01:00'), at: Date.parse(MORNING + '+01:00'), way: 'delivery', when: 'Now', lines: [line('flat', 'm')], sub: 4200, delivery: 1100, total: 5300, pay: 'cash', area: 'surulere', shop: 'yaba', contact: ADA, eta: 28 }
+check('the bar fits any window, with a full cup and an order on its way', { hash: 'menu', on: ['desktop'], seed: { lines: SIX, orders: [ONWAY] } }, async ({ page }) => {
+  for (const width of [860, 980, 1024, 1180]) {
+    await page.setViewportSize({ width, height: 720 })
+    await page.waitForTimeout(1000)
+    const off = await page.evaluate(() => {
+      const glass = document.querySelector('.cup-shell path').getBoundingClientRect(), parts = [...document.querySelectorAll('.cup-base :is(.bar-logo, .bar nav a, .bar-live, .bar-icon, .bar-cup)')]
+      return { parts: parts.length, over: parts.filter((e) => { const r = e.getBoundingClientRect(); return r.left < glass.left + 4 || r.right > glass.right - 4 }).map((e) => e.getAttribute('aria-label') ?? (e.textContent || 'Bloop')) }
+    })
+    assert.deepEqual(off, { parts: 8, over: [] }, `${width}px wide`)
+  }
+})
+
+check('a new drink slides the bar one way, it never hops', { hash: 'menu', on: ['desktop'] }, async ({ page }) => {
+  await page.waitForTimeout(1200)
+  for (const [n, name] of ['Caramel Crumble', 'Slow Swirl'].entries()) {
+    const hopped = await page.evaluate((name) => new Promise((done) => {
+      const parts = [...document.querySelectorAll('.cup-base :is(.bar nav a, .bar-icon)')].map((e) => ({ e, x: e.getBoundingClientRect().left, way: 0 })), out = new Set(), from = performance.now()
+      document.querySelector(`#menu [aria-label="Add ${name} to your cup"]`).click()
+      const look = (now) => {
+        for (const p of parts) {
+          const d = p.e.getBoundingClientRect().left - p.x
+          if (Math.abs(d) < 0.4) continue
+          if (p.way && Math.sign(d) !== p.way) out.add(p.e.getAttribute('aria-label') ?? p.e.textContent)
+          p.way = Math.sign(d); p.x += d
+        }
+        now - from < 1900 ? requestAnimationFrame(look) : done([...out])
+      }
+      requestAnimationFrame(look)
+    }), name)
+    await page.getByRole('button', { name: new RegExp(`^Open your cup, ${n + 1} inside`) }).waitFor()
+    assert.deepEqual(hopped, [], `while ${name} landed`)
+  }
+})
+
 check('hero: nothing lies over the cups and buttons, whatever the window', {}, async ({ page, phone }) => {
   await page.waitForTimeout(1600)
   for (const [width, height] of phone ? [[390, 844], [360, 640]] : [[1440, 900], [1366, 768], [1280, 720], [1100, 720], [900, 700]]) {
