@@ -382,6 +382,19 @@ check('hero: next drink, what’s inside, add', {}, async ({ page, saved }) => {
   assert.equal((await saved()).lines[0].id, 'swirl')
 })
 
+check('hero: nothing lies over the cups and buttons, whatever the window', {}, async ({ page, phone }) => {
+  await page.waitForTimeout(1600)
+  for (const [width, height] of phone ? [[390, 844], [360, 640]] : [[1440, 900], [1366, 768], [1280, 720], [1100, 720], [900, 700]]) {
+    await page.setViewportSize({ width, height })
+    await page.waitForTimeout(1100)   // the cups glide to their new places
+    const covered = await page.evaluate(() => [...document.querySelectorAll('.orbit-ball, .hero-in, .hero-cta .btn')].filter((e) => {
+      const b = e.getBoundingClientRect()
+      return [[0.5, 0.5], [0.16, 0.5], [0.84, 0.5], [0.5, 0.16], [0.5, 0.84]].some(([x, y]) => !e.contains(document.elementFromPoint(b.left + b.width * x, b.top + b.height * y)))
+    }).map((e) => e.getAttribute('aria-label') ?? e.textContent.trim()))
+    assert.deepEqual(covered, [], `${width} × ${height}`)
+  }
+})
+
 check('the film opens and closes', { hash: 'night' }, async ({ page }) => {
   await page.getByRole('button', { name: 'Watch the film' }).click()
   const film = page.getByRole('dialog', { name: 'The Bloop film' })

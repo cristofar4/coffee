@@ -6,6 +6,7 @@
 .hero {
   container-type: size; margin-top: var(--gap); height: calc(100svh - var(--gap) * 2); min-height: 600px; max-height: 1180px;
   color: var(--on); background: radial-gradient(75% 80% at 50% 46%, var(--from), var(--to)); transition: color 0.6s, --from 0.9s, --to 0.9s; --unit: clamp(64px, 15cqmin, 150px);
+  --mid: 50%; --spread: 50%;   /* where the floating bits sit, up and down; Hero.tsx reads these too */
 }
 .hero-back, .hero-front { position: absolute; inset: 0; }
 .hero-back {
@@ -54,7 +55,7 @@
 /* what it is made of */
 .hero-bits { position: absolute; inset: 0; }
 .bit {
-  position: absolute; left: calc(50% + var(--x) * 50%); top: calc(50% + var(--y) * 50%); width: calc(var(--unit) * var(--s)); height: calc(var(--unit) * var(--s)); margin: calc(var(--unit) * var(--s) / -2) 0 0 calc(var(--unit) * var(--s) / -2);
+  position: absolute; left: calc(50% + var(--x) * 50%); top: calc(var(--mid) + var(--y) * var(--spread)); width: calc(var(--unit) * var(--s)); height: calc(var(--unit) * var(--s)); margin: calc(var(--unit) * var(--s) / -2) 0 0 calc(var(--unit) * var(--s) / -2);
   translate: calc(var(--mx) * var(--deep) * 14px) calc(var(--my) * var(--deep) * 10px); will-change: transform;
 }
 .bit img { width: 100%; height: 100%; object-fit: contain; rotate: var(--r); filter: blur(var(--soft-px, 0)); animation: bob 4s ease-in-out infinite alternate; }
@@ -81,8 +82,9 @@
 .hero-in:active { transform: scale(0.94); }
 
 /* the orbit */
-.orbit { --rx: min(20.500cqw, 330px); position: absolute; z-index: 9; left: 50%; bottom: 26px; width: 0; height: 76px; }
-.orbit > svg { position: absolute; left: calc(var(--rx) * -1.150); width: calc(var(--rx) * 2.300); max-width: none; height: 56px; bottom: 36px; overflow: visible; }
+/* The third size keeps the outer cups clear of “See the menu” on laptops. */
+.orbit { --rx: min(20.500cqw, 330px, 54.300cqw - 479px); position: absolute; z-index: 11; left: 50%; bottom: 26px; width: 0; height: 76px; }   /* above the words: their empty corner must not swallow a tap on a cup */
+.orbit > svg { pointer-events: none; position: absolute; left: calc(var(--rx) * -1.150); width: calc(var(--rx) * 2.300); max-width: none; height: 56px; bottom: 36px; overflow: visible; }
 .orbit > svg path { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: 0.5; vector-effect: non-scaling-stroke; }
 .orbit-ball {
   --k: calc(var(--d) * var(--d)); position: absolute; left: -29px; bottom: 9px; width: 58px; height: 58px; border-radius: 50%; background: var(--tint); box-shadow: 0 0 0 3px rgb(255 255 255 / 0.55), 0 6px 18px rgb(0 0 0 / 0.16);
@@ -104,31 +106,50 @@
   .hero[data-world='cloud'] .hero-add { color: #fff; }
   .hero[data-world='cloud'] .hero-in { background: rgb(255 255 255 / 0.6); }
 }
+@media (min-width: 860px) and (max-width: 1239px) {
+  .hero-cta { flex-direction: column; align-items: flex-start; }
+  .hero-name { display: flex; flex-wrap: wrap; column-gap: 11px; }
+  .hero-name span { margin-left: 0; }
+  .hero { --mid: 41%; --spread: 37%; }   /* the words sit higher here, so the crumbs float higher too */
+  .orbit { --rx: min(20.500cqw, 27.200cqw - 85px); }
+  .orbit > svg { -webkit-mask: linear-gradient(90deg, #0000 3%, #000 14% 86%, #0000 97%); mask: linear-gradient(90deg, #0000 3%, #000 14% 86%, #0000 97%); }
+}
+@media (min-width: 860px) and (max-width: 959px) {
+  .orbit-ball { width: 50px; height: 50px; left: -25px; bottom: 11px; }
+  .orbit-ball[data-d='0'] { width: 64px; height: 64px; left: -32px; bottom: 4px; }
+}
 @media (max-width: 859px) {
-  .hero { height: calc(100svh - var(--gap) * 2); min-height: 640px; --unit: clamp(52px, 21cqw, 110px); }
+  /* --deck: how high the row of cups sits. On a short phone the words under it decide, not the screen. --tall: the room left for the drink. */
+  .hero { height: calc(100svh - var(--gap) * 2); min-height: 560px; --unit: clamp(52px, 21cqw, 110px); --mid: 35%; --spread: 28%; --deck: max(36.500cqh - 24px, 222px + 12.800cqw); --tall: min(45cqh, 100cqh - var(--deck) - 120px); }
   .hero-word { top: calc(var(--crest) + 8.500cqh); font-size: calc(94cqw / var(--em)); }
-  .hero-stand { bottom: 41.500cqh; }
-  .hero-drink > img, [data-id='swirl'] .hero-drink > img { height: 45cqh; }
-  [data-id='cloud'] .hero-stand { bottom: 40cqh; }
-  [data-over] .hero-stand { bottom: 44cqh; }
-  [data-over] .hero-drink > img { height: min(36cqh, 82cqw); }
+  .hero-stand { bottom: calc(var(--deck) + 63px); }
+  .hero-drink > img, [data-id='swirl'] .hero-drink > img { height: var(--tall); }
+  [data-id='cloud'] .hero-stand { bottom: calc(var(--deck) + 63px - 1.500cqh); }
+  [data-over] .hero-stand { bottom: calc(var(--deck) + 63px + 2.500cqh); }
+  [data-over] .hero-drink > img { height: min(var(--tall) * 0.8, 82cqw); }
   .hero-front { inset: 0; }
-  .bit { top: calc(35% + var(--y) * 28%); left: calc(50% + var(--x) * 48%); }
-  .hero-arm { top: 1cqh; height: 29cqh; margin-left: -1.500cqh; }
-  .hero-clouds { bottom: 30cqh; height: 24cqh; -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
-  .hero-clouds.back { bottom: 34cqh; height: 30cqh; }
-  .orbit { --rx: 44cqw; bottom: calc(36.500cqh - 24px); height: 60px; }
+  .bit { left: calc(50% + var(--x) * 48%); }
+  .hero-arm { top: calc(100cqh - var(--deck) - 63px - var(--tall) * 1.286); height: calc(var(--tall) * 0.644); margin-left: calc(var(--tall) * -0.033); }   /* the jug keeps its place over the glass */
+  .hero-clouds { bottom: calc(var(--deck) - 29px); height: 24cqh; -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
+  .hero-clouds.back { bottom: calc(var(--deck) + 4px); height: 30cqh; }
+  .orbit { --rx: 44cqw; bottom: var(--deck); height: 60px; }
   .orbit-ball { width: 48px; height: 48px; left: -24px; }
   .orbit-ball[data-d='0'] { width: 62px; height: 62px; left: -31px; bottom: 2px; }
-  .hero-copy { position: absolute; z-index: 10; left: 22px; right: 22px; bottom: 90px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.200cqh; }
+  .hero-copy { position: absolute; z-index: 10; left: 22px; right: 22px; bottom: 90px; display: grid; grid-template-columns: minmax(0, 1fr); gap: min(2.200cqh, 18px); }
   .hero-ticket, .hero-say { position: static; width: auto; }
-  .hero-ticket { grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; }
+  .hero-ticket { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; }
   .hero-note { display: none; }
-  .hero-name { font-size: 18px; }
+  .hero-name { font-size: clamp(15px, 4.800cqw, 18px); white-space: nowrap; }
   .hero-name span { margin-left: 0; display: block; }
-  .hero-in { min-height: 44px; padding: 0 16px 0 12px; font-size: 15px; }
-  .hero-say { gap: 16px; }
-  .hero h1 { font-size: clamp(19px, 5.500cqw, 26px); }
-  .hero-cta .btn { padding: 0 18px; font-size: 15px; }
+  .hero-in { min-height: 44px; padding: 0 14px 0 10px; gap: 7px; font-size: clamp(14px, 4.100cqw, 15px); }
+  .hero-say { grid-template-columns: minmax(0, 1fr); gap: min(1.900cqh, 16px); }
+  .hero h1 { font-size: clamp(16.400px, 5.400cqw, 26px); }
+  .hero-cta { gap: 8px; }
+  .hero-cta .btn { padding: 0 clamp(10px, 8.600cqw - 17px, 18px); gap: 7px; font-size: clamp(14px, 4.100cqw, 15px); }
   .hero-add { flex: 1; min-width: 0; }
+}
+@media (max-width: 343px) {
+  .hero-copy { left: 18px; right: 18px; }
+  .hero-in { padding: 0 14px; }
+  .hero-in .icon, .hero-add .icon { display: none; }
 }

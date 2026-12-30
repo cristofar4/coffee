@@ -151,6 +151,7 @@ export function Hero() {
     const box = root.current.getBoundingClientRect()
     const tall = box.height > box.width
     const d = reduced() ? 0 : 1
+    const css = getComputedStyle(root.current), mid = parseFloat(css.getPropertyValue('--mid')) / 100, spread = parseFloat(css.getPropertyValue('--spread')) / 100
     // Phones have no room at the sides, so the labelled pieces take four fixed corners round the cup.
     const corners = [[-0.62, 0.17], [0.62, 0.17], [0.62, 0.4], [-0.62, 0.4]] as const
     let slot = 0
@@ -159,7 +160,7 @@ export function Hero() {
       const t = b.dataset.at?.split(',').map(Number)
       const c = tall && t ? corners[slot++ % 4]! : null
       const dx = c ? (c[0] - x) * box.width * 0.48 : t ? (t[0]! - x) * box.width * 0.5 : x * box.width * 0.24
-      const dy = c ? (c[1] - 0.35 - y * 0.28) * box.height : t ? (t[1]! - y) * box.height * 0.5 : y * box.height * 0.2
+      const dy = c || t ? ((c ? c[1] : (mid + 0.5 + t![1]! * (spread + 0.5)) / 2) - mid - y * spread) * box.height : y * box.height * 0.2
       gsap.to(b, open ? { x: dx, y: dy, scale: t ? (tall ? 0.95 : 1.2) : 0.8, opacity: t ? 1 : 0.28, duration: d, ease: 'elastic.out(0.8, 0.7)' } : { x: 0, y: 0, scale: 1, opacity: 1, duration: d, ease: 'elastic.out(0.8, 0.7)' })
     })
     gsap.to(part(i, ' .hero-drink'), { scale: open ? 0.78 : 1, duration: d, ease: 'elastic.out(1, 0.6)' })

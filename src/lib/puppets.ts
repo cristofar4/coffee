@@ -448,8 +448,9 @@ export class Theatre {
     const x = this.ctx, c = this.wet
     if (!x || !c) return
     const k = Math.min(2, devicePixelRatio || 1), left = this.c - c.width / k / 2
+    x.setTransform(1, 0, 0, 1, 0, 0)
+    x.clearRect(0, 0, c.width, c.height)   // in real pixels: with the browser zoomed out, k is below 1 and would leave a rim uncleared
     x.setTransform(k, 0, 0, k, 0, 0)
-    x.clearRect(0, 0, c.width, c.height)
     x.translate(-left, 0)
     const surface = this.L.floor + this.g.y.x - this.L.glass * this.g.size.x * (1 - surfaceY(this.mix.level.x)), half = (this.at.glass!.offsetWidth * this.g.size.x) / 2
     // dust in the beam
