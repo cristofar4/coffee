@@ -74,7 +74,7 @@ promo/             the finished promo film
 
 **Fonts** (SIL Open Font License): Bagel Fat One, Geologica, Covered By Your Grace.
 
-**Film**: `promo/bloop-promo.mp4` is the full promo, and the site plays a shorter cut without the contact card. The voice is synthetic (Kokoro, Apache 2.0). The music and every bubble were synthesised for this film, so there is nothing to license.
+**Film**: `promo/bloop-promo.mp4` is the full promo, and the site plays a shorter cut without the contact card. It opens on a delivery rider who pulls up, waves and asks who ordered the coffee; the rider and the toy town were modelled in Blender for this film. Both voices are synthetic (Kokoro, Apache 2.0). The music, the scooter and every bubble were synthesised too, so there is nothing to license.
 
 **Photographs**: all from [Unsplash](https://unsplash.com/license), free to use. Each is listed by its file name, so `https://images.unsplash.com/photo-<id>` opens the original.
 
