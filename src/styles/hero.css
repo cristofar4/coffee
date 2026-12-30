@@ -49,7 +49,7 @@
 /* the hand that pours the milk */
 .hero-arm { position: absolute; left: 50%; top: 6cqh; height: 38cqh; aspect-ratio: 1448 / 952; margin-left: -0.500cqh; transform-origin: 100% 20%; rotate: -5deg; translate: calc(var(--mx) * 34px) calc(var(--my) * 14px); will-change: transform; }
 .hero-arm img { width: 100%; height: 100%; max-width: none; -webkit-mask: linear-gradient(#000 72%, transparent 97%); mask: linear-gradient(#000 72%, transparent 97%); }
-.hero-arm::after { content: ''; position: absolute; left: calc(100% - 2px); width: 80cqw; top: 0.100%; height: 37.300%; background: #070d12; }
+.hero-arm i { position: absolute; left: calc(100% - 1px); top: 0; width: 120cqw; height: 39.076%; background: 0 0 / auto 100% repeat-x; }
 
 /* what it is made of */
 .hero-bits { position: absolute; inset: 0; }

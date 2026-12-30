@@ -35,7 +35,7 @@ export function Night() {
   const [live, setLive] = useState(false)
 
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => setLive(!!e?.isIntersecting), { threshold: 0.2 })
+    const io = new IntersectionObserver((all) => setLive(!!all.at(-1)?.isIntersecting), { threshold: 0.2 })
     io.observe(root.current!)
     return () => io.disconnect()
   }, [])

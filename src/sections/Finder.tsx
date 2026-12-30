@@ -55,7 +55,7 @@ export function Finder() {
       return true
     }
     const move = (e: PointerEvent) => { if (here && !caret()) lookAt(e.clientX, e.clientY) }
-    const io = new IntersectionObserver(([e]) => {
+    const io = new IntersectionObserver((all) => { const e = all.at(-1);
       here = !!e?.isIntersecting
       if (here) blink()
     }, { threshold: 0.3 })

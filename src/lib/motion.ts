@@ -30,7 +30,7 @@ export function useFrame(ref: RefObject<Element | null>, tick: (dt: number, t: n
     let raf = 0
     let last = 0
     const loop = (t: number) => { fn.current(last ? Math.min(0.05, (t - last) / 1000) : 1 / 60, t / 1000); last = t; raf = requestAnimationFrame(loop) }
-    const io = new IntersectionObserver(([e]) => {
+    const io = new IntersectionObserver((all) => { const e = all.at(-1);
       cancelAnimationFrame(raf)
       last = 0
       if (e?.isIntersecting) raf = requestAnimationFrame(loop)

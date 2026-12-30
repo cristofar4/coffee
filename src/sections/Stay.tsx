@@ -48,7 +48,7 @@ export function Stay() {
   const sun = clamp((time - 480) / 750)
 
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { setSeen(true); io.disconnect() } }, { threshold: 0.2 })
+    const io = new IntersectionObserver((all) => { const e = all.at(-1); if (e?.isIntersecting) { setSeen(true); io.disconnect() } }, { threshold: 0.2 })
     io.observe(root.current!)
     return () => io.disconnect()
   }, [])

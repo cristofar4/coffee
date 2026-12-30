@@ -97,8 +97,8 @@ export function Hero() {
     })
     tl.to(B.pic, { scaleX: 1, scaleY: 1, rotation: 0, duration: 1.05, ease: 'elastic.out(1, 0.52)' }, 1.12)
     // a hand comes in to pour the milk, and leaves when the drink does
-    tl.fromTo(part(to, '.hero-front .hero-arm'), { xPercent: 115, rotation: 16 }, { xPercent: 0, rotation: 0, duration: 1.1, ease: 'power3.out' }, 1.25)
-    tl.to(part(from, '.hero-front .hero-arm'), { xPercent: 130, rotation: -14, duration: 0.45, ease: 'power2.in' }, 0)
+    tl.fromTo(part(to, '.hero-front .hero-arm'), { x: box.width * 0.56, rotation: 16 }, { x: 0, rotation: 0, duration: 1.1, ease: 'power3.out' }, 1.2)
+    tl.to(part(from, '.hero-front .hero-arm'), { x: box.width * 0.6, rotation: -14, duration: 0.45, ease: 'power2.in' }, 0)
     set({ world: WORLDS[to]!.id })
   }, [part])
 
@@ -118,7 +118,7 @@ export function Hero() {
 
   // Plays on its own while it is on screen, until someone takes over.
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => { seen.current = !!e?.isIntersecting }, { threshold: 0.45 })
+    const io = new IntersectionObserver((all) => { const e = all.at(-1); seen.current = !!e?.isIntersecting }, { threshold: 0.45 })
     io.observe(root.current!)
     return () => io.disconnect()
   }, [])
@@ -249,7 +249,7 @@ function Front({ w, i, load, onDrag }: { w: World; i: number; load: boolean; onD
           {load && !w.over && w.id !== 'cloud' && <img className="hero-mirror" src={img(w.pic)} alt="" draggable={false} />}
         </div>
       </div>
-      {w.arm && load && <div className="hero-arm" aria-hidden="true"><img src={img('scene/jug')} alt="" draggable={false} /></div>}
+      {w.arm && load && <div className="hero-arm" aria-hidden="true"><img src={img('scene/jug')} alt="" draggable={false} /><i style={{ backgroundImage: `url(${img('scene/sleeve')})` }} /></div>}
       {w.id === 'cloud' && <div className="hero-clouds" style={{ backgroundImage: `url(${img('scene/clouds-low')})` }} />}
       <div className="hero-bits" aria-hidden="true">{w.bits.map((b, k) => (b.front ? bit(b, k) : null))}</div>
     </div>
