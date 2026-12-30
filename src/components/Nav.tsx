@@ -23,12 +23,11 @@ import { Icon } from './Icon'
 import { Wordmark } from './Brand'
 import { CupPanel } from './CupPanel'
 import { MenuPanel } from './MenuPanel'
-import { clearOfWords, LEVEL, LINKS } from './level'
+import { clearOfWords, floats, LEVEL, LINKS, menuLevel, slotWidth, STEP } from './level'
 import '../styles/nav.css'
 
 const WALL = 5
 const THUMB = 42
-const MAX_THUMBS = 5
 interface Thumb { key: string; x: Spring; y: number; vy: number; wet: boolean; el: HTMLElement | null; spin: number }
 
 export function Nav() {
@@ -49,7 +48,11 @@ export function Nav() {
   const engine = useRef<Engine | null>(null)
   const [shown, setShown] = useState<'bar' | 'cup' | 'menu'>('bar')
   const total = subtotal(lines)
-  const floating = lines.slice(-MAX_THUMBS)
+  const live = orders.find((o) => o.way !== 'table' && stage(o, Date.now()).p < 1)
+  const [room, setRoom] = useState(Infinity)
+  const step = phone ? STEP.phone : STEP.wide
+  const shownDrinks = floats(lines.length, room, step)
+  const floating = lines.slice(lines.length - shownDrinks)
 
   // Keep the panel mounted while the glass shrinks back into a bar.
   useEffect(() => {
@@ -65,7 +68,21 @@ export function Nav() {
     return () => { e.stop(); nav.current = null }
   }, [])
   useLayoutEffect(() => { engine.current?.setMode(panel, phone) }, [panel, phone])
-  useLayoutEffect(() => { engine.current?.setCup(lines) }, [lines])
+  useLayoutEffect(() => { engine.current?.setCup(lines, shownDrinks, step) }, [lines, shownDrinks, step])
+
+  // What the buttons leave over on this screen is for the drinks.
+  useLayoutEffect(() => {
+    if (!phone) { setRoom(Infinity); return }
+    const fit = () => {
+      const kids = [...(bar.current?.children ?? [])] as HTMLElement[]
+      const taken = kids.reduce((w, e) => w + (e.classList.contains('bar-slot') ? 0 : e.offsetWidth + 4), 0)
+      setRoom(document.documentElement.clientWidth - 24 - 12 - 4 - taken)
+    }
+    fit()
+    void document.fonts?.ready.then(fit)
+    addEventListener('resize', fit)
+    return () => removeEventListener('resize', fit)
+  }, [phone, total, live?.no, lines.length > 0])
 
   // Escape and clicks outside close the glass; focus goes in and comes back.
   useEffect(() => {
@@ -85,8 +102,7 @@ export function Nav() {
     }
   }, [panel])
 
-  const live = orders.find((o) => o.way !== 'table' && stage(o, Date.now()).p < 1)
-  const props = { lines, total, sound, phone, live: live?.no, slots: floating.length, more: lines.length - floating.length }
+  const props = { lines, total, sound, phone, live: live?.no, slot: slotWidth(shownDrinks, lines.length - shownDrinks, step), more: lines.length - shownDrinks }
 
   return (
     <header className="nav" data-phone={phone || undefined} data-open={panel !== 'bar' || undefined}>
@@ -120,14 +136,14 @@ export function Nav() {
   )
 }
 
-interface BarProps { lines: Line[]; total: number; sound: boolean; phone: boolean; live?: string; slots: number; more: number; inner?: RefObject<HTMLDivElement | null> }
+interface BarProps { lines: Line[]; total: number; sound: boolean; phone: boolean; live?: string; slot: number; more: number; inner?: RefObject<HTMLDivElement | null> }
 
-function Bar({ lines, total, sound, phone, live, slots, more, inner }: BarProps) {
+function Bar({ lines, total, sound, phone, live, slot, more, inner }: BarProps) {
   const n = count(lines)
   return (
     <div className="bar" ref={inner}>
       {phone ? (
-        <button className="bar-btn" onClick={() => set({ panel: 'menu' })} aria-haspopup="dialog"><Icon name="menu" /> Menu</button>
+        <button className="bar-btn" onClick={() => set({ panel: 'menu' })} aria-haspopup="dialog" aria-label="Menu"><Icon name="menu" />{!(live && n > 0) && ' Menu'}</button>
       ) : (
         <>
           <a className="bar-logo" href="#top" onClick={(e) => { e.preventDefault(); go('top') }}><Wordmark /></a>
@@ -136,7 +152,7 @@ function Bar({ lines, total, sound, phone, live, slots, more, inner }: BarProps)
           </nav>
         </>
       )}
-      <span className="bar-slot" style={{ width: slots ? slots * 34 + 16 + (more > 0 ? 26 : 0) : 0 }}>{more > 0 && <span className="bar-more num">+{more}</span>}</span>
+      <span className="bar-slot" style={{ width: slot }}>{slot > 0 && more > 0 && <span className="bar-more num">+{more}</span>}</span>
       {live && <a className="bar-live" href={`#order-${live.toLowerCase()}`}><span className="bar-dot" />{phone ? 'Track' : 'Track my order'}</a>}
       {!phone && (
         <button className="bar-icon" onClick={() => { set({ sound: !sound }); if (!sound) sfx.pop(3) }} aria-label={sound ? 'Turn bubble sounds off' : 'Turn bubble sounds on'}>
@@ -182,6 +198,12 @@ class Engine {
   private phone = false
   private joined = true
   private lines: Line[] = []
+  /** The drinks that fit in the bar, and how far apart they float. */
+  private afloat: Line[] = []
+  private gap = STEP.wide
+  private open = 0
+  private liquid: HTMLElement[] = []
+  private drawn = ''
   private barW = 560
   private raf = 0
   private last = 0
@@ -204,9 +226,9 @@ class Engine {
     on('scroll', () => {
       const dy = scrollY - this.scroll
       this.scroll = scrollY
-      if (!this.quiet) this.water.slosh(clamp(dy, -60, 60) * 0.55)
+      if (!this.quiet && this.mode === 'bar') this.water.slosh(clamp(dy, -60, 60) * 0.55, 48)
     }, { passive: true })
-    on('deviceorientation', (e) => { if (e.gamma != null) this.water.lean = clamp(e.gamma, -35, 35) * 0.22 })
+    // No tilt sensor here on purpose: held upright, a phone reports its sideways lean as noise, and the coffee never lies still.
     const el = els.wrap.current
     if (el) {
       const move = (e: PointerEvent) => {
@@ -221,6 +243,7 @@ class Engine {
       el.addEventListener('focusout', hide)
       this.off.push(() => { el.removeEventListener('pointermove', move); el.removeEventListener('focusin', ring); el.removeEventListener('focusout', hide) })
     }
+    this.liquid = [...(el?.querySelectorAll<HTMLElement>('.cup-chamber > [data-liquid]') ?? [])]
     this.scroll = scrollY
     this.joined = scrollY < 60
     this.measure()
@@ -231,24 +254,27 @@ class Engine {
   stop() { cancelAnimationFrame(this.raf); this.ro.disconnect(); this.off.forEach((f) => f()) }
 
   setMode(mode: 'bar' | 'cup' | 'menu', phone: boolean) {
-    if (mode !== this.mode && !this.quiet) this.water.slosh(mode === 'bar' ? -60 : 90)
+    if (mode !== this.mode && !this.quiet) this.water.slosh(mode === 'bar' ? -40 : 60)
+    if (mode !== this.mode) this.open = 0
     this.mode = mode
     this.phone = phone
     this.settle()
     this.measure()
   }
 
-  setCup(lines: Line[]) {
+  setCup(lines: Line[], shown: number, gap: number) {
     this.lines = lines
+    this.afloat = lines.slice(lines.length - shown)
+    this.gap = gap
     this.settle()
     this.els.wrap.current?.style.setProperty('--liquid', liquidColor(lines))
     this.els.wrap.current?.toggleAttribute('data-full', subtotal(lines) >= SHOP.freeDeliveryAt)
     for (const key of this.thumbs.keys()) if (!lines.some((l) => l.key === key)) this.thumbs.delete(key)
   }
-  /** Exact in the open glass, clear of the words in the bar. */
+  /** Exact in the open cup, clear of the words in the bar and in the menu. */
   private settle() {
     const level = LEVEL.empty + LEVEL.room * fullness(this.lines)
-    this.fill.to = this.mode === 'bar' ? clearOfWords(level) : level
+    this.fill.to = this.mode === 'bar' ? clearOfWords(level) : this.mode === 'menu' ? menuLevel(this.lines.length) : level
     if (this.quiet) this.fill.jump()
   }
 
@@ -276,7 +302,7 @@ class Engine {
     const vw = document.documentElement.clientWidth
     const vh = innerHeight
     if (this.mode === 'bar') {
-      this.w.to = this.phone ? Math.max(this.barW, Math.min(vw - 24, 420)) : Math.min(this.barW, vw - 24)
+      this.w.to = this.phone ? Math.min(Math.max(this.barW, Math.min(vw - 24, 420)), vw - 16) : Math.min(this.barW, vw - 24)
       this.h.to = this.phone ? 62 : 64
       this.r.to = 32
     } else {
@@ -327,7 +353,10 @@ class Engine {
     if (this.joined && pull < 0.02 && waist > w / 2 - 3) waist = w / 2
     const lift = this.lift.step(dt)
     const fill = clamp(this.fill.step(dt), 0, 0.97)
-    if (!this.quiet) this.water.step(dt)
+    // Open, it holds things to read and tap, so it comes to rest and then does not move at all.
+    this.open += dt
+    const rest = this.mode === 'bar' ? 0 : clamp((this.open - 0.25) / 0.5)
+    if (!this.quiet) this.water.step(dt, rest)
 
     const el = wrap.current
     el.style.width = `${w}px`
@@ -346,24 +375,27 @@ class Engine {
     const limit = Math.min(ih * 0.42, 46)
     const surf = (x: number) => {
       const p = x / iw
-      const idle = this.quiet ? 0 : (Math.sin(p * 7.3 + t * 1.25) * 0.8 + Math.sin(p * 13.1 - t * 1.9) * 0.45) * calm
+      const idle = this.quiet ? 0 : (1 - rest) * (Math.sin(p * 7.3 + t * 1.25) * 0.8 + Math.sin(p * 13.1 - t * 1.9) * 0.45) * calm
       return lvl + clamp(this.water.at(p) * calm, -limit, limit) + idle
     }
     let line = ''
     const N = 36
     for (let i = 0; i <= N; i++) line += `${i ? 'L' : 'M'}${((iw * i) / N).toFixed(1)} ${surf((iw * i) / N).toFixed(2)}`
     const clip = `path("${line}L${iw.toFixed(1)} ${(ih + 2).toFixed(1)}L0 ${(ih + 2).toFixed(1)}Z")`
-    for (const c of wrap.current.querySelectorAll<HTMLElement>('.cup-chamber > [data-liquid]')) c.style.clipPath = clip
-    crema.current?.setAttribute('d', line)
+    if (clip !== this.drawn) {
+      this.drawn = clip
+      for (const c of this.liquid) c.style.clipPath = clip
+      crema.current?.setAttribute('d', line)
+    }
 
     // Drinks bob on it.
     const slot = this.els.bar.current?.querySelector('.bar-slot') as HTMLElement | null
     const barLeft = (w - Math.max(this.barW, slot?.parentElement?.offsetWidth ?? 0)) / 2
     let i = 0
-    for (const l of this.lines.slice(-MAX_THUMBS)) {
+    for (const l of this.afloat) {
       const th = this.thumbs.get(l.key)
       if (!th) continue
-      const home = Math.max(0, barLeft) + (slot?.offsetLeft ?? 0) + 8 + THUMB / 2 + i++ * 34 - WALL
+      const home = Math.max(0, barLeft) + (slot?.offsetLeft ?? 0) + 8 + THUMB / 2 + i++ * this.gap - WALL
       if (th.y === -999) {
         const inc = this.incoming
         this.incoming = null
@@ -374,12 +406,12 @@ class Engine {
       th.x.to = home
       const x = th.x.step(dt)
       const half = THUMB / 2
-      const rest = clamp(surf(x) - half * 0.3, 14, ih - half - 1)
-      if (this.quiet) th.y = rest
+      const float = clamp(surf(x) - half * 0.3, 14, ih - half - 1)
+      if (this.quiet) th.y = float
       else {
         // Falls through air, then the water pushes back.
-        const deep = (th.y - rest) / half
-        th.vy += (deep > -0.9 ? -deep * 1150 - th.vy * 7 : 1500) * dt
+        const deep = (th.y - float) / half
+        th.vy += (deep > -0.9 ? -deep * 1150 - th.vy * 10 : 1500) * dt
         th.y = clamp(th.y + th.vy * dt, -60, ih - half + 1)
         if (!th.wet && deep > -0.4) { th.wet = true; this.water.poke(x / iw, clamp(th.vy, 120, 620) * 0.75, 0.05) }
       }

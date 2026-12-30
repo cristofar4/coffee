@@ -13,6 +13,19 @@ export function clearOfWords(level: number) {
     : WORDS.high + ((level - TURN) / (full - TURN)) * (full - WORDS.high)
 }
 
+/** The open menu is all links, so the coffee either covers every one of them or lies under them all. */
+export const menuLevel = (drinks: number) => (drinks ? LEVEL.empty + LEVEL.room : 0.07)
+
+/** Drinks floating in the bar overlap a little more on a phone. */
+export const STEP = { phone: 26, wide: 34 }
+export const slotWidth = (shown: number, more: number, step: number) => (shown ? (shown - 1) * step + 50 + (more > 0 ? 24 : 0) : 0)
+/** How many of them there is room for. The bar never grows past the screen, however much is in the cup. */
+export function floats(drinks: number, room: number, step: number, most = 5) {
+  let n = Math.min(drinks, most)
+  while (n > 0 && slotWidth(n, drinks - n, step) > room) n--
+  return n
+}
+
 export const LINKS = [
   { to: 'menu', name: 'Menu' },
   { to: 'strings', name: 'Build your own' },

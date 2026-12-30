@@ -1,11 +1,12 @@
+/** As far as pushing can tip the surface, in pixels at either edge. */
+const LEAN = 12
+
 /** A row of springs that behaves like the surface of a drink. Heights are in pixels, positions run 0 to 1. */
 export class Water {
   readonly y: Float32Array
   private readonly v: Float32Array
   tilt = 0
   private tv = 0
-  /** Where the surface wants to lean, e.g. when the phone is tipped. */
-  lean = 0
 
   constructor(readonly n = 40, private readonly soft = 1) {
     this.y = new Float32Array(n)
@@ -18,9 +19,15 @@ export class Water {
       this.v[i]! += force * Math.exp(-d * d)
     }
   }
-  slosh(force: number) { this.tv += force }
+  /** Tips it. The further it already leans, the less a push does, so scrolling for a long time adds up to no more than one shove. */
+  slosh(force: number, most = 90) {
+    const left = Math.max(0, 1 - (this.tilt * Math.sign(force)) / LEAN)
+    this.tv = Math.max(-most, Math.min(most, this.tv + force * Math.min(1, left)))
+  }
 
-  step(dt: number) {
+  /** hush 0 settles in about a second. At 1 it lies flat almost at once, for when there is something to read or tap. */
+  step(dt: number, hush = 0) {
+    const drag = 4.2 + 9 * hush, brake = 4.6 + 9 * hush
     let left = Math.min(dt, 0.05)
     while (left > 0) {
       const h = Math.min(left, 1 / 120)
@@ -28,10 +35,10 @@ export class Water {
       const { y, v, n } = this
       for (let i = 0; i < n; i++) {
         const a = y[Math.max(0, i - 1)]! + y[Math.min(n - 1, i + 1)]! - 2 * y[i]!
-        v[i]! += (-70 * this.soft * y[i]! + 1500 * a - 2.4 * v[i]!) * h
+        v[i]! += (-70 * this.soft * y[i]! + 1500 * a - drag * v[i]!) * h
       }
       for (let i = 0; i < n; i++) y[i]! += v[i]! * h
-      this.tv += ((this.lean - this.tilt) * 46 * this.soft - this.tv * 2.1) * h
+      this.tv += (-this.tilt * 46 * this.soft - this.tv * brake) * h
       this.tilt += this.tv * h
     }
   }
@@ -43,7 +50,7 @@ export class Water {
   }
 
   get calm() {
-    if (Math.abs(this.tilt - this.lean) + Math.abs(this.tv) > 0.08) return false
+    if (Math.abs(this.tilt) + Math.abs(this.tv) > 0.08) return false
     for (let i = 0; i < this.n; i++) if (Math.abs(this.y[i]!) + Math.abs(this.v[i]!) > 0.12) return false
     return true
   }

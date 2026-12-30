@@ -16,6 +16,7 @@ const KEY = 'bloop:v1'
 const SCREENS = {
   desktop: { viewport: { width: 1440, height: 900 } },
   phone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
+  small: { viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true },
 }
 /** A Wednesday, mid-morning, unless a check says otherwise. */
 const MORNING = '2027-03-10T10:05:00'
@@ -315,6 +316,38 @@ check('empty checkout still sells', { hash: 'checkout' }, async ({ page }) => {
   await page.getByRole('heading', { name: 'Nearly yours.' }).waitFor()
 })
 
+check('nothing you tap keeps moving, however full the cup', { hash: 'menu', on: ['phone', 'small'], seed: { lines: ['crumble', 'swirl', 'cloud', 'velvet', 'black'].map((id) => line(id, 'm')) } }, async ({ page }) => {
+  // A phone held upright: its tilt sensor reports the sideways lean as noise.
+  await page.evaluate(() => { setInterval(() => dispatchEvent(new DeviceOrientationEvent('deviceorientation', { alpha: 0, beta: 88, gamma: Math.random() * 120 - 60 })), 30) })
+  /** How far each thing travels in a second, with the surface of the coffee as the first of them. */
+  const travel = (sel) => page.evaluate((sel) => new Promise((done) => {
+    const from = performance.now(), seen = new Map()
+    const note = (k, ...v) => { const m = seen.get(k) ?? v.map((n) => [n, n]); v.forEach((n, i) => { m[i][0] = Math.min(m[i][0], n); m[i][1] = Math.max(m[i][1], n) }); seen.set(k, m) }
+    const look = (now) => {
+      const y = document.querySelector('.cup-crema path').getAttribute('d').match(/-?[\d.]+ -?[\d.]+/g).map((s) => +s.split(' ')[1])
+      note('surface', y[0], y[Math.floor(y.length / 2)], y[y.length - 1])
+      for (const e of document.querySelectorAll(sel)) { const r = e.getBoundingClientRect(); if (r.width) note(e.getAttribute('aria-label') ?? e.textContent, r.left, r.top, r.right, r.bottom) }
+      now - from < 1000 ? requestAnimationFrame(look) : done([...seen].map(([k, m]) => [k, Math.max(...m.map(([a, b]) => b - a))]))
+    }
+    requestAnimationFrame(look)
+  }), sel)
+  const still = async (what, sel, surface) => { for (const [k, px] of await travel(sel)) assert.ok(px <= (k === 'surface' ? surface : 0.5), `${what}: ${k} moved ${px.toFixed(1)}px`) }
+
+  await page.getByRole('button', { name: /Open your cup, 5 inside/ }).waitFor()
+  const card = page.getByRole('button', { name: 'Add Flat White to your cup' })
+  await card.click()
+  await page.getByRole('button', { name: /Open your cup, 6 inside/ }).waitFor()
+  for (const [name, r] of await page.locator('.cup-base :is(.bar-btn, .bar-cup)').evaluateAll((l) => l.map((e) => [e.textContent, e.getBoundingClientRect().toJSON()]))) {
+    assert.ok(r.left >= 8 && r.right <= (await page.evaluate(() => innerWidth)) - 8, `“${name}” is ${Math.round(r.left)} to ${Math.round(r.right)}px, off the screen`)
+  }
+  await page.waitForTimeout(1500)
+  await still('the bar', '.cup-base :is(.bar-btn, .bar-cup)', 5)
+  await page.getByRole('button', { name: 'Menu', exact: true }).click()
+  await page.getByRole('dialog', { name: 'Site menu' }).getByRole('link', { name: 'Book a table' }).waitFor()
+  await page.waitForTimeout(900)
+  await still('the open menu', '.cup-base :is(.glass-links a, .glass-links button)', 0.5)
+})
+
 check('phone menu goes where it says', { on: ['phone'] }, async ({ page }) => {
   for (const [name, id] of [['Book a table', 'stay'], ['The Night Shift', 'night'], ['Find us', 'find']]) {
     await page.getByRole('button', { name: 'Menu', exact: true }).click()
@@ -364,7 +397,7 @@ async function go(browser, base, c) {
   try {
     await page.goto(`${base}${c.hash ? `#${c.hash}` : ''}`)
     await page.locator('main section').first().waitFor()
-    await c.run({ page, saved, phone: c.screen === 'phone' })
+    await c.run({ page, saved, phone: c.screen !== 'desktop' })
     const [w, vw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth])
     assert.ok(w <= vw, `the page is ${w}px wide on a ${vw}px screen`)
     assert.deepEqual(noise, [], 'nothing in the console')
