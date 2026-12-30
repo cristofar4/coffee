@@ -1,0 +1,47 @@
+.ways { padding: clamp(80px, 9vw, 150px) var(--page); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); gap: 40px 70px; align-items: center; }
+.ways h2 { font-size: clamp(46px, 6.800vw, 108px); max-width: 5em; }
+.ways-copy > p { margin-top: 24px; font-size: 18px; max-width: 24em; color: var(--ink-2); }
+.ways-copy .ways-open { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--ink); font-weight: 550; margin-top: 20px; }
+.ways-open i { width: 11px; height: 11px; border-radius: 50%; background: #b3aaa6; }
+.ways-open i[data-on] { background: var(--go); box-shadow: 0 0 0 5px #1f7a5726; }
+
+.ways-list { --big: 470px; --row: 72px; --gap2: 10px; position: relative; height: calc(var(--big) + 3 * (var(--row) + var(--gap2)) + 22px); }
+/* the sliver under the stack that says there could be more */
+.ways-list::after { content: ''; position: absolute; left: 21%; right: 21%; bottom: 0; height: 12px; border-radius: 0 0 30px 30px; background: var(--mist); }
+.way { position: absolute; overflow: hidden; isolation: isolate; border-radius: 40px; background: #fff; box-shadow: 0 24px 40px -30px #1e131066; transition: top 0.75s var(--spring), left 0.75s var(--spring), right 0.75s var(--spring), height 0.75s var(--spring), border-radius 0.5s; }
+.way[data-slot='0'] { top: 0; left: 0; right: 0; height: var(--big); }
+.way[data-slot='1'] { top: calc(var(--big) + var(--gap2)); left: 3%; right: 3%; height: var(--row); }
+.way[data-slot='2'] { top: calc(var(--big) + var(--gap2) * 2 + var(--row)); left: 8%; right: 8%; height: var(--row); }
+.way[data-slot='3'] { top: calc(var(--big) + var(--gap2) * 3 + var(--row) * 2); left: 13%; right: 13%; height: var(--row); }
+.way-pic { position: absolute; z-index: -1; left: 10px; top: 10px; width: 52px; height: 52px; border-radius: 40px; overflow: hidden; transition: left 0.75s var(--spring), top 0.75s var(--spring), width 0.75s var(--spring), height 0.75s var(--spring); }
+.way-pic img { width: 100%; height: 100%; object-fit: cover; }
+.way[data-big] .way-pic { left: 0; top: 0; width: 100%; height: 100%; }
+.way-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0006, #0000 30%, #0000 44%, #000c); opacity: 0; transition: opacity 0.5s; }
+.way[data-big] .way-pic::after { opacity: 1; }
+.way-row { position: absolute; inset: 0; width: 100%; padding: 0 12px 0 78px; display: flex; align-items: center; gap: 14px; text-align: left; transition: opacity 0.3s 0.2s; }
+.way-row b { font-weight: 600; font-size: 18px; white-space: nowrap; }
+.way-row span { margin-left: auto; color: var(--ink-2); font-size: 15px; white-space: nowrap; }
+.way-row em { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--milk); display: grid; place-items: center; transition: transform 0.6s var(--spring), background-color 0.2s; }
+.way[data-big] .way-row { opacity: 0; pointer-events: none; transition-delay: 0s; }
+.way-card { position: absolute; inset: 0; color: #fff; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+.way[data-big] .way-card { opacity: 1; pointer-events: auto; transition: opacity 0.45s 0.25s; }
+.way-who { display: flex; align-items: center; gap: 12px; font-size: 16px; }
+.way-who span { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--ink); }
+.way-who b { font-weight: 650; }
+.way-foot p { font-size: 19px; line-height: 1.36; max-width: 21em; margin-bottom: 16px; font-weight: 450; }
+@media (hover: hover) { .way:not([data-big]):hover em { transform: rotate(90deg) scale(1.08); background: var(--ink); color: var(--milk); } }
+
+@media (max-width: 859px) {
+  .ways { grid-template-columns: minmax(0, 1fr); padding: 80px 12px 70px; }
+  .ways-copy { padding: 0 8px; }
+  .ways-list { --big: 420px; --row: 66px; }
+  .way { border-radius: 34px; }
+  .way-pic { width: 46px; height: 46px; }
+  .way-row { padding: 0 9px 0 68px; gap: 8px; }
+  .way-row b { font-size: 16.500px; }
+  .way-row span { font-size: 14px; }
+  .way[data-slot='2'] { left: 6%; right: 6%; }
+  .way[data-slot='3'] { left: 9%; right: 9%; }
+  .way[data-slot='3'] .way-row span { visibility: hidden; width: 0; }
+  .way-foot p { font-size: 17px; }
+}

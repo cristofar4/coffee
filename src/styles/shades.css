@@ -1,0 +1,73 @@
+@property --shade { syntax: '<color>'; inherits: true; initial-value: #bd6e32; }
+@property --soft-shade { syntax: '<color>'; inherits: true; initial-value: #dbe2e2; }
+.shades { --turn: -91deg; --D: min(47vw, 660px); --cup: calc(var(--D) * 0.222); container-type: inline-size; background: radial-gradient(90% 90% at 12% 0%, #f6f9f9, transparent), linear-gradient(120deg, #dfe9ec, var(--soft-shade) 60%, #cfd9dd); transition: --soft-shade 0.8s, --shade 0.6s; display: grid; grid-template-columns: 1.15fr 1fr; column-gap: 30px; }
+.shades-top { grid-column: 1 / -1; padding: clamp(44px, 5vw, 76px) 44px 0; display: flex; align-items: end; justify-content: space-between; gap: 20px 40px; flex-wrap: wrap; }
+.shades-top h2 { font-size: clamp(42px, 5.400cqw, 80px); max-width: 9em; }
+.shades-top p { max-width: 21em; font-size: 18px; color: #45413f; padding-bottom: 6px; }
+
+.table { position: relative; width: var(--D); height: var(--D); justify-self: center; margin: 34px 0 50px; cursor: grab; touch-action: pan-y; border-radius: 50%; user-select: none; }
+.table:active { cursor: grabbing; }
+.table > img { width: 100%; height: 100%; rotate: var(--turn); filter: drop-shadow(0 30px 40px rgb(30 19 16 / 0.28)); }
+/* A real magnifier: the same table, bigger, turning on the same centre. */
+.lens { --L: calc(var(--D) * 0.35); --z: 1.42; position: absolute; width: var(--L); height: var(--L); left: calc(50% + var(--D) * 0.368 - var(--L) / 2); top: calc(50% - var(--L) / 2); border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 9px rgb(255 255 255 / 0.55), 0 0 0 10.500px rgb(255 255 255 / 0.9), 0 26px 50px rgb(30 19 16 / 0.34); backdrop-filter: blur(3px); pointer-events: none; background: #3a261b; }
+.lens::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 30% 22%, #ffffff73, transparent 34%), radial-gradient(circle at 72% 84%, #ffffff2e, transparent 30%); box-shadow: inset 0 0 18px #0003; }
+.lens-in { position: absolute; width: calc(var(--D) * var(--z)); height: calc(var(--D) * var(--z)); left: calc(var(--L) / 2 - var(--D) * var(--z) * 0.868); top: calc(var(--L) / 2 - var(--D) * var(--z) * 0.5); }
+.lens-in img { width: 100%; height: 100%; max-width: none; rotate: var(--turn); }
+
+.shade-cards { position: relative; align-self: center; justify-self: center; width: min(100%, 520px); height: 560px; margin-bottom: 20px; }
+.shade-back { position: absolute; right: 30px; top: 0; width: 170px; height: 330px; border-radius: 44px; background: linear-gradient(#cddbe0, #7f8d92); opacity: 0.8; }
+.shade-disc { position: absolute; right: 6px; bottom: 40px; width: 250px; height: 250px; border-radius: 50%; background: var(--shade); }
+.shade-main { position: absolute; left: 110px; top: 46px; width: 310px; height: 430px; border-radius: 52px; overflow: hidden; box-shadow: 0 0 0 9px rgb(255 255 255 / 0.5), 0 40px 60px -20px rgb(30 19 16 / 0.42); background: linear-gradient(#e8efef, var(--shade)); }
+.shade-main img { width: 100%; height: 100%; object-fit: cover; animation: zoom 0.9s var(--soft); }
+.shade-main img[data-cut] { object-fit: contain; padding: 34px 26px 120px; }
+@keyframes zoom { from { scale: 1.16; opacity: 0; } }
+.shade-text { position: absolute; inset: auto 0 0; padding: 100px 24px 28px 78px; color: #fff; background: linear-gradient(transparent, #1e1310d9 70%); }
+.shade-text h3 { font-size: 38px; }
+.shade-text p { font-size: 15px; line-height: 1.38; margin-top: 8px; min-height: 4.140em; }
+.shade-pill { position: absolute; left: 24px; top: 96px; display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px 14px 16px; border-radius: 99px; background: #232a2e; color: #fff; font-weight: 550; box-shadow: 0 16px 30px rgb(30 19 16 / 0.25); white-space: nowrap; }
+.shade-pill i { width: 20px; height: 20px; border-radius: 50%; background: var(--shade); box-shadow: 0 0 0 2px #ffffff80; }
+.shade-pill .num { opacity: 0.8; font-weight: 450; }
+.shade-chip { position: absolute; left: -14px; bottom: 0; width: 176px; padding: 18px; border-radius: 40px; rotate: -9deg; background: rgb(255 255 255 / 0.42); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: inset 0 0 0 1.5px #ffffffa0, 0 24px 44px -12px rgb(30 19 16 / 0.35); display: grid; gap: 14px; }
+.shade-eye { width: 100%; aspect-ratio: 1.25; border-radius: 28px; overflow: hidden; background: var(--shade); position: relative; }
+.shade-eye i { position: absolute; inset: 0; width: 760px; height: 760px; left: calc(50% - 660px); top: calc(50% - 380px); background-size: 100%; rotate: var(--turn); }
+.shade-dots { display: flex; justify-content: space-between; }
+.shade-dots i { width: 28px; height: 28px; border-radius: 50%; box-shadow: 0 0 0 2px #ffffffb3; transition: background 0.5s; }
+.shade-chip button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; border-radius: 99px; background: #fff; color: var(--ink); font-weight: 600; transition: transform 0.45s var(--spring); }
+.shade-chip button:active { transform: scale(0.92); }
+.shade-add { position: absolute; right: 46px; bottom: 62px; --count: #fff; }
+.shade-add .add { --bg: #fff; --fg: var(--ink); scale: 1.12; }
+
+.chart { grid-column: 1 / -1; display: flex; }
+.chart li { flex: 1; min-width: 0; display: grid; transition: flex-grow 0.7s var(--soft); }
+.chart li[data-on] { flex-grow: 1.7; }
+.chart button { height: 120px; padding: 0 18px 14px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; text-align: left; }
+.chart b { font-weight: 600; white-space: nowrap; }
+.chart span { font-size: 13px; font-variant-numeric: tabular-nums; }
+.chart li > span { height: 48px; padding: 0 18px; display: flex; align-items: center; }
+.chart button:focus-visible { outline-offset: -6px; }
+
+@media (max-width: 1100px) and (min-width: 860px) { .shade-cards { scale: 0.82; transform-origin: 50% 50%; margin: -40px; } .chart b { font-size: 14px; } .chart button, .chart li > span { padding-inline: 10px; } }
+@media (max-width: 859px) {
+  .shades { --D: min(112vw, 560px); display: block; }
+  .shades-top { padding: 48px 24px 0; }
+  .table { justify-self: auto; left: 50%; margin: 26px 0 0 calc(var(--D) / -2); }
+  .shade-text { padding: 90px 16px 24px 88px; }
+  .shade-text h3 { font-size: 32px; }
+  .shade-text p { font-size: 14px; }
+  .lens { --L: calc(var(--D) * 0.33); left: calc(50% - var(--L) / 2); top: calc(50% + var(--D) * 0.368 - var(--L) / 2); }
+  .lens-in { left: calc(var(--L) / 2 - var(--D) * var(--z) * 0.5); top: calc(var(--L) / 2 - var(--D) * var(--z) * 0.868); }
+  .shade-cards { width: 330px; height: 470px; margin: 40px auto 26px; }
+  .shade-main { left: 60px; top: 10px; width: 250px; height: 370px; border-radius: 44px; }
+  .shade-back { right: 0; width: 120px; height: 250px; }
+  .shade-disc { width: 190px; height: 190px; right: -14px; bottom: 60px; }
+  .shade-pill { left: -6px; top: 40px; }
+  .shade-chip { width: 140px; padding: 13px; border-radius: 32px; bottom: 0; left: -8px; gap: 11px; }
+  .shade-eye i { left: calc(50% - 380px); top: calc(50% - 660px); }
+  .shade-dots i { width: 22px; height: 22px; }
+  .shade-add { right: 14px; bottom: 34px; }
+  .chart { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .chart button { height: 88px; padding: 0 10px 10px; width: 100%; }
+  .chart b { white-space: normal; font-size: 13.500px; line-height: 1.15; }
+  .chart li > span { display: none; }
+  .chart li[data-on] button { box-shadow: inset 0 0 0 3px currentColor; }
+}

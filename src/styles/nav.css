@@ -1,0 +1,86 @@
+.nav { position: fixed; inset: 0 0 auto; height: 0; z-index: 100; }
+.nav[data-phone] { inset: auto 0 0; }
+.nav-dim { position: fixed; inset: 0; background: rgb(30 19 16 / 0.34); opacity: 0; pointer-events: none; transition: opacity 0.35s; touch-action: none; }
+.nav[data-open] .nav-dim { opacity: 1; pointer-events: auto; }
+
+.cup { --liquid: #2a140b; --r: 32px; --lift: 0; position: absolute; left: 50%; top: 0; width: 560px; height: 64px; will-change: transform; color: var(--ink); }
+.nav[data-phone] .cup { top: auto; bottom: env(safe-area-inset-bottom, 0px); }
+.cup-shell { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 26px rgb(30 19 16 / calc(var(--lift) * 0.2))); pointer-events: none; }
+.cup-shell path { fill: var(--milk); }
+
+.cup-base { position: absolute; inset: 0; border-radius: var(--r); overflow: hidden; }
+.cup-chamber { position: absolute; inset: 5px; border-radius: calc(var(--r) - 5px); overflow: hidden; pointer-events: none; }
+.liq { position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--liquid) 88%, #fff), var(--liquid) 46%, color-mix(in srgb, var(--liquid) 82%, #000)); transition: background-color 0.8s; }
+.liq-front { opacity: 0.26; }
+.cup-crema { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cup-crema path { fill: none; stroke: #e3bd8f; stroke-width: 1.8; opacity: 0.75; }
+.cup-ghost { position: absolute; inset: 0; color: var(--milk); }
+.cup-ghost-in { position: absolute; inset: -5px; }
+.cup-ring { position: absolute; border-radius: 99px; border: 3px solid var(--hot); opacity: 0; pointer-events: none; }
+.cup-ring[data-on] { opacity: 1; }
+.cup :focus-visible { outline: none; }
+
+/* ---- closed: a bar */
+.bar { position: absolute; left: 50%; top: 0; translate: -50% 0; width: max-content; height: 64px; padding: 0 10px 0 24px; display: flex; align-items: center; gap: 4px; white-space: nowrap; transition: opacity 0.22s 0.12s; font-weight: 550; }
+.nav[data-phone] .bar { height: 62px; min-width: min(420px, 100vw - 24px); padding: 0 8px; justify-content: space-between; }
+.nav[data-open] .bar { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 0.12s, visibility 0s 0.12s; }
+.bar-logo { display: block; padding: 12px 14px 12px 0; }
+.bar-logo .wordmark { width: 74px; }
+.bar nav { display: flex; }
+.bar nav a, .bar-btn, .bar-live { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 13px; border-radius: 99px; }
+.bar-slot { position: relative; display: block; height: 44px; transition: width 0.5s var(--soft); }
+.bar-more { position: absolute; right: 2px; top: 12px; font-size: 14px; }
+.bar-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.bar-cup { min-height: 46px; padding: 0 20px; border-radius: 99px; background: currentColor; font-weight: 600; min-width: 104px; transition: transform 0.45s var(--spring); }
+.bar-cup > *, .bar-cup { -webkit-text-fill-color: var(--milk); }
+.cup-ghost .bar-cup, .cup-ghost .bar-cup > * { -webkit-text-fill-color: var(--coffee); }
+.bar-cup:active { transform: scale(0.93); }
+.bar-dot { width: 9px; height: 9px; border-radius: 50%; background: #38c07f; animation: pulse 1.6s infinite; }
+@keyframes pulse { 50% { transform: scale(0.6); opacity: 0.6; } }
+
+.floater { position: absolute; left: 0; top: 0; width: 42px; height: 42px; border-radius: 50%; box-shadow: 0 0 0 2.5px var(--milk), 0 3px 8px rgb(0 0 0 / 0.25); will-change: transform; }
+.floater img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.floater[data-cut] img { object-fit: contain; padding: 2px; }
+.floater b { position: absolute; right: -5px; top: -4px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; background: var(--hot); color: #fff; font-size: 11.500px; line-height: 19px; text-align: center; }
+.nav[data-open] .cup-thumbs { opacity: 0; }
+.cup-thumbs { position: absolute; inset: 5px; pointer-events: none; transition: opacity 0.2s; }
+
+/* ---- open: a tall glass with measuring marks */
+.glass { position: absolute; left: 50%; bottom: 0; translate: -50% 0; width: var(--panel-w); height: var(--panel-h); padding: 14px 14px 16px; display: flex; flex-direction: column; animation: glass-in 0.35s 0.08s both; }
+.nav:not([data-open]) .glass { opacity: 0; animation: none; transition: opacity 0.12s; pointer-events: none; }
+@keyframes glass-in { from { opacity: 0; } }
+.glass-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 2px 8px 10px; }
+.glass-head h2 { font-size: 34px; }
+.glass-x { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: color-mix(in srgb, currentColor 9%, transparent); transition: transform 0.45s var(--spring); }
+.glass-x:active { transform: scale(0.85); }
+.glass-sound { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 18px 0 14px; margin-left: -6px; border-radius: 99px; background: color-mix(in srgb, currentColor 9%, transparent); font-weight: 550; }
+
+.glass-marks { position: absolute; inset: 0; pointer-events: none; font-size: 11.500px; font-weight: 600; }
+.glass-marks span { position: absolute; right: 5px; padding: 0 9px 3px 0; border-bottom: 2px solid currentColor; opacity: 0.55; line-height: 1.1; min-width: 26px; text-align: right; }
+
+.glass-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 46px 10px 6px; scrollbar-width: none; }
+.glass-list::-webkit-scrollbar { display: none; }
+.glass-row { display: grid; grid-template-columns: 74px 1fr; gap: 14px; padding: 10px 0; }
+.glass-pic { width: 74px; height: 92px; border-radius: 20px; overflow: hidden; }
+.glass-pic img { width: 100%; height: 100%; object-fit: cover; }
+.glass-pic[data-cut] img { object-fit: contain; padding: 5px; }
+.glass-row h3 { font: 600 17px/1.2 var(--text); letter-spacing: 0; padding-top: 3px; }
+.glass-row p { font-size: 13.500px; line-height: 1.35; opacity: 0.75; margin-top: 2px; }
+.glass-act { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; font-weight: 600; }
+.glass-extra button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; padding: 0 16px 0 12px; border-radius: 99px; font-weight: 550; font-size: 15px; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 28%, transparent); }
+.glass-foot { display: grid; gap: 10px; padding: 12px 6px 0; }
+.glass-foot dl { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; }
+.glass-foot dd { font-weight: 600; text-align: right; }
+.glass-foot .btn { min-height: 56px; margin-top: 4px; font-size: 17px; }
+.btn.flip { background: currentColor; -webkit-text-fill-color: var(--milk); }
+.btn.flip .icon { stroke: var(--milk); }
+.cup-ghost .btn.flip { -webkit-text-fill-color: var(--coffee); }
+.cup-ghost .btn.flip .icon { stroke: var(--coffee); }
+.glass-empty { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; padding: 0 56px 60px 12px; }
+.glass-empty .big { font-size: clamp(44px, 13vw, 64px); }
+.glass-links { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 0 12px 26px; font-family: var(--display); font-size: clamp(32px, 9.200vw, 42px); line-height: 1.05; }
+.glass-links a { padding: 7px 0; width: fit-content; }
+
+@media (min-width: 860px) {
+  .glass { bottom: auto; top: 0; }
+}

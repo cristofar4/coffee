@@ -1,0 +1,5 @@
+.film { width: min(1180px, 100vw - 24px); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: none; overflow: visible; }
+.film[open] { animation: sheet-in 0.7s var(--spring); }
+.film::backdrop { background: rgb(20 9 6 / 0.82); }
+.film video { width: 100%; aspect-ratio: 16 / 9; border-radius: clamp(18px, 3vw, 36px); background: #140906; }
+.film-x { position: absolute; right: 0; top: -60px; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--milk); color: var(--ink); }

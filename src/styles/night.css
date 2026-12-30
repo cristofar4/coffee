@@ -1,0 +1,77 @@
+.night { --red: #f0212f; color: #fff4ee; min-height: 820px; height: min(100svh, 940px); background: #0b0504; display: grid; grid-template-columns: 84px minmax(0, 0.86fr) minmax(0, 1fr); align-items: center; box-shadow: inset 0 0 0 1.500px #ffffff38; }
+.night-back { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; filter: blur(26px) saturate(1.3) brightness(0.92); transform: scale(1.14); opacity: 0.85; }
+.night::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #0b0504e6, #0b050466 60%, #2b0c0733), radial-gradient(60% 80% at 76% 60%, #7a1d1040, transparent); }
+.night-beans { position: absolute; inset: 0; z-index: -1; }
+.night-beans img { position: absolute; top: 0; animation: fall linear infinite; animation-play-state: paused; will-change: transform; }
+.night[data-live] .night-beans img { animation-play-state: running; }
+@keyframes fall { from { transform: translateY(-140px) rotate(0); } to { transform: translateY(1080px) rotate(400deg); } }
+
+/* white notch, cut down from the top edge */
+.night-notch { position: absolute; left: 118px; top: 0; height: 58px; padding: 0 26px 0 22px; display: flex; align-items: center; gap: 12px; background: var(--milk); color: var(--ink); border-radius: 0 0 26px 26px; }
+.night-notch::before, .night-notch::after { content: ''; position: absolute; top: 0; width: 26px; height: 26px; background: radial-gradient(circle at 0 100%, transparent 25.500px, var(--milk) 26px); }
+.night-notch::before { right: 100%; }
+.night-notch::after { left: 100%; transform: scaleX(-1); }
+.night-notch span { font-size: 15px; }
+.night-notch b { font-weight: 650; font-size: 18px; margin-left: 4px; }
+
+.night-rail { height: 100%; display: grid; grid-template-rows: 1fr auto 1fr; justify-items: center; padding: 96px 0 40px; }
+.night-line { width: 1.500px; height: 100%; max-height: 170px; align-self: end; background: linear-gradient(transparent, #fff); margin-bottom: 14px; }
+.night-rail button { position: relative; display: grid; place-items: center; width: 48px; height: 44px; }
+.night-rail i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1.500px #fff; transition: background-color 0.3s, scale 0.5s var(--spring); }
+.night-rail button[aria-pressed='true'] i { background: #fff; scale: 1.25; }
+.night-rail button span { position: absolute; left: 44px; font-size: 14px; font-weight: 550; opacity: 0; translate: -8px 0; transition: opacity 0.25s, translate 0.5s var(--spring); pointer-events: none; }
+.night-rail button[aria-pressed='true'] span { opacity: 1; translate: 0; }
+.night-side { writing-mode: vertical-rl; rotate: 180deg; font-size: 14px; opacity: 0.75; margin-top: 20px; align-self: start; }
+
+.night-copy { padding: 60px 20px 20px 34px; }
+.night-say { font-size: clamp(20px, 1.900vw, 27px); line-height: 1.25; max-width: 13em; min-height: 2.500em; display: flex; align-items: end; animation: say 0.7s var(--soft); }
+@keyframes say { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } }
+.night h2 { font-size: clamp(76px, 10vw, 164px); line-height: 0.84; margin: 14px 0 30px -4px; }
+.night-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.night-red { background: var(--red); color: #fff; }
+.night-small { margin-top: 22px; font-size: 14px; color: #ffe3da; opacity: 0.85; }
+
+/* the glass card */
+.night-card { position: relative; align-self: stretch; margin: 86px 44px 44px 10px; border-radius: 40px; padding: 14px; background: #ffffff1f; -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); box-shadow: inset 0 0 0 1.500px #ffffff3d, 0 50px 90px -30px #000; }
+.night-pic { position: absolute; inset: 14px; border-radius: 28px; overflow: hidden; background: #000; }
+.night-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0008, transparent 36%, transparent 70%, #0009); }
+.night-pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 2.600s var(--soft), object-position 2.600s var(--soft); }
+.night-top { position: relative; padding: 20px 22px; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; max-width: 520px; }
+.night-card { container-type: inline-size; }
+.night-top { max-width: none; }
+.night h3 { font: 650 22px/1.2 var(--text); align-self: center; }
+.night-hour { font: 400 40px/1 var(--display); align-self: start; animation: say 0.7s var(--soft); }
+.night-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 0; font-size: 15px; margin-top: -10px; }
+.night-meta > * + *:not(mark)::before { content: ''; display: inline-block; width: 1.500px; height: 12px; background: #fff9; margin: 0 10px -1px; }
+.night-meta mark { margin-left: 12px; padding: 0 8px; border-radius: 7px; background: var(--red); color: #fff; font-weight: 600; }
+.night-top > p:last-child { grid-column: 1 / -1; font-size: 15px; max-width: 17em; margin-top: 6px; }
+.night-acts { position: absolute; left: 32px; right: 32px; bottom: 32px; display: flex; gap: 8px; }
+.night-play, .night-round { height: 52px; border-radius: 99px; background: var(--red); color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; transition: transform 0.5s var(--spring); }
+.night-play { padding: 0 22px 0 16px; }
+.night-round { width: 52px; flex: none; }
+.night-round.last { margin-left: auto; }
+.night-round[aria-pressed='true'] .icon { fill: #fff; }
+:is(.night-play, .night-round):active { transform: scale(0.9); }
+@media (hover: hover) { :is(.night-play, .night-round):hover { transform: scale(1.06); } }
+
+@media (max-width: 859px) {
+  .night { display: block; height: auto; min-height: 0; padding: 92px 20px 20px; }
+  .night-notch { left: 50%; translate: -50% 0; width: max-content; height: 54px; padding: 0 18px 0 14px; }
+  .night-rail { height: auto; display: grid; grid-template: auto / minmax(0, 1fr); justify-items: stretch; padding: 0; }
+  .night-ml { display: none; }
+  .night-hour { font-size: 34px; }
+  .night-line, .night-side { display: none; }
+  .night-rail > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .night-rail button { width: auto; height: 46px; display: flex; gap: 8px; justify-content: center; border-radius: 99px; background: #ffffff14; }
+  .night-rail button[aria-pressed='true'] { background: #ffffff2e; }
+  .night-rail button span, .night-rail button[aria-pressed='true'] span { position: static; opacity: 1; translate: none; }
+  .night-rail i { width: 9px; height: 9px; }
+  .night-copy { padding: 30px 0 26px; }
+  .night-say { min-height: 2.500em; }
+  .night h2 { font-size: clamp(76px, 25vw, 170px); margin: 10px 0 24px -3px; }
+  .night-cta .btn { padding: 0 18px; }
+  .night-card { margin: 0 -10px -10px; height: 540px; border-radius: 34px; padding: 10px; }
+  .night-pic { inset: 10px; border-radius: 26px; }
+  .night-acts { left: 24px; right: 24px; bottom: 24px; }
+  .night-top { padding: 18px; }
+}

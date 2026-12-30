@@ -1,0 +1,18 @@
+.add { position: relative; display: inline-block; width: 136px; height: 46px; flex: none; --bg: var(--ink); --fg: var(--milk); color: var(--fg); }
+.add-goo { position: absolute; inset: -12px; filter: url(#goo); }
+.add-goo i { position: absolute; top: 12px; height: 46px; border-radius: 99px; background: var(--bg); transition: left 0.55s var(--spring), width 0.55s var(--spring), scale 0.4s; }
+.add-goo i:nth-child(1) { left: 62px; width: 86px; }
+.add-goo i:nth-child(2) { left: 70px; width: 70px; }
+.add-goo i:nth-child(3) { left: 62px; width: 86px; }
+.add[data-on] .add-goo i:nth-child(1) { left: 12px; width: 46px; }
+.add[data-on] .add-goo i:nth-child(2) { left: 66px; width: 28px; scale: 0; }
+.add[data-on] .add-goo i:nth-child(3) { left: 102px; width: 46px; }
+.add-one { position: absolute; right: 0; top: 0; width: 86px; height: 46px; font-weight: 600; border-radius: 99px; }
+.add-split { position: absolute; inset: 0; display: grid; grid-template-columns: 46px 1fr 46px; align-items: center; text-align: center; animation: add-in 0.3s 0.1s both; }
+@keyframes add-in { from { opacity: 0; } }
+.add-split b { color: var(--count, var(--ink)); font-weight: 600; }
+.add-split button { display: grid; place-items: center; height: 46px; border-radius: 50%; }
+.add button::after { content: ''; position: absolute; inset: -2px; }
+.add-split button { position: relative; }
+.add:active .add-goo i { scale: 0.94; }
+@media (hover: hover) { .add:not([data-on]):hover .add-goo i:nth-child(1) { left: 56px; width: 92px; } }

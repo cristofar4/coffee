@@ -1,0 +1,51 @@
+.sheet { width: min(980px, 100vw - 28px); max-width: none; max-height: min(720px, 100dvh - 28px); margin: auto; padding: 0; border: 0; border-radius: 42px; background: var(--foam); color: var(--ink); overflow: auto; overscroll-behavior: contain; box-shadow: 0 60px 120px -30px #1e131099; }
+.sheet[open] { animation: sheet-in 0.7s var(--spring); }
+@keyframes sheet-in { from { transform: translateY(80px) scale(0.86); opacity: 0; } }
+.sheet::backdrop { background: rgb(30 19 16 / 0.46); animation: fade 0.3s; }
+@keyframes fade { from { opacity: 0; } }
+.sheet-in { position: relative; display: grid; grid-template-columns: 0.9fr 1fr; min-height: 560px; }
+.sheet-pic { position: relative; overflow: hidden; background: var(--mist); min-height: 260px; }
+.sheet-pic::after { content: ''; position: absolute; inset: 0 -1px 0 70%; background: linear-gradient(90deg, #fff0, #fff); }
+.sheet-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--spring); }
+.sheet-pic[data-cut] { background: radial-gradient(90% 80% at 45% 45%, var(--from), var(--to)); }
+.sheet-pic[data-cut] img { object-fit: contain; padding: 46px 60px 40px 30px; transform-origin: 45% 96%; }
+.sheet-pic[data-cut] img[data-size='s'] { transform: scale(0.84); }
+.sheet-pic[data-cut] img[data-size='l'] { transform: scale(1.09); }
+.sheet-label { position: absolute; left: 44%; top: 78%; translate: -50% 0; padding: 4px 14px; border-radius: 12px; background: #fff; font-weight: 600; rotate: -3deg; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; box-shadow: 0 4px 12px #0003; }
+.sheet-x { position: sticky; z-index: 3; top: 18px; right: 18px; grid-area: 1 / 2; justify-self: end; margin: 18px 18px 0 0; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--milk); transition: transform 0.45s var(--spring); }
+.sheet-x:active { transform: scale(0.85); }
+.sheet-pic { grid-area: 1 / 1; }
+.sheet-body { grid-area: 1 / 2; padding: 40px 34px 30px 30px; display: grid; gap: 18px; align-content: center; }
+.sheet h2 { font-size: clamp(38px, 4.400vw, 58px); padding-right: 46px; }
+.sheet-facts { display: grid; gap: 6px; font-size: 15px; }
+.sheet-facts div { display: grid; grid-template-columns: 82px 1fr; }
+.sheet-facts dt { color: var(--ink-2); }
+.sheet-facts dd { font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.sheet-facts i { width: 18px; height: 18px; border-radius: 50%; }
+.sizes { border: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sizes legend { font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+.sizes label { position: relative; cursor: pointer; }
+.sizes input { position: absolute; opacity: 0; inset: 0; }
+.sizes label > span { height: 128px; padding: 10px 6px 12px; border-radius: 24px; background: var(--milk); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; transition: background-color 0.25s, color 0.25s, transform 0.5s var(--spring); }
+.sizes svg { fill: none; stroke: currentColor; stroke-width: 2.600; margin-bottom: 7px; }
+.sizes b { font-weight: 600; line-height: 1.2; }
+.sizes small { font-size: 12.500px; opacity: 0.75; }
+.sizes input:checked + span { background: var(--ink); color: var(--milk); }
+.sizes input:checked + span svg path { fill: var(--caramel); }
+.sizes input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+.sizes label:active > span { transform: scale(0.94); }
+.sheet .field input { background: var(--milk); }
+.sheet-foot { display: flex; align-items: center; gap: 12px; }
+.sheet-foot .stepper { height: 56px; grid-template-columns: 48px 34px 48px; }
+.sheet-foot .stepper button { height: 56px; }
+.sheet-foot .btn { flex: 1; min-height: 56px; font-size: 17px; }
+@media (max-width: 859px) {
+  .sheet { width: 100vw; max-height: calc(100dvh - 40px); margin: auto 0 0; border-radius: 36px 36px 0 0; }
+  .sheet-in { grid-template-columns: 1fr; }
+  .sheet-pic { height: 270px; }
+  .sheet-pic::after { inset: 60% 0 -1px; background: linear-gradient(#fff0, #fff); }
+  .sheet-pic[data-cut] img { padding: 20px 20px 34px; transform-origin: 50% 96%; }
+  .sheet-label { left: 50%; top: 68%; }
+  .sheet-x { grid-area: 1 / 1; }
+  .sheet-body { grid-area: 2 / 1; padding: 6px 20px calc(22px + env(safe-area-inset-bottom, 0px)); }
+}

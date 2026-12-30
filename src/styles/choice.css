@@ -1,0 +1,27 @@
+:is(.tiles, .chips) { border: 0; padding: 0; min-width: 0; }
+:is(.tiles, .chips) legend { font-size: 14px; font-weight: 500; margin-bottom: 8px; padding: 0; }
+:is(.tiles, .chips) label { position: relative; }
+:is(.tiles, .chips) input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+
+.tiles { --at: #d2693c; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; }
+.tiles legend { grid-column: 1 / -1; }
+.tiles span { display: grid; text-align: center; font-size: 13px; line-height: 1.2; }
+.tiles img { width: 100%; height: 78px; object-fit: cover; border-radius: 20px; margin-bottom: 7px; transition: box-shadow 0.25s, transform 0.5s var(--spring); }
+.tiles b { font-weight: 500; }
+.tiles small { font-size: 13px; color: var(--ink-2); }
+.tiles input:checked + span img { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--at); transform: scale(0.95); }
+.tiles input:checked + span b { font-weight: 650; }
+.tiles input:focus-visible + span img { outline: 3px solid var(--ink); outline-offset: 7px; }
+.tiles label:active img { transform: scale(0.9); }
+
+.chips { --edge: 26px; }
+.chips > div { display: flex; gap: 6px; margin: 0 calc(var(--edge) * -1); padding: 3px var(--edge); overflow-x: auto; scrollbar-width: none; }
+.chips > div::-webkit-scrollbar { display: none; }
+.chips label { flex: none; }
+.chips span { display: grid; min-height: 58px; align-content: center; padding: 0 16px; border-radius: 20px; background: var(--milk); line-height: 1.25; transition: background-color 0.25s, color 0.25s, transform 0.5s var(--spring); }
+.chips b { font-weight: 600; font-size: 15px; white-space: nowrap; }
+.chips small { font-size: 13px; opacity: 0.8; white-space: nowrap; }
+.chips input:checked + span { background: var(--ink); color: var(--milk); }
+.chips input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.chips label:active span { transform: scale(0.94); }
+@media (max-width: 859px) { .chips { --edge: 16px; } .tiles img { height: 66px; border-radius: 17px; } }

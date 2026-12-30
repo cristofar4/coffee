@@ -1,0 +1,28 @@
+.receipt { filter: drop-shadow(0 26px 30px #1e131040) drop-shadow(0 3px 5px #1e131026); }
+.receipt-in {
+  --z: 9px; background: #fffdf9; color: var(--ink); padding: 34px 26px 34px; display: grid; gap: 16px;
+  -webkit-mask: conic-gradient(from -45deg at 50% 100%, #0000 0deg, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(var(--z) * 2) var(--z) repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--z) + 0.5px) no-repeat;
+  mask: conic-gradient(from -45deg at 50% 100%, #0000 0deg, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(var(--z) * 2) var(--z) repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--z) + 0.5px) no-repeat;
+}
+.receipt-top { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 52px; }
+.receipt-top .wordmark { width: 104px; }
+.receipt-who { font: 400 52px/1 var(--marker); color: #2447c9; rotate: -7deg; max-width: 210px; overflow: hidden; text-overflow: clip; white-space: nowrap; padding: 0 6px; }
+.receipt-lines { max-height: 290px; overflow-y: auto; scrollbar-width: thin; border-block: 1.500px dashed #1e131033; padding: 8px 0; }
+.receipt-lines li { display: grid; grid-template-columns: 46px 1fr auto; gap: 12px; align-items: center; padding: 7px 0; }
+.receipt-pic { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; }
+.receipt-pic img { width: 100%; height: 100%; object-fit: cover; }
+.receipt-pic[data-cut] img { object-fit: contain; padding: 3px; }
+.receipt-lines p { line-height: 1.25; min-width: 0; }
+.receipt-lines b { font-weight: 600; font-size: 15.500px; }
+.receipt-lines small { display: block; font-size: 13px; color: var(--ink-2); }
+.receipt-sums { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; font-size: 15px; }
+.receipt-sums dd { text-align: right; font-weight: 550; }
+.receipt-sums .receipt-total { font-size: 27px; font-weight: 650; letter-spacing: -0.03em; line-height: 1.2; margin-top: 6px; }
+.receipt-sums dd.receipt-total { animation: printed 0.5s var(--soft); }
+@keyframes printed { from { opacity: 0.2; transform: translateY(-9px); } }
+.receipt-facts { border-top: 1.500px dashed #1e131033; padding-top: 12px; font-size: 14.500px; display: grid; gap: 5px; }
+.receipt-facts div { display: grid; grid-template-columns: 62px 1fr; }
+.receipt-facts dt { color: var(--ink-2); }
+.receipt-facts dd { font-weight: 550; min-width: 0; overflow-wrap: anywhere; }
+.receipt-code { display: grid; gap: 6px; justify-items: center; font-weight: 600; font-size: 14px; letter-spacing: 0.06em; }
+.receipt-code svg { width: 100%; height: 34px; fill: var(--ink); }

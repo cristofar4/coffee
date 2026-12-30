@@ -1,0 +1,4 @@
+.tide { display: none; position: fixed; inset: 0; z-index: 150; pointer-events: none; }
+.tide svg { width: 100%; height: 100%; }
+.tide path { fill: #e3bd8f; }
+.tide path + path { fill: var(--liquid); }

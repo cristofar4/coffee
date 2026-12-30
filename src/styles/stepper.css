@@ -1,0 +1,6 @@
+.stepper { display: inline-grid; grid-template-columns: 40px 30px 40px; align-items: center; height: 40px; border-radius: 99px; background: color-mix(in srgb, currentColor 9%, transparent); text-align: center; font-weight: 600; }
+.stepper button { position: relative; display: grid; place-items: center; height: 40px; border-radius: 99px; transition: transform 0.45s var(--spring), background-color 0.2s; }
+.stepper button::after { content: ''; position: absolute; inset: -3px; }
+.stepper button:active { transform: translateX(7px) scale(0.9); transition-duration: 0.1s; background: color-mix(in srgb, currentColor 14%, transparent); }
+.stepper button:last-child:active { transform: translateX(-7px) scale(0.9); }
+.stepper button:disabled { opacity: 0.3; }

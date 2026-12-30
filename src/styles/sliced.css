@@ -1,0 +1,110 @@
+/* A tall stretch of scroll with one poster held in it. */
+.sliced { --dark: #2b1230; --tilt: -11.31deg; position: relative; height: 440svh; color: var(--dark); margin-bottom: var(--gap); }
+.sliced-stage { position: sticky; top: var(--gap); height: calc(100svh - var(--gap) * 2); min-height: 460px; margin-bottom: 0; background: #cda4d2; }
+.sliced-sky {
+  position: absolute; z-index: -2; inset: -26% -18%; will-change: transform;
+  background:
+    radial-gradient(56% 44% at 52% 14%, #ea84f3 0%, #ea84f300 100%), radial-gradient(40% 70% at 9% 48%, #67cfca 0%, #67cfca00 100%), radial-gradient(42% 68% at 92% 44%, #ffcd84 0%, #ffcd8400 100%),
+    linear-gradient(#e2a5e8, #cc9dce 58%, #b39dbf);
+}
+/* film grain, like the poster */
+.sliced-stage::after { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0.55; mix-blend-mode: soft-light; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 2.200 -.7'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* The straw: drawn from its dripping end up to its open one. */
+.sliced-straw { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
+.sliced-straw span {
+  position: absolute; left: var(--ax); top: var(--ay); width: var(--len); height: 19px; margin-top: -9.5px; transform-origin: 0 50%; transform: rotate(var(--ang));
+  background: linear-gradient(#fff5, #fff0 34%, #2b123000 58%, #2b12302e), linear-gradient(90deg, #ffb800, #ff4fb6 24%, #8d4dff 62%, #22dcff);
+  clip-path: inset(-120px 100% -120px -20px); transition: clip-path 0.9s cubic-bezier(0.6, 0, 0.2, 1);
+}
+[data-seen] > * > .sliced-straw span { clip-path: inset(-400px 0 -400px -200px); }
+.sliced-straw i { position: absolute; left: 3px; top: 50%; width: 5px; height: 84px; border-radius: 0 0 9px 9px; background: #ffb800; transform-origin: 50% 0; transform: rotate(calc(var(--ang) * -1)) scaleY(0); transition: transform 1.5s 0.8s var(--soft); }
+[data-seen] .sliced-straw i { transform: rotate(calc(var(--ang) * -1)); }
+
+/* Everything in the rig is measured from the middle of the glass. */
+.sliced-rig { --w: min(30.5vw, 50svh); position: absolute; left: 0; top: 0; width: var(--w); height: 0; transform-origin: 0 0; will-change: transform; visibility: hidden; /* until its first frame puts it in place */ }
+.sliced-rig > * { left: 0; top: 0; }
+.sliced-pics { position: absolute; width: 100%; aspect-ratio: 422 / 890; translate: -50% -50%; }
+.sliced-pics img { position: absolute; max-width: none; cursor: pointer; user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: transparent; will-change: transform; }
+.sliced-pics .sliced-whole { pointer-events: none; will-change: opacity; }
+.sliced-floor { position: absolute; width: 118%; height: calc(var(--w) * 0.12); border-radius: 50%; background: radial-gradient(closest-side, #3d1446a8, #3d144640 62%, transparent); }
+.sliced-bit { position: absolute; max-width: none; pointer-events: none; }
+
+.sliced-wire { position: absolute; left: -32%; width: 164%; height: 2px; margin-top: -1px; background: #fff; box-shadow: 0 0 14px 1px #fff; transform: rotate(var(--tilt)); clip-path: inset(-20px 100% -20px 0); }
+/* a gleam down the glass once it has closed up */
+.sliced-shine { position: absolute; pointer-events: none; opacity: 0; background: linear-gradient(calc(90deg + var(--tilt)), transparent 42%, #ffffffb0 50%, transparent 58%) 130% 0 / 300% 100% no-repeat; mask-size: 100% 100%; }
+[data-s='7'][data-shut] .sliced-shine { animation: shine 1s 0.1s cubic-bezier(0.5, 0, 0.3, 1); }
+@keyframes shine { from { background-position: 130% 0; opacity: 1; } to { background-position: -30% 0; opacity: 1; } }
+
+.sliced-tag { position: absolute; z-index: 4; width: 0; height: 0; pointer-events: none; }
+.sliced-tag b { position: absolute; top: -22px; left: -26px; height: 44px; padding: 0 18px; display: grid; place-items: center; border-radius: 99px; background: #fff; color: var(--dark); font-size: 19px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; box-shadow: 0 10px 26px #2b123038; animation: tag 0.7s 0.24s var(--spring) both; }
+.sliced-tag[data-side='l'] b { left: auto; right: -26px; }
+@keyframes tag { from { scale: 0.2; opacity: 0; } 30% { opacity: 1; } }
+
+/* The words: two halves of the same line, cut on the wire's slope. */
+.sliced-says { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
+.sliced-says li { position: absolute; left: var(--page); top: 50%; width: 38%; translate: 0 -52%; }
+.sliced .cut { position: relative; width: min-content; font-size: min(10.6vw, 21svh, 186px); line-height: 0.88; text-wrap: initial; }
+.sliced .cut span { display: block; clip-path: polygon(-20% -30%, 130% -30%, 130% 27.5%, -20% 70.5%); transition: translate 0.34s cubic-bezier(0.5, 0, 0.9, 0.5), opacity 0.24s; }
+.sliced .cut span + span { position: absolute; inset: 0; clip-path: polygon(-20% 70%, 130% 27%, 130% 140%, -20% 140%); }
+.sliced-says p { margin-top: 20px; font-size: 20px; line-height: 1.42; max-width: 21em; transition: opacity 0.2s, translate 0.3s; }
+.sliced-says :is([data-when='next'], [data-when='past']) :is(.cut span, p, .sliced-buy) { opacity: 0; }
+.sliced-says [data-when='next'] .cut span { translate: 26% -4%; }
+.sliced-says [data-when='next'] .cut span + span { translate: -26% 4%; }
+.sliced-says [data-when='past'] .cut span { translate: -26% 4%; }
+.sliced-says [data-when='past'] .cut span + span { translate: 26% -4%; }
+.sliced-says [data-when='next'] :is(p, .sliced-buy) { translate: 0 16px; }
+.sliced-says [data-when='past'] :is(p, .sliced-buy) { translate: 0 -10px; }
+.sliced-says [data-when='on'] { pointer-events: auto; }
+.sliced-says [data-when='on'] .cut span { transition: translate 0.7s 0.13s var(--soft), opacity 0.2s 0.13s; }
+.sliced-says [data-when='on'] :is(p, .sliced-buy) { transition: opacity 0.4s 0.26s, translate 0.7s 0.26s var(--soft); }
+[data-s='1'][data-open] .sliced-says li:first-child .cut span { translate: 3% -7.5%; transition: translate 0.6s var(--spring); }
+[data-s='1'][data-open] .sliced-says li:first-child .cut span + span { translate: -1.5% 6%; }
+
+.sliced-buy { display: flex; align-items: center; gap: 18px; margin-top: 26px; }
+.sliced-buy .btn { background: var(--dark); color: #fff; min-height: 56px; padding: 0 28px; font-size: 17px; }
+.sliced-buy b { font-size: 26px; font-weight: 700; letter-spacing: -0.03em; }
+
+.sliced-list { position: absolute; z-index: 3; right: 30px; top: 50%; translate: 0 -50%; display: grid; justify-items: end; transition: opacity 0.4s; }
+.sliced-list button { display: flex; align-items: center; gap: 14px; min-height: 44px; font-size: 16px; opacity: 0.62; transition: opacity 0.3s; }
+.sliced-list i { width: 14px; height: 3px; border-radius: 3px; background: currentColor; transition: width 0.5s var(--spring); }
+.sliced-list button[aria-current] { opacity: 1; font-weight: 650; }
+.sliced-list button[aria-current] i { width: 34px; }
+@media (hover: hover) { .sliced-list button:hover { opacity: 1; } .sliced-list button:hover i { width: 24px; } }
+
+/* Not enough room for the names beside the drink: just the marks. */
+@media (max-width: 1239px), (max-aspect-ratio: 1/1) {
+  .sliced-list { right: 9px; pointer-events: none; }
+  .sliced-list button { min-height: 0; height: 13px; }
+  .sliced-list span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sliced-list i { width: 7px; }
+  .sliced-list button[aria-current] i { width: 16px; }
+}
+
+/* Upright screens: words on top, the drink under them. */
+@media (max-aspect-ratio: 1/1) {
+  .sliced { height: 420svh; }
+  .sliced-rig { --w: min(76vw, 41svh); }
+  .sliced-says li { top: 26px; width: auto; right: var(--page); translate: none; }
+  .sliced .cut { font-size: min(20vw, 11svh); }
+  .sliced-says p { margin-top: 12px; font-size: 17px; max-width: 22em; }
+  .sliced-buy { margin-top: 16px; gap: 16px; }
+  .sliced-buy .btn { min-height: 52px; padding: 0 24px; font-size: 16px; }
+  .sliced-buy b { font-size: 23px; }
+  .sliced-straw span { height: 13px; margin-top: -6.5px; }
+  .sliced-straw i { width: 4px; height: 58px; }
+  .sliced-tag b { height: 38px; top: -19px; padding: 0 14px; font-size: 16px; }
+  .sliced-list { top: auto; bottom: 30%; translate: none; }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) { .sliced-says li { top: 41%; } .sliced-says p { font-size: 15px; margin-top: 10px; } .sliced-buy { margin-top: 12px; } .sliced-list { display: none; } }
+
+/* No motion: the poster stands still with everything written out beside it. */
+.sliced[data-calm] { height: auto; }
+.sliced[data-calm] .sliced-stage { position: relative; top: auto; height: auto; min-height: min(100svh, 900px); padding: 60px var(--page); }
+.sliced[data-calm] .sliced-list { display: none; }
+.sliced[data-calm] .sliced-says { position: relative; display: grid; gap: 26px; max-width: 46%; pointer-events: auto; }
+.sliced[data-calm] .sliced-says li { position: static; translate: none; width: auto; }
+.sliced[data-calm] .sliced-says li:is(li) :is(.cut span, p, .sliced-buy) { opacity: 1; translate: none; transition: none; }
+.sliced[data-calm] h3.cut { font-size: 30px; width: auto; }
+.sliced[data-calm] .sliced-says p { margin-top: 6px; font-size: 17px; }
+@media (max-aspect-ratio: 1/1) { .sliced[data-calm] .sliced-says { max-width: none; } .sliced[data-calm] .sliced-says li:first-child { margin-bottom: 116vw; } }
