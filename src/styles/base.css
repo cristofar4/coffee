@@ -35,7 +35,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-to
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
-body {
+body { padding-top: env(safe-area-inset-top, 0px);
   background: var(--milk);
   color: var(--ink);
   font: 400 16px/1.5 var(--text);
