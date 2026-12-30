@@ -191,7 +191,7 @@ export function Hero() {
         <div className="hero-say">
           <h1>Order coffee anywhere in Lagos. It lands in about 25 minutes.</h1>
           <div className="hero-cta">
-            <button className="btn hero-add" onClick={() => { const p = part(cur, ' .hero-drink')[0]; pour({ id: drink.id, size: 'm' }, v, p); setPlay(false) }} aria-label={`Add ${drink.name} to your cup`}>
+            <button className="btn hero-add" onClick={() => { const p = part(cur, ' .hero-drink')[0]; pour({ id: drink.id, size: 'm' }, v, p); setPlay(false) }} aria-label={`Add to your cup: ${drink.name}`}>
               <Icon name="plus" /> Add to your cup
             </button>
             <button className="btn ghost" onClick={() => go('menu')}>See the menu</button>

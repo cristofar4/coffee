@@ -23,7 +23,7 @@ import { Icon } from './Icon'
 import { Wordmark } from './Brand'
 import { CupPanel } from './CupPanel'
 import { MenuPanel } from './MenuPanel'
-import { LEVEL, LINKS } from './level'
+import { clearOfWords, LEVEL, LINKS } from './level'
 import '../styles/nav.css'
 
 const WALL = 5
@@ -234,15 +234,21 @@ class Engine {
     if (mode !== this.mode && !this.quiet) this.water.slosh(mode === 'bar' ? -60 : 90)
     this.mode = mode
     this.phone = phone
+    this.settle()
     this.measure()
   }
 
   setCup(lines: Line[]) {
     this.lines = lines
-    this.fill.to = LEVEL.empty + LEVEL.room * fullness(lines)
+    this.settle()
     this.els.wrap.current?.style.setProperty('--liquid', liquidColor(lines))
     this.els.wrap.current?.toggleAttribute('data-full', subtotal(lines) >= SHOP.freeDeliveryAt)
     for (const key of this.thumbs.keys()) if (!lines.some((l) => l.key === key)) this.thumbs.delete(key)
+  }
+  /** Exact in the open glass, clear of the words in the bar. */
+  private settle() {
+    const level = LEVEL.empty + LEVEL.room * fullness(this.lines)
+    this.fill.to = this.mode === 'bar' ? clearOfWords(level) : level
     if (this.quiet) this.fill.jump()
   }
 

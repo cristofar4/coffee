@@ -175,7 +175,7 @@ check('shut for the night: tomorrow’s times', { hash: 'checkout', at: '2027-03
 })
 
 check('build your own: pull a tag, use the docket, sign it', { hash: 'strings' }, async ({ page, saved }) => {
-  const tag = page.getByRole('button', { name: /^Milk cord: Whole milk/ })
+  const tag = page.getByRole('button', { name: /^Whole milk Milk cord/ })
   await page.locator('.stage').scrollIntoViewIfNeeded()
   await page.waitForTimeout(1500)
   const b = await tag.boundingBox()
@@ -184,12 +184,12 @@ check('build your own: pull a tag, use the docket, sign it', { hash: 'strings' }
   await page.mouse.down()
   for (let i = 1; i <= 12; i++) { await page.mouse.move(x, y + i * 9); await page.waitForTimeout(16) }
   await page.mouse.up()
-  await page.getByRole('button', { name: /^Milk cord: Oat milk/ }).waitFor()
+  await page.getByRole('button', { name: /^Oat milk .* Milk cord/ }).waitFor()
   await page.waitForTimeout(700)
-  assert.ok(await page.getByRole('button', { name: /^Milk cord: Oat milk/ }).isVisible(), 'one pull is one change')
-  await page.getByRole('button', { name: /^Shots: Two shots/ }).click()
-  await page.getByRole('button', { name: /^Sweet cord: No sugar/ }).press('ArrowUp')
-  await page.getByRole('button', { name: /^Sweet: Chocolate/ }).waitFor()
+  assert.ok(await page.getByRole('button', { name: /^Oat milk .* Milk cord/ }).isVisible(), 'one pull is one change')
+  await page.getByRole('button', { name: /^Shots Two shots/ }).click()
+  await page.getByRole('button', { name: /^No sugar Sweet cord/ }).press('ArrowUp')
+  await page.getByRole('button', { name: /^Sweet Chocolate/ }).waitFor()
   await page.locator('#strings').getByLabel('Name on the cup').fill('Not Decaf')
   await page.locator('#strings').getByText('₦5,000').waitFor()
   await page.locator('#strings').getByRole('button', { name: 'Add to your cup' }).click()

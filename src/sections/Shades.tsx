@@ -1,7 +1,7 @@
 /** A table of eight coffees you can spin. The lens magnifies whichever cup passes under it. */
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { SHADES, item } from '../data/drinks'
-import { blend, gsap, light, reduced, useMedia } from '../lib/motion'
+import { blend, gsap, ink, reduced, useMedia } from '../lib/motion'
 import { img } from '../lib/img'
 import { look } from '../lib/look'
 import { naira } from '../lib/money'
@@ -123,8 +123,8 @@ export function Shades() {
       <ol className="chart" aria-label="Paint chart">
         {SHADES.map((s, n) => (
           <li key={s.name} data-on={n === i || undefined}>
-            <button onClick={() => pick(n)} aria-pressed={n === i} style={{ background: s.hex, color: light(s.hex) > 0.45 ? '#1e1310' : '#f5f6f4' }}><b>{s.name}</b><span>{s.hex}</span></button>
-            {[0.42, 0.74].map((k) => { const c = blend(s.hex, '#f4f6f6', k); return <span key={k} style={{ background: c, color: light(c) > 0.3 ? '#1e1310' : '#f5f6f4' }}>{c.toUpperCase()}</span> })}
+            <button onClick={() => pick(n)} aria-pressed={n === i} style={{ background: s.hex, color: ink(s.hex) }}><b>{s.name}</b><span>{s.hex}</span></button>
+            {[0.42, 0.74].map((k) => { const c = blend(s.hex, '#f4f6f6', k); return <span key={k} style={{ background: c, color: ink(c) }}>{c.toUpperCase()}</span> })}
           </li>
         ))}
       </ol>

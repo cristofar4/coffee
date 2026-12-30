@@ -67,13 +67,14 @@ src/components/    the navbar, the cup, product and choice panels
 src/sections/      the home page, top to bottom
 src/pages/         checkout and live tracking
 tests/             rules, and real orders in a real browser
+promo/             the finished promo film
 ```
 
 ## Credits
 
 **Fonts** (SIL Open Font License): Bagel Fat One, Geologica, Covered By Your Grace.
 
-**Film**: the voice is synthetic (Kokoro, Apache 2.0). The music and every bubble were synthesised for this film, so there is nothing to license.
+**Film**: `promo/bloop-promo.mp4` is the full promo, and the site plays a shorter cut without the contact card. The voice is synthetic (Kokoro, Apache 2.0). The music and every bubble were synthesised for this film, so there is nothing to license.
 
 **Photographs**: all from [Unsplash](https://unsplash.com/license), free to use. Each is listed by its file name, so `https://images.unsplash.com/photo-<id>` opens the original.
 

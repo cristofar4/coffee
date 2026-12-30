@@ -208,11 +208,12 @@ export function Strings() {
               const on = pickOf(c)
               return (
                 <li key={c.key}>
-                  <button onClick={() => tug(i)} aria-label={`${c.name}: ${on.name}${on.add ? `, ${on.add > 0 ? 'plus' : 'minus'} ${naira(Math.abs(on.add))}` : ''}. Change it.`}>
-                    <span>{c.name}</span>
-                    <b>{on.name}</b>
+                  <button onClick={() => tug(i)}>
+                    <span>{c.name}</span>{' '}
+                    <b>{on.name}</b>{' '}
                     <i aria-hidden="true">{c.list.map((o) => <u key={o.id} data-on={o.id === on.id || undefined} />)}</i>
-                    <em className="num">{on.add ? `${on.add > 0 ? '+' : '−'}${naira(Math.abs(on.add))}` : ''}</em>
+                    <em className="num">{on.add ? `${on.add > 0 ? '+' : '−'}${naira(Math.abs(on.add))}` : ''}</em>{' '}
+                    <span className="sr">Change it.</span>
                   </button>
                 </li>
               )
@@ -242,11 +243,11 @@ export function Strings() {
             <button
               key={c.key} className="tag" ref={(e) => { tags.current[i] = e }} onPointerDown={grab(i)} onClick={() => tug(i)}
               onKeyDown={(e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); tug(i, d) } }}
-              aria-label={`${c.name} cord: ${on.name}. Pull to change.`}
             >
               <Sign k={c.key} b={b} />
-              <b>{on.name}</b>
-              <span className="num">{on.add ? `${on.add > 0 ? '+' : '−'}${naira(Math.abs(on.add))}` : c.name}</span>
+              <b>{on.name}</b>{' '}
+              <span className="num">{on.add ? `${on.add > 0 ? '+' : '−'}${naira(Math.abs(on.add))}` : c.name}</span>{' '}
+              <span className="sr">{on.add ? `${c.name} ` : ''}cord. Pull to change.</span>
             </button>
           )
         })}
