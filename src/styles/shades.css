@@ -23,7 +23,8 @@
 @keyframes zoom { from { scale: 1.16; opacity: 0; } }
 .shade-text { position: absolute; inset: auto 0 0; padding: 100px 24px 28px 78px; color: #fff; background: linear-gradient(transparent, #1e1310d9 70%); }
 .shade-text h3 { font-size: 38px; }
-.shade-text p { font-size: 15px; line-height: 1.38; margin-top: 8px; min-height: 4.140em; }
+.shade-text p { font-size: 15.500px; line-height: 1.38; margin-top: 8px; min-height: 2.760em; }
+.shade-text small { display: block; margin-top: 7px; font-size: 13.500px; color: #ffffffbf; }
 .shade-pill { position: absolute; left: 24px; top: 96px; display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px 14px 16px; border-radius: 99px; background: #232a2e; color: #fff; font-weight: 550; box-shadow: 0 16px 30px rgb(30 19 16 / 0.25); white-space: nowrap; }
 .shade-pill i { width: 20px; height: 20px; border-radius: 50%; background: var(--shade); box-shadow: 0 0 0 2px #ffffff80; }
 .shade-pill .num { opacity: 0.8; font-weight: 450; }
@@ -42,7 +43,7 @@
 .chart li[data-on] { flex-grow: 1.7; }
 .chart button { height: 120px; padding: 0 18px 14px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; text-align: left; }
 .chart b { font-weight: 600; white-space: nowrap; }
-.chart span { font-size: 13px; font-variant-numeric: tabular-nums; }
+.chart span { font-size: 13px; line-height: 1.2; }
 .chart li > span { height: 48px; padding: 0 18px; display: flex; align-items: center; }
 .chart button:focus-visible { outline-offset: -6px; }
 

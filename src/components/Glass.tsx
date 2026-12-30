@@ -1,7 +1,7 @@
-/** The iced coffee photograph, live: stirred, tipped, filled, iced and written on. Used by the customiser and by order tracking. */
+/** The iced coffee photograph, live: stirred, tipped, filled, iced and written on. With floor, it stands on something polished. */
 import { forwardRef, useEffect, useImperativeHandle, useRef, type ReactNode } from 'react'
 import { img } from '../lib/img'
-import { Brew, GLASS, surfaceY, type Pour } from '../lib/brew'
+import { Brew, FLOOR, GLASS, surfaceY, type Pour } from '../lib/brew'
 import { reduced } from '../lib/motion'
 import { Spring } from '../lib/spring'
 import '../styles/vessel.css'
@@ -20,7 +20,7 @@ export interface GlassHandle {
   stir(force?: number): void
 }
 
-export const Glass = forwardRef<GlassHandle, { cubes?: number; label?: string; children?: ReactNode }>(function Glass({ cubes = 0, label, children }, out) {
+export const Glass = forwardRef<GlassHandle, { cubes?: number; label?: string; floor?: boolean; children?: ReactNode }>(function Glass({ cubes = 0, label, floor, children }, out) {
   const root = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const ice = useRef<(HTMLImageElement | null)[]>([])
@@ -66,7 +66,7 @@ export const Glass = forwardRef<GlassHandle, { cubes?: number; label?: string; c
         <img key={i} ref={(e) => { ice.current[i] = e }} className="vessel-ice" src={img(`parts/${CUBES[i]!.p}`)} alt="" draggable={false} style={{ left: `${CUBES[i]!.x * 100}%`, width: `${CUBES[i]!.s * 100}%`, opacity: 0 }} />
       ))}
       <img className="vessel-still" src={img('scene/glass-swirl')} alt="" draggable={false} />
-      <canvas ref={canvas} aria-hidden="true" />
+      <canvas ref={canvas} aria-hidden="true" style={floor ? { height: `${FLOOR * 100}%` } : undefined} />
       {label && <span className="vessel-label" style={{ fontSize: `${Math.min(27, 128 / Math.max(3, label.length))}cqw` }}>{label}</span>}
       {children}
     </div>

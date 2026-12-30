@@ -19,7 +19,7 @@ npm run dev        # http://localhost:5173
 
 - Say where they are and see how long delivery takes and what it costs.
 - Browse the menu, see what is inside each drink, and add it with one tap.
-- Build a drink from nothing by pulling its strings: size, milk, shots, ice, something sweet, and a name written on the glass.
+- Build a drink from nothing: two wooden hands hold the glass and pour in whatever you pull or pick. Size, milk, shots, ice, something sweet, and a name written on the glass.
 - Order for delivery, pickup or a table, now or later, once or every week.
 - Pay by card, transfer or cash (see the note below), then follow the order live.
 - Book a table for up to eight, at four cafés, within opening hours.
@@ -45,7 +45,7 @@ Eleven designs and three videos were joined into one shop.
 | Watch concept video | The hero: a drink that comes apart into what is inside it |
 | Starbucks green, Nike Cloud, teal landing page | Three of the five hero worlds: *crumble*, *cloud*, *black* |
 | Sip & Flow | The *swirl* world, and "Stay a while", where you book a table |
-| Puppet strings and stage curtain | The *velvet* world, and "You pull the strings", where you build a drink |
+| Puppet strings and stage curtain | The *velvet* world, and "You pull the strings", a small theatre where two puppeteer's hands build your drink |
 | UI colour set | "How dark do you take it?", the menu as a paint chart |
 | Binoculars looking through paper | The finder, where two cups of coffee look for you |
 | Profile card | The product cards |
@@ -57,7 +57,7 @@ Eleven designs and three videos were joined into one shop.
 
 ## How it is built
 
-React, TypeScript and Vite, with GSAP for sequences and Lenis for scrolling. No UI kit and no 3D engine: the liquid is a small water simulation on a canvas (`src/lib/water.ts`), the strings are ropes (`src/lib/rope.ts`), and the drinks are photographs, cut out by hand and by script.
+React, TypeScript and Vite, with GSAP for sequences and Lenis for scrolling. No UI kit and no 3D engine: the liquid is a small water simulation on a canvas (`src/lib/water.ts`), the puppet theatre works out every finger, string and drop itself (`src/lib/puppets.ts`), and the drinks are photographs, cut out by hand and by script.
 
 ```
 src/config.ts      the shop's own settings
@@ -98,6 +98,13 @@ promo/             the finished promo film
 | Cherry, strawberry, ice | 1528821128474-27f963b062bf, 1601004890684-d8cbf643f5f2, 1527661591475-527312dd65f5, 1513558161293-cdaf765ed2fd |
 | Leaves, clouds, pink sky | 1501004318641-b39e6451bec6, 1614594975525-e45190c55d0b, 1419833173245-f59e1b93f9ee, 1501630834273-4b5604d2ee31 |
 | Hand and milk jug | 1592663527359-cf6642f54cff |
+| Puppeteer's hands, by Anna Khromova | 1787922279979-1b9fee936790 |
+| Stage curtain, by Rob Laughter | 1514306191717-452ec28c7814 |
+| Milk bottle, by No Revisions | 1576186726115-4d51596775d1 |
+| Coconut, by Tijana Drndarski | 1588413336022-43f5326d33b4 |
+| Portafilter, by Jonathan Carroll | 1605394947004-fc9a5e73a85f |
+| Caramel, by Yulia Khlebnikova | 1568657704598-602700bd9694 |
+| Oats, by Jocelyn Morales | 1598048851887-0263d4f43e73 |
 | Eight cups on a table | 1498804103079-a6351b050096 |
 | Coffee-cup eyes | 1510591509098-f4fdc6d0ff04 |
 | Rider and scooter | 1617347454431-f49d7ff5c3b1 |

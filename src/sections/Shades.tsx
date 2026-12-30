@@ -7,14 +7,12 @@ import { look } from '../lib/look'
 import { naira } from '../lib/money'
 import { sfx } from '../lib/sound'
 import { Add } from '../components/Add'
-import { Icon } from '../components/Icon'
 import '../styles/shades.css'
 
 export function Shades() {
   const wide = useMedia('(min-width: 860px)')
   const spot = wide ? 90 : 180 // where the lens sits on the table
   const [i, setI] = useState(5)
-  const [copied, setCopied] = useState(false)
   const root = useRef<HTMLElement>(null)
   const dial = useRef<HTMLDivElement>(null)
   const rot = useRef({ a: spot - SHADES[5].at })
@@ -28,7 +26,6 @@ export function Shades() {
     const a = rot.current.a + ((((goal - rot.current.a) % 360) + 540) % 360) - 180
     gsap.to(rot.current, { a, duration: quick || reduced() ? 0 : 1.15, ease: 'elastic.out(0.8, 0.75)', onUpdate: paint, overwrite: true })
     setI(n)
-    setCopied(false)
   }, [spot, paint])
   useEffect(() => { turn(i, true) /* the lens moves between phone and desktop */ }, [spot]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -80,16 +77,13 @@ export function Shades() {
     addEventListener('pointercancel', up)
   }
 
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(sh.hex); setCopied(true); sfx.pop(4) } catch { setCopied(false) }
-  }
   const pick = (n: number) => { turn(n); sfx.cord(7 - n) }
 
   return (
     <section className="shades panel clip" id="shades" ref={root} aria-labelledby="shades-t" style={{ '--shade': sh.hex, '--soft-shade': blend(sh.hex, '#e4ecee', 0.72) } as CSSProperties}>
       <div className="shades-top">
         <h2 id="shades-t">How dark do you take it?</h2>
-        <p>Spin the table. Eight cups, from almost milk to NEPA black.</p>
+        <p>Spin the table and stop at the colour you like. Every cup is a drink you can order.</p>
       </div>
 
       <div className="table" ref={dial} onPointerDown={grab} role="slider" tabIndex={0} aria-label="Coffee shade" aria-valuemin={1} aria-valuemax={8} aria-valuenow={i + 1} aria-valuetext={`${sh.name}: ${sh.say}`}
@@ -109,6 +103,7 @@ export function Shades() {
           <div className="shade-text" aria-live="polite">
             <h3>{sh.name}</h3>
             <p>{sh.say}</p>
+            <small>The colour of {sh.like}</small>
           </div>
         </article>
         <span className="shade-pill"><i /> {it.name} <span className="num">{naira(it.price)}</span></span>
@@ -116,15 +111,15 @@ export function Shades() {
         <div className="shade-chip">
           <span className="shade-eye"><i style={{ backgroundImage: `url(${img('scene/table')})` }} /></span>
           <span className="shade-dots">{[-1, 0, 1, 2].map((d) => <i key={d} style={{ background: SHADES[(i + d + 8) % 8]!.hex }} />)}</span>
-          <button onClick={copy} aria-label={`Copy colour ${sh.hex}`}>{copied ? <><Icon name="check" size={16} /> Copied</> : 'Copy'}</button>
+          <button onClick={() => pick((i + 1) % 8)}>{i === 7 ? 'Milkier' : 'Darker'}</button>
         </div>
       </div>
 
       <ol className="chart" aria-label="Paint chart">
         {SHADES.map((s, n) => (
           <li key={s.name} data-on={n === i || undefined}>
-            <button onClick={() => pick(n)} aria-pressed={n === i} style={{ background: s.hex, color: ink(s.hex) }}><b>{s.name}</b><span>{s.hex}</span></button>
-            {[0.42, 0.74].map((k) => { const c = blend(s.hex, '#f4f6f6', k); return <span key={k} style={{ background: c, color: ink(c) }}>{c.toUpperCase()}</span> })}
+            <button onClick={() => pick(n)} aria-pressed={n === i} style={{ background: s.hex, color: ink(s.hex) }}><b>{s.name}</b><span>{s.like}</span></button>
+            <span className="num" style={{ background: blend(s.hex, '#f4f6f6', 0.42), color: ink(blend(s.hex, '#f4f6f6', 0.42)) }}>{item(s.drink).name}</span>
           </li>
         ))}
       </ol>

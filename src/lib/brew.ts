@@ -8,12 +8,14 @@ import { rgb } from './motion'
 /** The picture's own measurements, as shares of its width and height. */
 export const GLASS = { ratio: '422 / 890', rimY: 0.0135, rimX: 0.486, rimRy: 0.0084, top: 0.1427, floor: 0.835 }
 const DRIP = 503 / 1350
+/** On a polished floor the canvas is this much taller than the glass, to hold its reflection. */
+export const FLOOR = 1.16
 
 const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'
 const FRAG = `
 precision highp float;
 uniform vec2 uR;
-uniform float uT,uFlow,uStir,uAmt,uDark,uLevel,uTilt,uWave,uRun;
+uniform float uT,uFlow,uStir,uAmt,uDark,uLevel,uTilt,uWave,uRun,uTall,uLift;
 uniform vec3 uMilk,uSweet;
 uniform sampler2D uA,uB,uM,uD;
 const float TOP=${GLASS.top}, BOT=${GLASS.floor};
@@ -23,7 +25,13 @@ float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}
 float luma(vec3 c){return dot(c,vec3(.299,.587,.114));}
 void main(){
-  vec2 uv=gl_FragCoord.xy/uR; uv.y=1.-uv.y;
+  vec2 uv=gl_FragCoord.xy/uR; uv.y=(1.-uv.y)*uTall;
+  // under the foot, which is at .992 in the photograph: the same glass upside down in the floor, further away the higher it is lifted
+  float lit=1., deep=uv.y-.992;
+  if(uTall>1.&&deep>0.){
+    if(deep<2.*uLift){gl_FragColor=vec4(0.);return;}
+    lit=.52*smoothstep(.15,0.,deep-uLift); uv.y=.992+2.*uLift-deep;
+  }
   float Y=uv.y*890.+60., X=uv.x*422.+530., t=clamp((Y-72.)/728.,0.,1.);
   float U=(X-(741.-2.*t))/(205.-49.*t);
 
@@ -71,7 +79,7 @@ void main(){
   float y2=uv.y/${DRIP.toFixed(4)}, on=k.a*step(y2,.995)*smoothstep(uRun*1.16,uRun*1.16-.10,y2)*smoothstep(0.,.03,uRun);
   vec3 sc=mix(uSweet*.30,uSweet,smoothstep(.0,.52,k.r)); sc=mix(sc,mix(uSweet,vec3(1.,.95,.84),.78),smoothstep(.5,1.,k.r));
   col=mix(col,sc,on); a=mix(a,1.,on*.97);
-  gl_FragColor=vec4(col*a,a);
+  gl_FragColor=vec4(col*a,a)*lit;
 }`
 
 export interface Pour {
@@ -88,6 +96,8 @@ export interface Pour {
   level: number
   tilt: number
   wave: number
+  /** How far off the floor it is, as a share of its height. */
+  lift?: number
 }
 
 /** Where the surface of the liquid sits, as a share of the picture's height. */
@@ -96,7 +106,7 @@ export const surfaceY = (level: number) => GLASS.floor - (GLASS.floor - GLASS.to
 /** The inside of the left wall at that height, as a share of the picture's width. */
 export const wallX = (y: number) => { const t = Math.min(1, Math.max(0, (y * 890 - 12) / 728)); return (6 + 47 * t) / 422 }
 
-const NAMES = ['uR', 'uT', 'uFlow', 'uStir', 'uAmt', 'uDark', 'uLevel', 'uTilt', 'uWave', 'uRun', 'uMilk', 'uSweet', 'uA', 'uB', 'uM', 'uD'] as const
+const NAMES = ['uR', 'uT', 'uFlow', 'uStir', 'uAmt', 'uDark', 'uLevel', 'uTilt', 'uWave', 'uRun', 'uTall', 'uLift', 'uMilk', 'uSweet', 'uA', 'uB', 'uM', 'uD'] as const
 const PICS = ['scene/glass-swirl', 'scene/glass-milky', 'scene/glass-mask', 'scene/glass-drip'] as const
 
 export class Brew {
@@ -147,7 +157,7 @@ export class Brew {
     if (c.width !== w || c.height !== h) { c.width = w; c.height = h; gl.viewport(0, 0, w, h) }
     const col = (n: 'uMilk' | 'uSweet', hex: string) => { const [r, g, b] = rgb(hex); gl.uniform3f(at[n], r / 255, g / 255, b / 255) }
     gl.uniform2f(at.uR, w, h)
-    for (const [n, x] of [['uT', t], ['uFlow', flow], ['uStir', stir], ['uAmt', v.amount], ['uDark', v.dark], ['uLevel', v.level], ['uTilt', v.tilt], ['uWave', v.wave], ['uRun', v.run]] as const) gl.uniform1f(at[n], x)
+    for (const [n, x] of [['uT', t], ['uFlow', flow], ['uStir', stir], ['uAmt', v.amount], ['uDark', v.dark], ['uLevel', v.level], ['uTilt', v.tilt], ['uWave', v.wave], ['uRun', v.run], ['uTall', c.clientHeight / (c.clientWidth * (890 / 422)) > 1.05 ? FLOOR : 1], ['uLift', v.lift ?? 0]] as const) gl.uniform1f(at[n], x)
     col('uMilk', v.milk); col('uSweet', v.sweet)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
   }

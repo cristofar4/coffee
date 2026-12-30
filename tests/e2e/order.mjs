@@ -175,29 +175,44 @@ check('shut for the night: tomorrow’s times', { hash: 'checkout', at: '2027-03
   await page.getByText('Send the same again every Thursday').waitFor()
 })
 
-check('build your own: pull a tag, use the docket, sign it', { hash: 'strings' }, async ({ page, saved }) => {
-  const tag = page.getByRole('button', { name: /^Whole milk Milk cord/ })
+check('build your own: pull a string, pick from the desk, sign it', { hash: 'strings', on: ['desktop', 'phone', 'small'] }, async ({ page, saved }) => {
+  const desk = page.locator('.desk'), tab = (n) => desk.getByRole('tab', { name: n })
   await page.locator('.stage').scrollIntoViewIfNeeded()
+  await page.locator('.stage[data-on]').waitFor()
   await page.waitForTimeout(1500)
-  const b = await tag.boundingBox()
+  const b = await page.locator('.puppet[data-prop=milk]').boundingBox()
   const x = b.x + b.width / 2, y = b.y + b.height / 2
   await page.mouse.move(x, y)
   await page.mouse.down()
   for (let i = 1; i <= 12; i++) { await page.mouse.move(x, y + i * 9); await page.waitForTimeout(16) }
   await page.mouse.up()
-  await page.getByRole('button', { name: /^Oat milk .* Milk cord/ }).waitFor()
-  await page.waitForTimeout(700)
-  assert.ok(await page.getByRole('button', { name: /^Oat milk .* Milk cord/ }).isVisible(), 'one pull is one change')
-  await page.getByRole('button', { name: /^Shots Two shots/ }).click()
-  await page.getByRole('button', { name: /^No sugar Sweet cord/ }).press('ArrowUp')
-  await page.getByRole('button', { name: /^Sweet Chocolate/ }).waitFor()
-  await page.locator('#strings').getByLabel('Name on the cup').fill('Not Decaf')
-  await page.locator('#strings').getByText('₦5,000').waitFor()
-  await page.locator('#strings').getByRole('button', { name: 'Add to your cup' }).click()
+  await tab(/^Milk Oat/).waitFor()
+
+  // While the hands are still pouring, nothing you might tap has moved.
+  const places = () => page.evaluate(() => [...document.querySelectorAll('.desk button, .desk label')].map((e) => { const r = e.getBoundingClientRect(); return [r.x, r.y + scrollY, r.width] }))
+  await page.locator('.stage[data-busy]').waitFor()
+  const was = await places()
+  for (let i = 0; i < 10; i++) { await page.waitForTimeout(50); assert.deepEqual(await places(), was, 'the desk holds still') }
+  assert.ok(await tab(/^Milk Oat/).isVisible(), 'one pull is one change')
+
+  await tab(/^Shots/).click()
+  await desk.getByRole('radio', { name: 'Three shots, ₦1,000 more' }).check()
+  await tab(/^Shots Three/).press('ArrowRight')
+  await tab(/^Ice/).press('ArrowRight')
+  await desk.getByRole('radio', { name: 'Honey, ₦300 more' }).check()
+  await desk.getByRole('radio', { name: 'Honey, ₦300 more' }).press('ArrowRight')
+  await desk.getByRole('radio', { name: 'Caramel, ₦400 more' }).press('ArrowRight')
+  await tab(/^Sweet Chocolate/).waitFor()
+  await desk.getByLabel('Name on the cup').fill('Not Decaf')
+  await desk.getByText('₦5,000').waitFor()
+  await desk.getByRole('button', { name: 'Add to your cup' }).click()
   await page.waitForFunction((k) => JSON.parse(localStorage[k] ?? '{}').lines?.length === 1, KEY)
   const l = (await saved()).lines[0]
   assert.equal(l.label, 'Not Decaf')
   assert.deepEqual([l.build.milk, l.build.shots, l.build.sweet], ['oat', 3, 'chocolate'])
+  await desk.getByRole('button', { name: 'Surprise me' }).click()
+  await tab(/^Milk (Whole|Coconut|None)/).waitFor()
+  assert.equal(await tab(/^Shots Three/).count(), 0, 'a surprise changes everything')
 })
 
 check('finder: by keyboard, unknown, too far', { hash: 'find' }, async ({ page, saved }) => {
