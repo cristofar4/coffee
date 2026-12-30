@@ -2,6 +2,8 @@ import gsap from 'gsap'
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 
 gsap.defaults({ ease: 'power3.out', duration: 0.6 })
+// Not every drink has clouds or an arm, so some targets are meant to be empty.
+gsap.config({ nullTargetWarn: false })
 export { gsap }
 
 const still = typeof matchMedia === 'undefined' ? null : matchMedia('(prefers-reduced-motion: reduce)')

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import { gsap, reduced } from '../lib/motion'
 import { liquidColor } from '../lib/liquid'
-import { land, parse, useHash, type Route } from '../lib/route'
+import { land, parse, useHash, wasAsked, type Route } from '../lib/route'
 import { scrollTo } from '../lib/scroll'
 import { sfx } from '../lib/sound'
 import { get } from '../lib/store'
@@ -22,11 +22,14 @@ export function Tide({ children }: { children: (r: Route) => ReactNode }) {
 
   useEffect(() => {
     if (first.current) { first.current = false; if (hash) requestAnimationFrame(() => land(false)); return }
+    const asked = wasAsked()
     if (same(want, shown)) { land(); return }
     if (shown.page === 'home') home.current = scrollY
     const swap = () => {
       flushSync(() => setShown(want))
+      // A link goes where it says. Back and forward go to where you were.
       if (want.page !== 'home') scrollTo(0, false)
+      else if (!asked && home.current) scrollTo(home.current, false)
       else if (!land(false)) scrollTo(home.current, false)
       document.querySelector<HTMLElement>('[data-page-title]')?.focus({ preventScroll: true })
     }

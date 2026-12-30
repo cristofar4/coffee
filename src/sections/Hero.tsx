@@ -3,6 +3,7 @@
  * next colour comes up from the floor, and the new ingredients fall together into the new drink.
  */
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { flushSync } from 'react-dom'
 import { WORLDS, type World } from '../data/worlds'
 import { item } from '../data/drinks'
 import { naira } from '../lib/money'
@@ -45,8 +46,8 @@ export function Hero() {
     const from = at.current
     if (to === from || !root.current) return
     busy.current?.progress(1)
-    setNear((s) => (s.has(to) ? s : new Set([...s, to])))
-    setOpen(false)
+    // Its pictures have to be on the page before anything can be done with them.
+    flushSync(() => { setNear((s) => (s.has(to) ? s : new Set([...s, to]))); setOpen(false) })
     at.current = to
     const A = { back: part(from, '.hero-back'), pic: part(from, ' .hero-drink'), bits: part(from, ' .bit') }
     const B = { back: part(to, '.hero-back'), pic: part(to, ' .hero-drink'), bits: part(to, ' .bit'), front: part(to, '.hero-front') }
@@ -144,7 +145,8 @@ export function Hero() {
 
   // Take it apart and put it back.
   useEffect(() => {
-    if (!root.current || busy.current) return
+    if (!root.current) return
+    if (busy.current) { if (!open) return; busy.current.progress(1) }
     const i = at.current
     const box = root.current.getBoundingClientRect()
     const tall = box.height > box.width

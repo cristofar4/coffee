@@ -13,8 +13,13 @@ export function parse(hash: string): Route {
 const listen = (f: () => void) => { addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }
 export const useHash = () => useSyncExternalStore(listen, read)
 
+let asked = false
+/** Whether the last move came from a link here, and not from the browser's own back and forward. Reading it resets it. */
+export const wasAsked = () => { const a = asked; asked = false; return a }
+
 export function go(hash: string) {
   if (read() === hash) { land(); return }
+  asked = true
   location.hash = hash
 }
 /** Scrolls to the section named in the address, if there is one. Says whether there was. */

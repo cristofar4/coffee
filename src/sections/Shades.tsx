@@ -124,7 +124,7 @@ export function Shades() {
         {SHADES.map((s, n) => (
           <li key={s.name} data-on={n === i || undefined}>
             <button onClick={() => pick(n)} aria-pressed={n === i} style={{ background: s.hex, color: light(s.hex) > 0.45 ? '#1e1310' : '#f5f6f4' }}><b>{s.name}</b><span>{s.hex}</span></button>
-            {[0.42, 0.74].map((k) => { const c = blend(s.hex, '#f4f6f6', k); return <span key={k} style={{ background: c, color: light(c) > 0.45 ? '#1e1310b0' : '#f5f6f4' }}>{c.toUpperCase()}</span> })}
+            {[0.42, 0.74].map((k) => { const c = blend(s.hex, '#f4f6f6', k); return <span key={k} style={{ background: c, color: light(c) > 0.3 ? '#1e1310' : '#f5f6f4' }}>{c.toUpperCase()}</span> })}
           </li>
         ))}
       </ol>

@@ -19,19 +19,20 @@
 .track-glass li[aria-current]::before { animation: mark 1.400s ease-in-out infinite; }
 @keyframes mark { 50% { width: 5cqw; } }
 
-.track-road { position: absolute; z-index: 1; left: 0; right: 0; bottom: 44px; height: 150px; }
-.track-line { position: absolute; left: 64px; right: 64px; bottom: 34px; height: 3px; background: linear-gradient(90deg, currentColor 58%, transparent 0) 0 0 / 22px 3px; opacity: 0.5; }
+/* no z-index of its own: the road runs behind the glass, and the rider in front of it */
+.track-road { position: absolute; left: 0; right: 0; bottom: 44px; height: 150px; }
+.track-line { position: absolute; z-index: 1; left: 64px; right: 64px; bottom: 34px; height: 3px; background: linear-gradient(90deg, currentColor 58%, transparent 0) 0 0 / 22px 3px; opacity: 0.5; }
 .track-line.gone { opacity: 1; background: currentColor; clip-path: inset(0 calc(100% - var(--ride) * 100%) 0 0); transition: clip-path 1s linear; }
-.track-end { position: absolute; bottom: 0; font-weight: 600; font-size: 15px; }
+.track-end { position: absolute; z-index: 1; bottom: 0; font-weight: 600; font-size: 15px; }
 .track-end::before { content: ''; position: absolute; top: -21px; width: 17px; height: 17px; border-radius: 50%; background: var(--to); box-shadow: inset 0 0 0 3px var(--on); }
 .track-end.a { left: 64px; }
 .track-end.b { right: 64px; }
 .track-end.b::before { right: 0; background: var(--on); }
-.track-road img { position: absolute; bottom: 32px; height: 134px; width: auto; max-width: none; left: calc(20px + var(--ride) * (100% - 230px)); transition: left 1s linear; filter: drop-shadow(0 10px 8px #0005); }
+.track-road img { position: absolute; z-index: 4; bottom: 32px; height: 134px; width: auto; max-width: none; left: calc(20px + var(--ride) * (100% - 230px)); transition: left 1s linear; filter: drop-shadow(0 10px 8px #0005); }
 .track-road img[data-on] { animation: ride 0.36s ease-in-out infinite alternate; }
 @keyframes ride { to { translate: 0 -2.500px; rotate: -0.500deg; } }
 
-.track-ticket { position: relative; z-index: 3; rotate: 1.500deg; padding: 90px 0 120px; }
+.track-ticket { position: relative; z-index: 3; rotate: 1.500deg; padding: 90px 0 200px; }
 .track-ticket button { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .track-ticket .receipt { animation: swing-in 1s var(--spring); transform-origin: 50% 0; }
 @keyframes swing-in { from { transform: translateY(-60px) rotate(-6deg); opacity: 0; } }
@@ -42,7 +43,7 @@
 @media (min-width: 860px) and (max-width: 1240px) {
   .track { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 0 30px; }
   .track-copy { grid-area: 1 / 1; padding-bottom: 20px; align-self: end; }
-  .track-ticket { grid-area: 1 / 2 / 3 / 3; }
+  .track-ticket { grid-area: 1 / 2 / 3 / 3; align-self: start; }
   .track-glass { grid-area: 2 / 1; justify-self: start; margin-bottom: 80px; }
   .track-glass .vessel { height: 420px; }
   .track-road { bottom: 24px; }

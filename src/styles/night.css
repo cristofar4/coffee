@@ -74,4 +74,6 @@
   .night-pic { inset: 10px; border-radius: 26px; }
   .night-acts { left: 24px; right: 24px; bottom: 24px; }
   .night-top { padding: 18px; }
+  .night-hour { font-size: 27px; }
+  .night-meta { margin-top: -2px; }
 }

@@ -11,7 +11,9 @@
 .cup-base { position: absolute; inset: 0; border-radius: var(--r); overflow: hidden; }
 .cup-chamber { position: absolute; inset: 5px; border-radius: calc(var(--r) - 5px); overflow: hidden; pointer-events: none; }
 .liq { position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--liquid) 88%, #fff), var(--liquid) 46%, color-mix(in srgb, var(--liquid) 82%, #000)); transition: background-color 0.8s; }
-.liq-front { opacity: 0.26; }
+.liq-front { opacity: 0.26; transition: opacity 0.4s; }
+/* Open, it holds things you have to read, so the coffee goes behind them. */
+.cup:not([data-mode='bar']) .liq-front { opacity: 0.05; }
 .cup-crema { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .cup-crema path { fill: none; stroke: #e3bd8f; stroke-width: 1.8; opacity: 0.75; }
 .cup-ghost { position: absolute; inset: 0; color: var(--milk); }

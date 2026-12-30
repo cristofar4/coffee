@@ -13,7 +13,8 @@ export function holdScroll(on: boolean) { on ? lenis?.stop() : lenis?.start() }
 
 export function scrollTo(to: number | HTMLElement, smooth = true) {
   const calm = !smooth || reduced()
-  if (lenis) { lenis.scrollTo(to, { immediate: calm, force: true, duration: 1.15 }); return }
+  // It measures the page a moment after it changes, which is too late when a short page has just become a long one.
+  if (lenis) { lenis.resize(); lenis.scrollTo(to, { immediate: calm, force: true, duration: 1.15 }); return }
   if (typeof to === 'number') window.scrollTo({ top: to, behavior: calm ? 'instant' : 'smooth' })
   else to.scrollIntoView({ behavior: calm ? 'instant' : 'smooth', block: 'start' })
 }

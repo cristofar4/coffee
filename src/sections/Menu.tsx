@@ -103,7 +103,7 @@ function Card({ m, wide, saved }: { m: Item; wide: boolean; saved: boolean }) {
           <dl>
             <div><dd className="num">{naira(m.price)}</dd><dt>{m.kind === 'bite' ? 'each' : 'regular'}</dt></div>
             <div><dd className="num">{m.ready} min</dd><dt>ready in</dt></div>
-            {m.kind !== 'bite' && <div className="card-kick"><dd aria-label={`${m.strength} out of 5`}>{[1, 2, 3, 4, 5].map((n) => <i key={n} data-on={n <= m.strength || undefined} />)}</dd><dt>strength</dt></div>}
+            {m.kind !== 'bite' && <div className="card-kick"><dd><span className="sr">{m.strength} out of 5</span>{[1, 2, 3, 4, 5].map((n) => <i key={n} data-on={n <= m.strength || undefined} />)}</dd><dt>strength</dt></div>}
           </dl>
           <Add line={line} name={m.name} from={() => pic.current} />
         </div>
