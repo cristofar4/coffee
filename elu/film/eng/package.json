@@ -1,1 +1,0 @@
-{ "name": "elu-film", "private": true, "type": "module", "dependencies": { "opentype.js": "^2.0.2", "three": "^0.188.0" } }

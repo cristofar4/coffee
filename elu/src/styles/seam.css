@@ -1,7 +1,0 @@
-.seam { --p: 0; position: relative; height: 22px; margin-inline: var(--pad); z-index: 3; container-type: inline-size; }
-.seam[data-back='true'] { scale: -1 1; }
-.seam i { position: absolute; left: 0; right: 0; top: 9px; height: 4px; }
-.seam__holes { background: radial-gradient(circle at 2px 2px, var(--lo) 1.6px, transparent 2px) 0 0 / 22px 4px, radial-gradient(circle at 2px 2px, var(--lo) 1.6px, transparent 2px) 15px 0 / 22px 4px; opacity: .8; }
-.seam__thread { background: repeating-linear-gradient(90deg, var(--stitch) 0 17px, transparent 17px 22px); border-radius: 4px; clip-path: inset(-4px calc(100% - var(--p) * 100%) -4px 0); filter: drop-shadow(0 2px 1px rgb(10 14 40 / .25)); }
-.seam__needle { position: absolute; top: 0; left: 0; translate: calc(var(--p) * (100cqw - 76px)) 0; rotate: 180deg; fill: color-mix(in oklab, #dfe6ff var(--n), #6b7689); filter: drop-shadow(0 -3px 2px rgb(10 14 40 / .28)); transition: opacity .4s; }
-.seam__eye { stroke: var(--ground); stroke-width: 2.2; stroke-linecap: round; }

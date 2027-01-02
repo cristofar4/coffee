@@ -1,6 +1,0 @@
-.rail { padding-bottom: clamp(40px, 5vw, 80px); }
-.rail__end { display: flex; align-items: center; gap: 24px; } .rail__end .lead { max-width: 34ch; } .rail__btns { display: flex; gap: 8px; }
-.rail__row { display: flex; gap: clamp(22px, 2.2vw, 34px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 22px max(var(--pad), calc((100vw - 1680px) / 2 + var(--pad))) 52px; scroll-padding-inline: max(var(--pad), calc((100vw - 1680px) / 2 + var(--pad))); }
-.rail__row::-webkit-scrollbar { display: none; }
-.rail__row > li { flex: none; width: clamp(292px, 25.500vw, 392px); scroll-snap-align: start; }
-@media (max-width: 700px) { .rail__btns { display: none; } .rail__row > li { width: min(82vw, 340px); } }
