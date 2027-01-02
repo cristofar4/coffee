@@ -9,17 +9,17 @@ import '../styles/fight.css'
 const COATS = ['cape-coat', 'wrap-coat', 'trench'].map(mustPiece)
 export function Fight() {
   const ref = useRef<HTMLElement>(null)
-  // wide screens start as the fallen poster and stand up; phones start standing and lie down to fill the screen
+  // wide screens start as the fallen poster and stand up; upright phones start standing and lie down to fill the screen
   useGsap(ref, (el) => {
     const q = gsap.utils.selector(el); const mm = gsap.matchMedia()
     const tl = (from: gsap.TweenVars, to: gsap.TweenVars) => { const t = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: 0.5, invalidateOnRefresh: true } }); t.fromTo(q('.fight__turn'), from, { ...to, duration: 1, ease: 'power2.inOut' }, 0.06).fromTo(q('.fight__one'), { yPercent: 6 }, { yPercent: 0, duration: 1, ease: 'none' }, 0).fromTo(q('.fight__say'), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.28 }, 0.86).to({}, { duration: 0.18 }) }
     if (still()) return
     // whichever way the word lies, all five letters fit
     const word = () => (q('.fight__w')[0] as HTMLElement).offsetWidth
-    mm.add('(min-width: 861px)', () => tl({ rotate: 90, scale: () => (innerHeight * 0.84) / word(), y: 30 }, { rotate: 0, scale: 1, y: 0 }))
+    mm.add('(min-width: 861px), (orientation: landscape)', () => tl({ rotate: 90, scale: () => (innerHeight * 0.84) / word(), y: 30 }, { rotate: 0, scale: 1, y: 0 }))
     // on a phone the standing word ends between the bar at the top and the list of coats
     const foot = () => (q('.fight__say')[0] as HTMLElement).offsetHeight - 78
-    mm.add('(max-width: 860px)', () => tl({ rotate: 0, scale: () => (innerWidth * 0.9) / word(), y: 0 }, { rotate: 90, scale: () => (innerHeight - 92 - foot()) / word(), y: () => (92 - foot()) / 2 }))
+    mm.add('(max-width: 860px) and (orientation: portrait)', () => tl({ rotate: 0, scale: () => (innerWidth * 0.9) / word(), y: 0 }, { rotate: 90, scale: () => (innerHeight - 92 - foot()) / word(), y: () => (92 - foot()) / 2 }))
     return () => mm.revert()
   })
   return (

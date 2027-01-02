@@ -27,3 +27,4 @@
   .slit__grip--c { --w: min(30vw, 24vh); }
 }
 @media (prefers-reduced-motion: reduce) { .slit { height: auto; } }
+@media (max-height: 560px) and (orientation: landscape) { .slit__pin { min-height: 0; } .slit__before h2 { top: 80px; font-size: 1.6rem; } .slit__before br { display: none; } .slit__before p { bottom: 16px; } .slit__after { bottom: 18px; width: 40vw; gap: 8px; } .slit__after b { font-size: 1.9rem; } }

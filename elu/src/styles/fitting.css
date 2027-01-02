@@ -17,7 +17,7 @@
 .fit__wheel { --R: 372; --flat: 0; grid-area: 1 / 3 / 3 / 4; position: relative; z-index: 3; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-mask: linear-gradient(90deg, #000 62%, transparent 99%); mask: linear-gradient(90deg, #000 62%, transparent 99%); margin-left: -4%; }
 .fit__wheel:active { cursor: grabbing; }
 .oc { position: absolute; left: 4%; top: 48%; width: clamp(240px, 23vw, 372px); aspect-ratio: 1.66; border-radius: 20px; overflow: hidden; box-shadow: 0 16px 34px rgb(14 20 50 / .2); will-change: transform; transition: box-shadow .4s; }
-.oc img { width: 100%; height: auto; margin-top: -6%; pointer-events: none; } .oc span { position: absolute; left: 12px; bottom: 11px; padding: 6px 13px; border-radius: 99px; font-size: .86rem; font-weight: 620; color: #fff; background: rgb(12 14 34 / .42); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.oc img { width: 100%; height: auto; margin-top: -6%; pointer-events: none; } .oc span { position: absolute; left: 12px; bottom: 11px; padding: 6px 13px; border-radius: 99px; font-size: .86rem; font-weight: 620; color: #fff; background: rgb(12 14 34 / .64); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .oc.up span { bottom: auto; top: 11px; }
 .oc[aria-pressed='true'] { box-shadow: 0 0 0 4px var(--sheet-2), 0 0 0 7px var(--stitch), 0 22px 46px rgb(14 20 50 / .28); } .oc:focus-visible { border-radius: 20px; }
 

@@ -2,6 +2,7 @@ import { useRef, useState, type FormEvent } from 'react'
 import { Icon } from '../components/Icon'
 import { Stack } from '../components/Stack'
 import { img, mustPiece } from '../data/pieces'
+import { useDraft } from '../lib/draft'
 import { naira } from '../lib/money'
 import { go } from '../lib/route'
 import { ZONES, cleanPhone, countOf, deliveryFee, goodsTotal, layersOf, linePrice, readyIn, shop, useShop } from '../lib/shop'
@@ -9,7 +10,7 @@ import '../styles/checkout.css'
 
 type Bad = Partial<Record<'name' | 'phone' | 'address', string>>
 export default function Checkout() {
-  const lines = useShop((s) => s.lines); const [zone, setZone] = useState(ZONES[0]!.id); const [name, setName] = useState(''); const [phone, setPhone] = useState(''); const [address, setAddress] = useState(''); const [pay, setPay] = useState<'door' | 'transfer'>('door'); const [bad, setBad] = useState<Bad>({}); const form = useRef<HTMLFormElement>(null)
+  const lines = useShop((s) => s.lines); const [zone, setZone] = useDraft<string>('zone', ZONES[0]!.id, (v) => ZONES.some((x) => x.id === v)); const [name, setName] = useDraft('name', ''); const [phone, setPhone] = useDraft('phone', ''); const [address, setAddress] = useDraft('address', ''); const [pay, setPay] = useDraft<'door' | 'transfer'>('pay', 'door', (v) => v === 'door' || v === 'transfer'); const [bad, setBad] = useState<Bad>({}); const form = useRef<HTMLFormElement>(null)
   const goods = goodsTotal(lines); const fee = deliveryFee(goods, zone); const days = readyIn(lines); const z = ZONES.find((x) => x.id === zone)!
   const send = (e: FormEvent) => {
     e.preventDefault(); const clean = cleanPhone(phone); const b: Bad = {}

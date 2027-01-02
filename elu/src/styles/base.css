@@ -14,6 +14,7 @@
   --sheet-2: color-mix(in oklab, #222c66 var(--n), #ffffff);
   --ink: color-mix(in oklab, #eef2fd var(--f), #11162e);
   --ink-2: color-mix(in oklab, #a9b4dc var(--f), #525d75);
+  --ink-3: color-mix(in oklab, #ccd5f5 var(--f), #3a4259); /* small words on tinted ground */
   --line: color-mix(in oklab, #3a4685 var(--n), #c3ccd8);
   --btn: color-mix(in oklab, #eef2fd var(--f), #11162e);
   --btn-ink: color-mix(in oklab, #11162e var(--f), #f6f8fb);

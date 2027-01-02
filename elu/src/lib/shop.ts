@@ -62,7 +62,7 @@ function read(): Pick<ShopState, 'lines' | 'order'> {
     return { lines: (raw?.lines ?? []).filter(ok), order: raw?.order && raw.order.lines.every(ok) && ZONES.some((z) => z.id === raw.order!.zone) ? raw.order : null }
   } catch { return { lines: [], order: null } }
 }
-let state: ShopState = { ...(typeof localStorage === 'undefined' ? { lines: [], order: null } : read()), open: false, lastAdded: null }
+let state: ShopState = { ...read(), open: false, lastAdded: null }
 const subs = new Set<() => void>()
 function set(patch: Partial<ShopState>) {
   state = { ...state, ...patch }

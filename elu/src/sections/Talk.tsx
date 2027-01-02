@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 're
 import { Icon } from '../components/Icon'
 import { PIECES, cardPic, img, mustPiece } from '../data/pieces'
 import { SAMPLE, keepMine, readMine, type Said } from '../data/said'
+import { useDraft } from '../lib/draft'
 import { gsap, still, useGsap, useSeen } from '../lib/motion'
 import { wear } from '../lib/route'
 import '../styles/talk.css'
@@ -101,7 +102,7 @@ function Pill({ s, onDrop }: { s: Said; onDrop?: (() => void) | undefined }) {
 }
 
 function Write({ open, close, post }: { open: boolean; close: () => void; post: (s: Said) => void }) {
-  const [name, setName] = useState(''); const [piece, setPiece] = useState('sky'); const [words, setWords] = useState(''); const [bad, setBad] = useState(''); const box = useRef<HTMLInputElement>(null); const say = useRef<HTMLTextAreaElement>(null)
+  const [name, setName] = useDraft('said-name', ''); const [piece, setPiece] = useDraft<string>('said-piece', 'sky', (v) => PIECES.some((p) => p.id === v)); const [words, setWords] = useDraft('said', ''); const [bad, setBad] = useState(''); const box = useRef<HTMLInputElement>(null); const say = useRef<HTMLTextAreaElement>(null)
   useEffect(() => { if (open) { const t = window.setTimeout(() => box.current?.focus({ preventScroll: true }), 420); return () => window.clearTimeout(t) } }, [open])
   const send = (e: FormEvent) => {
     e.preventDefault(); const n = name.trim(); const w = words.trim()

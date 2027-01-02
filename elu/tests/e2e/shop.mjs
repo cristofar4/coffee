@@ -26,9 +26,10 @@ const until = async (f, what, ms = 6000) => { const end = Date.now() + ms; let l
 const has = (loc, text, what = '') => until(async () => { const t = (await loc.innerText({ timeout: 900 })).replace(/\s+/g, ' '); return t.includes(text) || t }, `${what || loc} should say “${text}”`)
 const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
 const DESK = { width: 1440, height: 900 }; const PHONE = { width: 390, height: 844 }
-async function visit(hash = '', { size = DESK, still = false, night = false } = {}) {
+async function visit(hash = '', { size = DESK, still = false, night = false, locked = false } = {}) {
   const phone = size.width < 800
   const c = await browser.newContext({ viewport: size, isMobile: phone, hasTouch: phone, reducedMotion: still ? 'reduce' : 'no-preference', colorScheme: night ? 'dark' : 'light' }); const p = await c.newPage(); p.setDefaultTimeout(8000); p.trouble = []
+  if (locked) await p.addInitScript(() => { for (const k of ['localStorage', 'sessionStorage']) Object.defineProperty(window, k, { get() { throw new DOMException('Access is denied', 'SecurityError') } }) })
   p.on('pageerror', (e) => p.trouble.push(`error: ${e.message}`)); p.on('console', (m) => { if (m.type() === 'error') p.trouble.push(`console: ${m.text().slice(0, 200)}`) })
   p.on('response', (r) => { if (r.status() >= 400) p.trouble.push(`${r.status()} ${r.url()}`) }); p.on('request', (r) => { if (!r.url().startsWith(SITE) && !/^(data|blob):/.test(r.url())) p.trouble.push(`asked another site for ${r.url()}`) })
   await p.goto(SITE + hash); await p.waitForFunction(() => document.fonts.status === 'loaded'); return p
@@ -50,7 +51,7 @@ const stories = {
     await p.getByRole('button', { name: /Place order/ }).click(); same(await p.locator('[aria-invalid="true"]').count(), 3, 'empty boxes that were pointed out'); same(await p.evaluate(() => document.activeElement.name), 'name', 'the box the cursor jumps to')
     await p.getByRole('radio', { name: /Lagos Island, Lekki and Ajah/ }).click(); await has(p.locator('.co__bill'), 'Total ₦114,500')
     await p.getByLabel('Name').fill('Ada Obi'); await p.getByLabel('Phone').fill('12345'); await p.getByLabel('Address and landmark').fill('14 Admiralty Way, by the blue gate'); await p.getByRole('button', { name: /Place order/ }).click()
-    same(await p.locator('[aria-invalid="true"]').count(), 1, 'only the phone number is wrong now'); await p.getByLabel('Phone').fill('+234 803 123 4567'); await p.getByRole('radio', { name: /Bank transfer/ }).click(); await p.getByRole('button', { name: /Place order/ }).click()
+    same(await p.locator('[aria-invalid="true"]').count(), 1, 'only the phone number is wrong now'); await p.getByLabel('Phone').fill('+234 803 123 4567'); await p.getByRole('radio', { name: /Bank transfer/ }).click(); await p.reload(); same(await p.getByLabel('Address and landmark').inputValue(), '14 Admiralty Way, by the blue gate', 'the address after a reload'); same(await p.getByRole('radio', { name: /Bank transfer/ }).isChecked(), true, 'the way to pay after a reload'); await p.getByRole('button', { name: /Place order/ }).click()
     await has(p.locator('h1'), 'It is on the table'); await has(p.locator('.or'), '₦114,500'); await has(p.locator('.or'), '08031234567'); await has(p.locator('.or'), '14 Admiralty Way'); await count(p, 0)
     const age = (ms) => p.evaluate((m) => { const k = 'elu:shop:1'; const s = JSON.parse(localStorage.getItem(k)); s.order.placedAt = Date.now() - m; localStorage.setItem(k, JSON.stringify(s)) }, ms)
     await age(15000); await p.reload(); await has(p.locator('h1'), 'Cutting now'); await age(600000); await p.reload(); await has(p.locator('h1'), 'It is yours now'); same(await p.getByRole('progressbar', { name: 'Order progress' }).getAttribute('aria-valuetext'), 'Delivered', 'progress'); return p
@@ -68,6 +69,7 @@ const stories = {
     const p = await visit('#make'); await to(p, '.bod'); const m = p.locator('#make')
     await m.getByRole('radio', { name: 'Camwood' }).click(); await m.getByRole('tab', { name: 'Write your own' }).click(); await m.locator('textarea, input[type=text], .pan--words input').first().fill('Small chops'); await m.getByRole('radio', { name: 'XL', exact: true }).click()
     await until(async () => (await m.getByRole('img', { name: /wearing your hoodie/ }).getAttribute('aria-label')).includes('Small chops'), 'the words should be on the chest')
+    await p.reload(); await to(p, '.bod'); await until(async () => (await m.getByRole('img', { name: /wearing your hoodie/ }).getAttribute('aria-label')).includes('Small chops'), 'the words should survive a reload'); same(await m.getByRole('radio', { name: 'Camwood' }).isChecked(), true, 'so should the dye');
     await m.getByRole('button', { name: /Order mine/ }).click(); await count(p, 1); await m.locator('textarea, input[type=text], .pan--words input').first().fill('Big man'); await until(async () => (await m.getByRole('button', { name: /Order mine/ }).count()) === 1, 'the button should be ready again'); await m.getByRole('button', { name: /Order mine/ }).click(); await count(p, 2)
     await bag(p).click(); const d = dialog(p); await has(d, 'Size XL, camwood dye, “Small chops”'); await has(d, 'Size XL, camwood dye, “Big man”'); await has(d, '₦76,000'); same(await d.locator('.bag__lines > li').count(), 2, 'two different hoodies, two lines'); return p
   },
@@ -107,6 +109,10 @@ const stories = {
     await p.keyboard.press('Enter'); await until(async () => (await p.evaluate(() => document.activeElement.textContent)) === 'S', 'the first size should be ready'); await p.keyboard.press('Enter'); await count(p, 1); await bag(p).focus(); await p.keyboard.press('Enter'); await dialog(p).waitFor(); for (let i = 0; i < 12; i++) { await p.keyboard.press('Tab'); ok(await p.evaluate(() => document.activeElement === document.body || !!document.activeElement.closest('dialog')), 'focus must stay inside the open bag') }
     await dialog(p).getByRole('button', { name: /Check out/ }).focus(); await p.keyboard.press('Enter'); await p.getByLabel('Name').focus(); await p.keyboard.type('Tunde'); await p.keyboard.press('Tab'); await p.keyboard.type('08031234567'); await p.keyboard.press('Tab'); await p.keyboard.type('3 Broad Street, beside the bank'); await p.getByRole('button', { name: /Place order/ }).focus(); await p.keyboard.press('Enter'); await has(p.locator('h1'), 'It is on the table'); return p
   },
+  'a browser that keeps nothing: everything still works until the tab closes': async () => {
+    const p = await visit('#wear-sky', { locked: true }); await p.locator('.pp__buy .btn').first().click(); await count(p, 1); await p.locator('.nav').getByRole('switch', { name: 'Night dye' }).click(); await until(async () => p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--t').trim() === '1'), 'night')
+    await bag(p).click(); await dialog(p).getByRole('button', { name: /Check out/ }).click(); await p.getByLabel('Name').fill('Ada Obi'); await p.getByLabel('Phone').fill('0803 123 4567'); await p.getByLabel('Address and landmark').fill('14 Admiralty Way, by the blue gate'); await p.getByRole('button', { name: /Place order/ }).click(); await has(p.locator('h1'), 'It is on the table'); return p
+  },
   'the menu and the footer go where they say': async () => {
     const p = await visit('', { size: PHONE, night: true }); await p.locator('.hero').getByRole('button', { name: 'Menu' }).tap(); const m = p.getByRole('dialog', { name: 'Menu' }); await m.getByRole('link', { name: /Shop/ }).tap(); await has(p.locator('.sh h1'), 'We make the best clothes'); await p.locator('.nav').getByRole('button', { name: 'Menu' }).tap(); await m.getByRole('link', { name: /Make yours/ }).tap()
     await until(async () => p.evaluate(() => { const r = document.getElementById('make')?.getBoundingClientRect(); return !!r && Math.abs(r.top - 76) < 90 }), 'the hoodie maker should slide into view', 9000); await p.locator('footer').getByRole('link', { name: 'Denim' }).tap(); await has(p.locator('#sh-n'), 'pieces'); same(await p.getByLabel('Type').inputValue(), 'denim', 'the denim link'); return p
@@ -140,7 +146,7 @@ const audit = (w, h, night) => async () => {
   const seen = new Set(); for (let i = 0; i < wrong.length; i++) { const k = wrong[i].replace(/^.*?: /, ''); if (seen.has(k)) wrong.splice(i--, 1); else seen.add(k) }
   if (wrong.length) throw new Wrong(wrong.join('\n      ')); return p
 }
-for (const [w, h, n] of [[320, 640, false], [360, 740, true], [390, 844, false], [700, 900, false], [820, 1180, true], [1024, 768, false], [1440, 900, true], [1920, 1080, false]]) stories[`every page at ${w}×${h}, ${n ? 'night' : 'day'}, without motion`] = audit(w, h, n)
+for (const [w, h, n] of [[320, 640, false], [360, 740, true], [390, 844, false], [700, 900, false], [820, 1180, true], [844, 390, false], [1024, 768, false], [1440, 900, true], [1920, 1080, false]]) stories[`every page at ${w}×${h}, ${n ? 'night' : 'day'}, without motion`] = audit(w, h, n)
 
 /* ---------- run ---------- */
 const only = process.argv[2]; const list = Object.entries(stories).filter(([n]) => !only || n.includes(only)); const t0 = Date.now(); let bad = 0

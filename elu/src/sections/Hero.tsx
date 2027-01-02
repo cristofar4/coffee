@@ -52,11 +52,14 @@ export function Hero({ onMenu }: { onMenu: () => void }) {
 
 function Window() {
   const [at, setAt] = useState(0); const [prev, setPrev] = useState<number | null>(null); const [open, setOpen] = useState(true); const [row, setRow] = useState(0)
+  // the first photo has the line to itself; the other two come once the page is up, or when somebody reaches for a tab
+  const [rest, setRest] = useState(false)
+  useEffect(() => { let t = 0; const soon = () => { t = window.setTimeout(() => setRest(true), 900) }; if (document.readyState === 'complete') soon(); else window.addEventListener('load', soon, { once: true }); return () => { window.clearTimeout(t); window.removeEventListener('load', soon) } }, [])
   const t = TABS[at]!
   const show = (i: number) => { if (i === at) return; setPrev(at); setAt(i); setRow(0) }
   return (
     <div className="win">
-      {TABS.map((x, i) => <img key={x.id} className="win__pic" data-on={i === at} data-under={i === prev} src={img(`prop/hero-${x.id}`)} alt={i === at ? `${x.tab} by Èlú, close up` : ''} width={1500} height={1170} {...(i ? { loading: 'lazy' as const } : { fetchPriority: 'high' as const })} />)}
+      {TABS.map((x, i) => <img key={x.id} className="win__pic" data-on={i === at} data-under={i === prev} src={!i || rest || i === at ? img(`prop/hero-${x.id}`) : undefined} alt={i === at ? `${x.tab} by Èlú, close up` : ''} width={1500} height={1170} {...(i ? { loading: 'lazy' as const } : { fetchPriority: 'high' as const })} />)}
       <div className="win__bar"><a href="#find" className="win__find" aria-label="Search clothes"><Icon name="search" size={19} w={2.2} /></a><BagButton className="bagbtn--glass" /></div>
       {t.spots.map((s) => <a key={`${t.id}${s.id}`} href={wear(s.id)} className="spot" style={{ left: `${s.x}%`, top: `${s.y}%` }}><b>{s.label}</b><i /></a>)}
       <div className="win__list" data-open={open}>
@@ -70,7 +73,7 @@ function Window() {
         </ul>
       </div>
       <div className="win__say">
-        <div role="tablist" aria-label="Look at">{TABS.map((x, i) => <button key={x.id} type="button" role="tab" aria-selected={i === at} onClick={() => show(i)}>{x.tab}</button>)}</div>
+        <div role="tablist" aria-label="Look at" onPointerEnter={() => setRest(true)} onFocus={() => setRest(true)}>{TABS.map((x, i) => <button key={x.id} type="button" role="tab" aria-selected={i === at} onClick={() => show(i)}>{x.tab}</button>)}</div>
         <div className="win__text" role="tabpanel" key={t.id}><h2>{t.title}</h2><p>{t.text}</p></div>
       </div>
     </div>

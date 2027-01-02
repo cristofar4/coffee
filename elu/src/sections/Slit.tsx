@@ -48,7 +48,7 @@ export function Slit() {
         <div className="slit__in"><img src={img('prop/peek')} alt="A model in wraparound sunglasses and a white hoodie, looking out through a tear in the page" width={1500} height={1890} loading="lazy" /></div>
         <div className="slit__shade"><div className="slit__page" /></div>
         <img className="slit__grip slit__grip--a" src={img('prop/grip-a')} alt="" loading="lazy" /><img className="slit__grip slit__grip--b" src={img('prop/grip-a')} alt="" loading="lazy" /><img className="slit__grip slit__grip--c" src={img('prop/grip-b')} alt="" loading="lazy" />
-        <div className="slit__before"><h2 id="slit-h" className="h-xl">Someone is<br />behind this page</h2><p>Keep scrolling. They are pulling it open.</p></div>
+        <div className="slit__before"><h2 id="slit-h" className="h-xl">Someone is <br />behind this page</h2><p>Keep scrolling. They are pulling it open.</p></div>
         <div className="slit__after"><b className="h-l">Blank hoodie</b><p>Left undyed on purpose. The next step is yours.</p><a href="#make" className="btn btn--stitch">Make it yours<span className="num">from {naira(p.price)}</span><span className="disc"><Icon name="down" size={19} /></span></a></div>
       </div>
     </section>

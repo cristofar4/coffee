@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Icon, type IconName } from '../components/Icon'
 import { SIZES, img, mustPiece, type Size } from '../data/pieces'
+import { useDraft } from '../lib/draft'
 import { DYES, INKS, dip, lines } from '../lib/dyes'
 import { naira } from '../lib/money'
 import { flyToBag } from '../lib/motion'
@@ -12,8 +13,8 @@ const ALIGN: { id: Custom['align']; icon: IconName; name: string }[] = [{ id: 'l
 const url = (p: string) => `url("${new URL(img(p), document.baseURI).href}")`
 
 export function Make() {
-  const [dye, setDye] = useState(0); const [wash, setWash] = useState(100); const [ink, setInk] = useState(0); const [fade, setFade] = useState(100); const [layer, setLayer] = useState<'bg' | 'fg'>('bg')
-  const [words, setWords] = useState('Ọmọ Èkó'); const [align, setAlign] = useState<Custom['align']>('center'); const [wide, setWide] = useState(112); const [size, setSize] = useState<Size>('M'); const [tab, setTab] = useState<'write' | 'borrow'>('borrow'); const [done, setDone] = useState(false)
+  const [dye, setDye] = useDraft('dye', 0, (v) => v in DYES); const [wash, setWash] = useDraft('wash', 100); const [ink, setInk] = useDraft('ink', 0, (v) => v in INKS); const [fade, setFade] = useDraft('fade', 100); const [layer, setLayer] = useState<'bg' | 'fg'>('bg')
+  const [words, setWords] = useDraft('words', 'Ọmọ Èkó'); const [align, setAlign] = useDraft<Custom['align']>('align', 'center', (v) => ALIGN.some((a) => a.id === v)); const [wide, setWide] = useDraft('wide', 112); const [size, setSize] = useDraft<Size>('size', 'M', (v) => SIZES.includes(v)); const [tab, setTab] = useDraft<'write' | 'borrow'>('tab', 'borrow', (v) => v === 'write' || v === 'borrow'); const [done, setDone] = useState(false)
   const btn = useRef<HTMLButtonElement>(null); const D = DYES[dye]!; const cloth = dip(D.hex, wash); const inkHex = INKS[ink]!.hex; const rows = lines(words); const price = mustPiece('hoodie').price + (rows.length || wash ? CUSTOM_FEE : 0)
   const order = () => { shop.add('hoodie', size, { dye: cloth, dyeName: wash ? D.name : 'No', words: words.trim(), ink: inkHex, align, wash, stretch: wide }); if (btn.current) flyToBag(btn.current, cloth); setDone(true) }
   useEffect(() => { if (!done) return; const t = window.setTimeout(() => setDone(false), 1900); return () => window.clearTimeout(t) }, [done])
@@ -73,12 +74,14 @@ function Body({ rows, align, wide, fade, setWide }: { rows: string[]; align: Cus
     run(); void document.fonts?.ready.then(run); const ro = new ResizeObserver(run); ro.observe(el); return () => ro.disconnect()
   }, [key, wide, rows.length])
   const drag = useRef<{ x: number; w: number } | null>(null); const H = fit.px * 0.98 * rows.length; const top = CHEST.y * fit.k + Math.max(0, (CHEST.h * fit.k - H) * 0.42); const bg = { backgroundImage: `${url('make/cloth')}, linear-gradient(var(--inkc), var(--inkc))`, backgroundSize: `${P.w * fit.k}px ${P.h * fit.k}px, auto` }
+  // the letters are cut from the same cloth: line its folds up under each row (measure every row first, then move them)
+  useLayoutEffect(() => { const rs = [...txt.current!.querySelectorAll<HTMLElement>('[data-line]')]; const at = rs.map((e) => [e.offsetLeft, e.offsetTop] as const); rs.forEach((e, i) => { e.style.backgroundPosition = `${-(CHEST.x * fit.k + at[i]![0])}px ${-(top + at[i]![1])}px, 0 0` }) })
   return (
     <div ref={box} className="bod" role="img" aria-label={`A model wearing your hoodie${rows.length ? `, with the words ${rows.join(' ')}` : ''}`}>
       <span className="bod__glow" /><img src={img('make/person')} alt="" width={P.w} height={P.h} loading="lazy" />
       <span className="bod__dye" style={{ '--src': url('make/cloth') } as React.CSSProperties}><i /></span>
       <div ref={txt} className="bod__txt" style={{ left: CHEST.x * fit.k, top, width: CHEST.w * fit.k, fontStretch: `${wide}%`, textAlign: align, opacity: fade / 100 }}>
-        {rows.map((r, i) => <div key={i}><span style={{ ...bg, backgroundPosition: '0 0' }} data-line={i} ref={(e) => { if (!e) return; e.style.backgroundPosition = `${-(CHEST.x * fit.k + e.offsetLeft)}px ${-(top + e.offsetTop)}px, 0 0` }}>{r}</span></div>)}
+        {rows.map((r, i) => <div key={i}><span style={{ ...bg, backgroundPosition: '0 0' }} data-line={i}>{r}</span></div>)}
       </div>
       {rows.length > 0 && <span className="box box--chest" style={{ left: CHEST.x * fit.k - 9, top: top - 5, width: CHEST.w * fit.k + 18, height: H + 10 }}><i /><i /><i /><i /><b title="Drag to let the letters out" onPointerDown={(e) => { drag.current = { x: e.clientX, w: wide }; e.currentTarget.setPointerCapture(e.pointerId) }} onPointerMove={(e) => { const d = drag.current; if (d) setWide(Math.round(Math.max(50, Math.min(150, d.w + (e.clientX - d.x) * 0.5)))) }} onPointerUp={() => { drag.current = null }} onPointerCancel={() => { drag.current = null }} /></span>}
     </div>
