@@ -7,8 +7,8 @@ import { wear } from '../lib/route'
 import '../styles/hands.css'
 
 /** four folded pairs in the hands, four rows in the list, top to bottom */
-const ROWS = ['denim-dress', 'crop-jacket', 'flare-jean', 'tie-jean'].map(mustPiece)
-const SHORT = ['Shirt dress', 'Crop jacket', 'Flare jean', 'Tie jean']
+const ROWS = ['straight-jean', 'crop-jacket', 'flare-jean', 'tie-jean'].map(mustPiece)
+const SHORT = ['Straight jean', 'Crop jacket', 'Flare jean', 'Tie jean']
 const YEARS = 2
 export const perWear = (price: number, week: number) => price / (week * 52 * YEARS)
 

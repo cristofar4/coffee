@@ -25,7 +25,7 @@ export function Footer() {
         </div>
         <nav aria-label="Footer">
           <div><h2>Go to</h2><ul>{LINKS.map((l) => <li key={l.href}><a href={l.href}>{l.name}</a></li>)}</ul></div>
-          <div><h2>Clothes</h2><ul>{CATS.map((c) => <li key={c.id}><a href={`#shop-${c.id}`}>{c.name}</a></li>)}</ul></div>
+          <div><h2>Clothes</h2><ul>{CATS.map((c) => <li key={c.id}><a href={`#shop-${c.id}`}>{c.short}</a></li>)}</ul></div>
         </nav>
         <div className="foot__night"><Toggle size={84} /><p>Last one out,<br />turn off the sun.</p></div>
       </div>

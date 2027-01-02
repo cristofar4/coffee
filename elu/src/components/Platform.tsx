@@ -6,7 +6,7 @@ import { wear } from '../lib/route'
 import { Icon } from './Icon'
 import '../styles/platform.css'
 
-const CAST = [['agbada', 'agbada'], ['ink-dress', 'ink-dress'], ['royal-2', 'royal'], ['sun-set', 'sun-set'], ['butter', 'butter'], ['flare', 'flare-jean'], ['wide', 'wide-trouser']].map(([pic, id]) => ({ pic: pic!, p: mustPiece(id!) }))
+const CAST = [['agbada', 'agbada'], ['patch-set-2', 'patch-set'], ['ink-dress', 'ink-dress'], ['mango-sweat', 'mango-sweat'], ['royal-2', 'royal'], ['straight-jean', 'straight-jean'], ['sun-set', 'sun-set'], ['court-set', 'court-set']].map(([pic, id]) => ({ pic: pic!, p: mustPiece(id!) }))
 const N = CAST.length; const STEP = (Math.PI * 2) / N
 /** the same camera for the cloth-covered disc (CSS 3D) and for the people standing on it (sums below) */
 const TILT = 75; const RAD = (TILT * Math.PI) / 180; const C = Math.cos(RAD); const SN = Math.sin(RAD)

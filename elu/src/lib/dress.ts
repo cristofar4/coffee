@@ -20,7 +20,7 @@ export class Mirror {
   private p = 1; private dye = '#2a3bc4'; private t = 0; private tween: gsap.core.Tween | null = null; private job = 0
   constructor(private cv: HTMLCanvasElement) { this.ctx = cv.getContext('2d')! }
   size() {
-    const r = this.cv.getBoundingClientRect(); const d = Math.min(2, window.devicePixelRatio || 1); const h = Math.min(1800, Math.round(r.height * d)); const w = Math.round((h * 2) / 3)
+    const r = this.cv.getBoundingClientRect(); const d = Math.min(3, window.devicePixelRatio || 1); const h = Math.min(1800, Math.round(r.height * d)); const w = Math.round((h * 2) / 3)
     if (w < 2 || (this.cv.width === w && this.cv.height === h)) return
     this.cv.width = w; this.cv.height = h; this.draw()
   }

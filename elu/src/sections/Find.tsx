@@ -7,13 +7,15 @@ import { go, wear } from '../lib/route'
 import { seek } from '../lib/seek'
 import '../styles/find.css'
 
-const TRY = ['a wedding', 'something blue', 'a cold office', 'rain', 'the gym', 'Eid', 'a gift']
+const TRY = ['a wedding', 'casual Friday', 'something blue', 'a cold office', 'normal jeans', 'rain', 'the gym', 'Eid', 'a gift']
 const rnd = (i: number, k: number) => { const v = Math.sin(i * 91.7 + k * 47.3) * 43758.5453; return v - Math.floor(v) }
-/** every piece has a place on one of three rings */
-const RINGS = [{ n: 9, rx: 0.56, ry: 0.66, v: 0.05 }, { n: 12, rx: 0.79, ry: 0.86, v: 0.034 }, { n: 13, rx: 1.02, ry: 1.02, v: 0.024 }]
+/** every piece has a place on one of three rings: a quarter of them on the inside, a third in the middle, the rest outside */
+const A = Math.round(PIECES.length * 0.25); const B = Math.round(PIECES.length * 0.34)
+const RINGS = [{ n: A, rx: 0.56, ry: 0.66, v: 0.05 }, { n: B, rx: 0.79, ry: 0.86, v: 0.034 }, { n: PIECES.length - A - B, rx: 1.02, ry: 1.02, v: 0.024 }]
 const PLACE = (() => { const out: { ring: number; a: number; rot: number; size: number }[] = []; RINGS.forEach((r, ring) => { for (let i = 0; i < r.n; i++) out.push({ ring, a: (i / r.n) * Math.PI * 2 + ring * 0.7 + (rnd(i, ring) - 0.5) * 0.24, rot: (rnd(i + 20, ring) - 0.5) * 74, size: 0.5 + rnd(i + 50, ring) * 0.17 }) }); return out })()
 /** mixed so that neighbours on a ring are different kinds of clothes */
-const ORDER = PIECES.map((_, i) => PIECES[(i * 13) % PIECES.length]!)
+const HOP = PIECES.length % 13 ? 13 : 11
+const ORDER = PIECES.map((_, i) => PIECES[(i * HOP) % PIECES.length]!)
 const BASE = 156
 
 export function Find() {
@@ -50,7 +52,7 @@ export function Find() {
 
   const surprise = () => { live.current.spin = 46; setQ(''); setPick(null); window.setTimeout(() => setPick((was) => { const left = PIECES.filter((p) => p.id !== was); return left[Math.floor(Math.random() * left.length)]!.id }), still() ? 0 : 900) }
   const all = (e?: React.FormEvent) => { e?.preventDefault(); if (q.trim() && !hits.length) return; seek.put(q.trim()); go('#shop') }
-  const open = shown.length > 0; const note = pick ? `Try the ${mustPiece(pick).name}` : q.trim() ? (hits.length ? `${hits.length} ${hits.length === 1 ? 'piece' : 'pieces'} for ${q.trim()}` : `Nothing for ${q.trim()} yet. Try blue, wedding or denim.`) : ''
+  const open = shown.length > 0; const note = pick ? `Try the ${mustPiece(pick).name}` : q.trim() ? (hits.length ? `${hits.length} ${hits.length === 1 ? 'piece' : 'pieces'} for ${q.trim()}` : `Nothing for ${q.trim()} yet. Try blue, wedding or jeans.`) : ''
   return (
     <section ref={ref} className="find" id="find" aria-labelledby="find-h" data-open={open || !!q.trim()}>
       <div ref={stage} className="find__stage">

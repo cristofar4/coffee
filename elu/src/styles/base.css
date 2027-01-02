@@ -60,6 +60,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-h
   display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 52px; padding: 7px 7px 7px 22px; border-radius: 99px;
   background: var(--btn); color: var(--btn-ink); font-weight: 600; font-size: .95rem; white-space: nowrap; transition: scale .2s var(--out), background .2s;
 }
+@media (max-width: 345px) { .btn { gap: 9px; padding-left: 17px; font-size: .9rem; } }
 .btn .disc { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--btn-ink); color: var(--btn); overflow: hidden; flex: none; }
 .btn .disc svg { transition: translate .35s var(--out); }
 .btn:hover .disc svg { animation: pass .45s var(--out); }

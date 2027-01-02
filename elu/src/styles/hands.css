@@ -26,3 +26,5 @@
 .led[data-bars='true'] .led__i--mean { background: repeating-linear-gradient(-45deg, color-mix(in oklab, var(--ink) 30%, transparent) 0 2px, transparent 2px 7px), var(--sheet-2); } .led__avg { position: absolute; left: 6px; top: 6px; width: 34px; height: 34px; border-radius: 50%; background: var(--sheet-2); display: grid; place-items: center; font-style: normal; font-size: .8125rem; font-weight: 620; } .led[data-bars='false'] .led__avg { opacity: 0; }
 .led__foot { margin: 14px 6px 2px; font-size: .9rem; line-height: 1.35; display: grid; } .led__foot span { color: var(--ink-2); } .led__foot b { font-weight: 640; }
 @media (max-width: 1020px) { .hands__in { grid-template-columns: minmax(0, 1fr); } .hands__side { max-width: 520px; } .hold { aspect-ratio: 1.02; order: -1; margin-inline: calc(-1 * var(--pad) + 8px); } .hold__set { left: -7%; right: -7%; bottom: 8%; } .led__meta small { padding: 4px 8px; } }
+@media (max-width: 400px) { .led__meta { inset: 0 10px 0 54px; gap: 7px; } .led__meta em { font-size: .9rem; } .led__meta small { padding: 4px 6px; } }
+@media (max-width: 345px) { .led__meta em { white-space: normal; line-height: 1.15; } }

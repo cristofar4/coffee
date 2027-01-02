@@ -1,11 +1,11 @@
 .logo__collar { stroke: var(--stitch); }
 .nav {
   position: fixed; z-index: 60; top: 12px; left: 50%; translate: -50% -140%; width: min(1180px, calc(100vw - 24px)); height: 60px; padding: 0 8px 0 20px; border-radius: 99px; display: flex; align-items: center; gap: 20px;
-  background: color-mix(in oklab, var(--sheet) 91%, transparent); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); box-shadow: 0 12px 34px rgb(12 18 50 / .14), inset 0 0 0 1px color-mix(in oklab, var(--hi) 60%, transparent); transition: translate .6s var(--out);
+  background: color-mix(in oklab, var(--sheet) 91%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); box-shadow: 0 12px 34px rgb(12 18 50 / .14), inset 0 0 0 1px color-mix(in oklab, var(--hi) 60%, transparent); transition: translate .6s var(--out);
 }
 .nav[data-show='true'] { translate: -50% 0; }
 /* on a page's first screen the bar is part of the page; it becomes a bar when you scroll */
-.nav { transition: translate .6s var(--out), background .3s, box-shadow .3s; } .nav[data-flat='true'] { background: transparent; box-shadow: 0 1.5px 0 0 color-mix(in oklab, var(--line) 80%, transparent); border-radius: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.nav { transition: translate .6s var(--out), background .3s, box-shadow .3s; } .nav[data-flat='true'] { background: transparent; box-shadow: 0 1.5px 0 0 color-mix(in oklab, var(--line) 80%, transparent); border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .nav nav { display: flex; gap: 4px; margin-inline: auto; }
 .nav__logo { padding: 10px 8px; margin: -10px -8px; } .nav nav a { display: flex; align-items: center; min-height: 44px; padding: 0 15px; border-radius: 99px; font-weight: 560; font-size: .94rem; transition: background .2s; } .nav nav a:hover { background: color-mix(in oklab, var(--ink) 9%, transparent); }
 .nav__end { display: flex; align-items: center; gap: 10px; }

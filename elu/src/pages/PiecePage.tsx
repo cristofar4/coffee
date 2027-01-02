@@ -7,6 +7,7 @@ import { PIECES, bigPic, catName, img, mustPiece, type Piece, type Size } from '
 import { SAMPLE } from '../data/said'
 import { naira } from '../lib/money'
 import { flyToBag } from '../lib/motion'
+import { tryOn } from '../lib/seek'
 import { FREE_FROM, ZONES, shop, useShop } from '../lib/shop'
 import '../styles/piece.css'
 
@@ -44,7 +45,7 @@ export default function PiecePage({ id }: { id: string }) {
             <div><dt>Ready in</dt><dd className="num">{p.days} days</dd></div><div><dt>Delivery</dt><dd className="num">from {naira(small)}, free over {naira(FREE_FROM)}</dd></div>
           </dl>
           <div className="pp__gsm"><p><span>Light</span><b className="num">{p.gsm} grams a square metre</b><span>Heavy</span></p><i style={{ '--w': (p.gsm - 100) / 480 } as React.CSSProperties} /></div>
-          {look && <a href="#fitting" className="pp__look"><img src={img(`card/${p.pics[0]}`)} alt="" width={640} height={800} style={{ background: p.ground }} /><span><b>See it worn</b>Open the fitting room</span><Icon name="right" size={20} /></a>}
+          {look && <a href="#fitting" className="pp__look" onClick={() => tryOn.put(id)}><img src={img(`card/${p.pics[0]}`)} alt="" width={640} height={800} style={{ background: p.ground }} /><span><b>See it worn</b>Open the fitting room</span><Icon name="right" size={20} /></a>}
           {said && <figure className="pp__said">{said.face && <img src={img(`face/${said.face}`)} alt="" width={200} height={200} />}<div><blockquote>{said.words}</blockquote><figcaption>{said.name}, sample comment</figcaption></div></figure>}
         </div>
       </div>

@@ -18,7 +18,7 @@ const TABS: { id: Filter['tab']; name: string }[] = [{ id: 'all', name: 'Everyth
 const WEIGHTS: { id: Weight; name: string }[] = [{ id: 'any', name: 'Any' }, { id: 'light', name: 'Light' }, { id: 'middle', name: 'Medium' }, { id: 'heavy', name: 'Heavy' }]
 const SORTS: { id: Sort; name: string }[] = [{ id: 'new', name: 'New first' }, { id: 'low', name: 'Lowest price' }, { id: 'high', name: 'Highest price' }, { id: 'fast', name: 'Ready soonest' }]
 
-const TRY = ['a wedding', 'something blue', 'rain', 'the gym']
+const TRY = ['a wedding', 'normal jeans', 'casual Friday', 'something blue', 'the gym']
 
 type VT = Document & { startViewTransition?: (f: () => void) => { ready: Promise<void>; finished: Promise<void> } }
 
@@ -52,7 +52,7 @@ export default function Shop({ cat, back }: { cat?: Cat | undefined; back: boole
         <form className="sh__find" role="search" onSubmit={show}>
           <div className="sh__tabs" role="radiogroup" aria-label="Show">{TABS.map((t) => <button key={t.id} type="button" role="radio" aria-checked={f.tab === t.id} onClick={() => set({ tab: t.id })}>{t.name}</button>)}</div>
           <div className="sh__row">
-            <label className="sh__f sh__f--q"><span>Looking for</span><input type="search" value={f.q} placeholder="Blue, wedding, denim" autoComplete="off" enterKeyHint="search" onChange={(e) => setF((o) => ({ ...o, q: e.target.value }))} /></label>
+            <label className="sh__f sh__f--q"><span>Looking for</span><input type="search" value={f.q} placeholder="Jeans, wedding, blue" autoComplete="off" enterKeyHint="search" onChange={(e) => setF((o) => ({ ...o, q: e.target.value }))} /></label>
             <label className="sh__f"><span>Type</span><select value={f.cat} onChange={(e) => set({ cat: e.target.value as Filter['cat'] })}><option value="all">All clothes</option>{CATS.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select><Icon name="chev" size={18} w={2.2} /></label>
             <label className="sh__f sh__f--s"><span>Size</span><select value={f.size} onChange={(e) => set({ size: e.target.value as Filter['size'] })}><option value="any">Any size</option>{SIZES.map((s) => <option key={s} value={s}>{s}</option>)}</select><Icon name="chev" size={18} w={2.2} /></label>
             <button type="button" className="sh__adv" aria-expanded={more} aria-controls="sh-more" onClick={() => setMore((m) => !m)}><Icon name="sliders" size={20} />Advanced{n ? <b className="num">{n}</b> : null}</button>

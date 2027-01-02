@@ -4,7 +4,7 @@ import { PieceCard } from '../components/PieceCard'
 import { mustPiece } from '../data/pieces'
 import '../styles/rail.css'
 
-const NEW = ['harbour', 'ink-dress', 'lagoon', 'crop-jacket', 'sun-set', 'royal', 'ember-knit'].map(mustPiece)
+const NEW = ['patch-set', 'harbour', 'mango-sweat', 'ink-dress', 'straight-jean', 'lagoon', 'court-set', 'sun-set', 'railway-set', 'royal', 'stripe-shirt'].map(mustPiece)
 export function Rail() {
   const ref = useRef<HTMLUListElement>(null)
   const slide = (d: number) => { const el = ref.current!; const w = (el.firstElementChild as HTMLElement).offsetWidth + 30; el.scrollBy({ left: d * w, behavior: 'smooth' }) }

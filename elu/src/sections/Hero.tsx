@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { BagButton } from '../components/Nav'
 import { Icon } from '../components/Icon'
 import { Logo } from '../components/Logo'
-import { Motif, type Chart } from '../components/Motif'
 import { Toggle } from '../components/Toggle'
 import { PIECES, img, mustPiece } from '../data/pieces'
 import { naira } from '../lib/money'
@@ -16,11 +15,15 @@ const TABS = [
   { id: 'kaftan', tab: 'Kaftans', title: <>Half a day<br />for one pocket</>, text: 'Every stitch on that pocket is counted by hand before the shirt is even cut.', list: ['sky', 'royal', 'lagoon'], spots: [{ x: 42, y: 50, id: 'sky', label: 'Sky kaftan' }] },
 ] as const
 
-const FACTS: { n: string; say: string; chart: Chart }[] = [
-  { n: String(PIECES.length), say: 'pieces, one label', chart: 'kaftan' },
-  { n: '3 days', say: 'to cut and sew a kaftan', chart: 'needle' },
-  { n: '₦150k', say: 'and delivery is free', chart: 'truck' },
+/** a fact, and the photographs behind it. Three days of work get one photo each. */
+const FACTS: { n: string; say: string; shots: { pic: string; tag?: string }[] }[] = [
+  { n: '3 days', say: 'to cut and sew a kaftan', shots: [{ pic: 'step/cut', tag: 'Day 1: cut' }, { pic: 'step/sew', tag: 'Day 2: sew' }, { pic: 'step/press', tag: 'Day 3: press' }] },
+  { n: String(PIECES.length), say: 'pieces, one label', shots: [{ pic: 'step/rail' }] },
+  { n: '₦150k', say: 'and delivery is free', shots: [{ pic: 'step/box' }] },
 ]
+const REEL = FACTS.flatMap((f, fact) => f.shots.map((_, shot) => ({ fact, shot, ms: f.shots.length > 1 ? 3200 : 5200 })))
+/** not only kaftans: what the small fitting-room box puts on by itself */
+const TRYING = [{ pic: 'stand/agbada', id: 'agbada' }, { pic: 'stand/patch-set-2', id: 'patch-set' }, { pic: 'stand/mango-sweat', id: 'mango-sweat' }, { pic: 'stand/straight-jean', id: 'straight-jean' }]
 
 export function Hero({ onMenu }: { onMenu: () => void }) {
   return (
@@ -39,12 +42,7 @@ export function Hero({ onMenu }: { onMenu: () => void }) {
         </div>
         <Window />
         <Facts />
-        <a className="hero__try" href="#fitting">
-          <span className="notch notch--tr" style={{ '--nb': 'var(--ground)' } as React.CSSProperties}><span className="round"><Icon name="ne" size={22} /></span></span>
-          <span className="hero__tags"><span className="pill">New</span><span className="pill pill--on">Fitting room</span></span>
-          <p>Tap an outfit and a real person puts it on, from the hem up.</p>
-          <span className="hero__trypic" style={{ background: mustPiece('agbada').ground }}><img src={img('look/agbada')} alt="" width={1200} height={1800} /><span className="notch notch--bl" style={{ '--nb': 'var(--sheet-2)' } as React.CSSProperties}><b>Try it on<br />somebody</b></span></span>
-        </a>
+        <Try />
       </div>
     </section>
   )
@@ -80,23 +78,45 @@ function Window() {
   )
 }
 
-/** Three facts on a tilted stack of cards. The bar is the timer; tap to go on. */
+/** A deck of photographs. The bar is the timer; tap to go on. When a card is done it goes to the back of the deck. */
 function Facts() {
-  const [at, setAt] = useState(0); const ref = useRef<HTMLButtonElement>(null); const [live, setLive] = useState(false)
+  const [{ at, left }, set] = useState({ at: 0, left: -1 }); const ref = useRef<HTMLButtonElement>(null); const [live, setLive] = useState(false)
   useSeen(ref, setLive)
-  useEffect(() => { if (!live || still()) return; const id = window.setTimeout(() => setAt((a) => (a + 1) % FACTS.length), 5200); return () => window.clearTimeout(id) }, [at, live])
-  const f = FACTS[at]!
+  const next = () => set((o) => { const n = (o.at + 1) % REEL.length; return { at: n, left: REEL[n]!.fact === REEL[o.at]!.fact ? -1 : REEL[o.at]!.fact } })
+  const now = REEL[at]!
+  useEffect(() => { if (!live || still()) return; const id = window.setTimeout(next, now.ms); return () => window.clearTimeout(id) }, [at, live, now.ms])
   return (
-    <button ref={ref} type="button" className="facts" onClick={() => setAt((at + 1) % FACTS.length)} aria-label={`${FACTS.map((x) => `${x.n} ${x.say}`).join('. ')}. Next fact`}>
+    <button ref={ref} type="button" className="facts" onClick={next} aria-label={`${FACTS.map((x) => `${x.n} ${x.say}`).join('. ')}. Next picture`}>
       <span className="facts__deck" aria-hidden="true">
-        <i /><i />
-        <span className="facts__card">
-          <span className="facts__top"><span className="facts__dots">{FACTS.map((_, i) => <i key={i} data-on={i === at} />)}</span><b key={at} className="num">{f.n}</b></span>
-          <Motif chart={f.chart} size="100%" />
-          <span className="facts__bar"><i key={at} data-run={live} /></span>
-          <span className="facts__say">{f.say}</span>
-        </span>
+        {FACTS.map((f, k) => {
+          const pos = (k - now.fact + FACTS.length) % FACTS.length; const shot = pos === 0 ? now.shot : k === left ? f.shots.length - 1 : 0
+          return (
+            <span key={f.n} className="fc" data-pos={pos} data-left={k === left}>
+              <span className="fc__top"><span className="fc__dots">{FACTS.map((_, i) => <i key={i} data-on={i === k} />)}</span><b className="num">{f.n}</b></span>
+              <span className="fc__pic">{f.shots.map((x, i) => <span key={x.pic} data-on={i <= shot}><img src={img(x.pic)} alt="" width={1000} height={1000} loading="lazy" />{x.tag && <em>{x.tag}</em>}</span>)}</span>
+              <span className="fc__bar" style={{ '--ms': `${now.ms}ms` } as React.CSSProperties}>{f.shots.map((x, i) => <i key={x.pic} data-s={k === left ? 'done' : pos || i > shot ? 'wait' : i < shot ? 'done' : live ? 'run' : 'hold'}><u /></i>)}</span>
+              <span className="fc__say">{f.say}</span>
+            </span>)
+        })}
       </span>
     </button>
+  )
+}
+
+/** The door to the fitting room: somebody is already changing in there. */
+function Try() {
+  const [{ at, was }, set] = useState({ at: 0, was: -1 }); const ref = useRef<HTMLAnchorElement>(null); const [live, setLive] = useState(false)
+  useSeen(ref, setLive)
+  useEffect(() => { if (!live || still()) return; const id = window.setTimeout(() => set((o) => ({ at: (o.at + 1) % TRYING.length, was: o.at })), 2900); return () => window.clearTimeout(id) }, [at, live])
+  return (
+    <a ref={ref} className="hero__try" href="#fitting">
+      <span className="notch notch--tr" style={{ '--nb': 'var(--ground)' } as React.CSSProperties}><span className="round"><Icon name="ne" size={22} /></span></span>
+      <span className="hero__tags"><span className="pill">New</span><span className="pill pill--on">Fitting room</span></span>
+      <p>Kaftan, jeans or a sweatshirt. Tap one and a real person puts it on.</p>
+      <span className="hero__trypic">
+        {TRYING.map((t, i) => <span key={t.id} className="hero__who" data-on={i === at} data-under={i === was} style={{ background: mustPiece(t.id).ground }}>{(i === at || i === was || i === (at + 1) % TRYING.length) && <img src={img(t.pic)} alt="" width={720} height={1080} loading="lazy" />}</span>)}
+        <span className="notch notch--bl" style={{ '--nb': 'var(--sheet-2)' } as React.CSSProperties}><b>Try it on<br />somebody</b></span>
+      </span>
+    </a>
   )
 }
