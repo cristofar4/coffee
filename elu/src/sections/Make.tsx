@@ -74,7 +74,7 @@ function Body({ rows, align, wide, fade, setWide }: { rows: string[]; align: Cus
   }, [key, wide, rows.length])
   const drag = useRef<{ x: number; w: number } | null>(null); const H = fit.px * 0.98 * rows.length; const top = CHEST.y * fit.k + Math.max(0, (CHEST.h * fit.k - H) * 0.42); const bg = { backgroundImage: `${url('make/cloth')}, linear-gradient(var(--inkc), var(--inkc))`, backgroundSize: `${P.w * fit.k}px ${P.h * fit.k}px, auto` }
   return (
-    <div ref={box} className="bod" role="img" aria-label={`A woman wearing your hoodie${rows.length ? `, with the words ${rows.join(' ')}` : ''}`}>
+    <div ref={box} className="bod" role="img" aria-label={`A model wearing your hoodie${rows.length ? `, with the words ${rows.join(' ')}` : ''}`}>
       <span className="bod__glow" /><img src={img('make/person')} alt="" width={P.w} height={P.h} loading="lazy" />
       <span className="bod__dye" style={{ '--src': url('make/cloth') } as React.CSSProperties}><i /></span>
       <div ref={txt} className="bod__txt" style={{ left: CHEST.x * fit.k, top, width: CHEST.w * fit.k, fontStretch: `${wide}%`, textAlign: align, opacity: fade / 100 }}>

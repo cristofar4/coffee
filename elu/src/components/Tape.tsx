@@ -12,7 +12,7 @@ export function Tape({ p, size, pick }: { p: Piece; size: Size; pick: (s: Size) 
   const to = (v: number) => { const n = Math.max(min, Math.min(max - 1, Math.round(v))); setCm(n); const f = sizeFor(p, n); if (f.cut && f.size !== size) pick(f.size) }
   return (
     <div className="tape" data-held={held}>
-      <div className="tape__sizes" role="radiogroup" aria-label="Size">{SIZES.map((s) => { const has = p.sizes.includes(s); return <button key={s} type="button" role="radio" aria-checked={size === s && fit.cut} disabled={!has} data-size={s} onClick={() => { pick(s); setCm(middle(by[s])) }}>{s}</button> })}</div>
+      <div className="tape__sizes" role="radiogroup" aria-label="Size">{SIZES.map((s) => { const has = p.sizes.includes(s); return <button key={s} type="button" role="radio" aria-checked={size === s && fit.cut} disabled={!has} aria-label={has ? s : `${s}, not cut in this size`} data-size={s} onClick={() => { pick(s); setCm(middle(by[s])) }}>{s}</button> })}</div>
       <div className="tape__win"
         onPointerDown={(e) => { drag.current = { x: e.clientX, cm }; setHeld(true); e.currentTarget.setPointerCapture(e.pointerId) }} onPointerMove={(e) => { const d = drag.current; if (d) to(d.cm - (e.clientX - d.x) / GAP) }} onPointerUp={() => { drag.current = null; setHeld(false) }} onPointerCancel={() => { drag.current = null; setHeld(false) }}>
         <svg className="tape__strip" style={{ '--x': `${-(cm - min) * GAP}px` } as React.CSSProperties} width={(max - min) * GAP + 800} height="74" viewBox={`-400 0 ${(max - min) * GAP + 800} 74`} aria-hidden="true">

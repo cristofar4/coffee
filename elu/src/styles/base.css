@@ -4,18 +4,20 @@
 :root {
   --t: 0;
   --n: calc(var(--t) * 100%);
+  /* cloth fades slowly from day to night, but words turn over quickly in the middle, so they can always be read */
+  --f: clamp(0%, calc((var(--t) - .45) * 1000%), 100%);
 
   --ground: color-mix(in oklab, #10163a var(--n), #dfe5ec);
   --hi: color-mix(in oklab, #1b2455 var(--n), #ffffff);
   --lo: color-mix(in oklab, #070a20 var(--n), #b3becb);
   --sheet: color-mix(in oklab, #19214f var(--n), #f6f8fb);
   --sheet-2: color-mix(in oklab, #222c66 var(--n), #ffffff);
-  --ink: color-mix(in oklab, #eef2fd var(--n), #11162e);
-  --ink-2: color-mix(in oklab, #a9b4dc var(--n), #525d75);
+  --ink: color-mix(in oklab, #eef2fd var(--f), #11162e);
+  --ink-2: color-mix(in oklab, #a9b4dc var(--f), #525d75);
   --line: color-mix(in oklab, #3a4685 var(--n), #c3ccd8);
-  --btn: color-mix(in oklab, #eef2fd var(--n), #11162e);
-  --btn-ink: color-mix(in oklab, #11162e var(--n), #f6f8fb);
-  --indigo: color-mix(in oklab, #93a3ff var(--n), #2a3bc4);
+  --btn: color-mix(in oklab, #eef2fd var(--f), #11162e);
+  --btn-ink: color-mix(in oklab, #11162e var(--f), #f6f8fb);
+  --indigo: color-mix(in oklab, #93a3ff var(--f), #2a3bc4);
   --stitch: color-mix(in oklab, #ff9c4f var(--n), #f2853a);
   --on-stitch: #1d1206;
 

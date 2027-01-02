@@ -103,8 +103,8 @@ const EXTRA: Record<string, string> = {
   cocoa: 'brown gold', wine: 'red burgundy maroon party', cream: 'white beige short sleeve', pinstripe: 'cream gold stripes', navy: 'blue dark office',
   'crop-jacket': 'jean jacket indigo blue', 'flare-jean': 'bootcut blue trousers', 'tie-jean': 'mom loose blue trousers', 'denim-dress': 'blue jean gown', 'powder-set': 'two piece lilac blue suit',
   'clay-dress': 'orange red gown work', 'ink-dress': 'black white polka dots gown party', 'rope-dress': 'white beach gown summer', 'lilac-dress': 'purple wedding guest gown party',
-  hoodie: 'white custom print sweatshirt gift', 'cable-knit': 'white cream sweater cold harmattan', 'check-knit': 'yellow plaid sweater', 'ember-knit': 'orange sweater cold', 'sun-set': 'yellow gym sweatpants joggers sport hoodie',
-  'cape-coat': 'black cold travel drama', 'wrap-coat': 'beige camel cold travel', trench: 'green rain raincoat', 'stone-suit': 'beige wedding groom office formal blazer',
+  hoodie: 'white custom print sweatshirt gift', 'cable-knit': 'white cream sweater cold office harmattan', 'check-knit': 'yellow plaid sweater cold office', 'ember-knit': 'orange sweater cold office', 'sun-set': 'yellow gym sweatpants joggers sport hoodie',
+  'cape-coat': 'black cold travel drama', 'wrap-coat': 'beige camel cold office travel', trench: 'green rain raincoat', 'stone-suit': 'beige wedding groom office formal blazer',
   'rose-shirt': 'pink blouse office', 'big-tee': 'brown t-shirt tshirt oversized', 'wide-trouser': 'black pants office',
 }
 /** small talk that says nothing about the clothes */

@@ -8,7 +8,7 @@ import '../styles/hands.css'
 
 /** four folded pairs in the hands, four rows in the list, top to bottom */
 const ROWS = ['denim-dress', 'crop-jacket', 'flare-jean', 'tie-jean'].map(mustPiece)
-const SHORT = ['Shirt dress', 'Cropped jacket', 'Flare jean', 'Tie-waist jean']
+const SHORT = ['Shirt dress', 'Crop jacket', 'Flare jean', 'Tie jean']
 const YEARS = 2
 export const perWear = (price: number, week: number) => price / (week * 52 * YEARS)
 
@@ -35,7 +35,7 @@ export function Hands() {
             <img className="hold__l" src={img('prop/arm-l')} alt="" width={1180} height={1022} loading="lazy" /><img className="hold__r" src={img('prop/arm-r')} alt="" width={1056} height={1156} loading="lazy" />
             <div className="hold__pile" role="img" aria-label="Two hands carrying four folded pieces of denim">
               {[4, 3, 2, 1].map((n) => <img key={n} className="hold__j" data-i={n - 1} data-on={hot === n - 1} data-up={hot !== null && n - 1 < hot} src={img(`prop/jean${n}`)} alt="" width={1097} height={708} loading="lazy" />)}
-              {ROWS.map((p, i) => <a key={p.id} className="hold__hit" data-i={i} href={wear(p.id)} aria-label={`${p.name}, ${naira(p.price)}`} onPointerEnter={() => setHot(i)} onPointerLeave={() => setHot(null)} onFocus={() => setHot(i)} onBlur={() => setHot(null)} />)}
+              {ROWS.map((p, i) => <a key={p.id} className="hold__hit" data-i={i} href={wear(p.id)} tabIndex={-1} aria-hidden="true" onPointerEnter={() => setHot(i)} onPointerLeave={() => setHot(null)} />)}
             </div>
           </div>
           <p className="hold__foot">{hot === null ? 'Folded by hand, carried to your door' : `${ROWS[hot]!.name}, ${naira(ROWS[hot]!.price)}`}</p>
@@ -86,7 +86,7 @@ function Ledger({ hot, setHot }: { hot: number | null; setHot: (i: number | null
       <div ref={box} className="led__box" style={{ height: TALL }} role="group" aria-label={bars ? 'Cost per wear, as bars' : 'Denim prices'}>
         {ROWS.map((p, i) => (
           <a key={p.id} href={wear(p.id)} className="led__i" data-on={hot === i} onPointerEnter={() => setHot(i)} onPointerLeave={() => setHot(null)} onFocus={() => setHot(i)} onBlur={() => setHot(null)} aria-label={`${p.name}, ${naira(p.price)}, ${naira(cost[i]!)} a wear`}>
-            <span className="led__cap num">{naira(cost[i]!)}</span><img src={cardPic(p)} alt="" width={640} height={800} loading="lazy" /><span className="led__meta"><em>{SHORT[i]}</em><b className="num">{naira(p.price)}</b><small className="num">{naira(cost[i]!)} a wear</small></span>
+            <span className="led__cap num">{naira(cost[i]!)}</span><img src={cardPic(p)} alt="" width={640} height={800} loading="lazy" /><span className="led__meta"><em>{SHORT[i]}</em><b className="num">{naira(p.price)}</b><small className="num">{naira(cost[i]!)}<i> a wear</i></small></span>
           </a>))}
         <span className="led__i led__i--mean" aria-hidden="true"><span className="led__cap num">{naira(mean)}</span><i className="led__avg">avg</i><span className="led__meta" /></span>
       </div>

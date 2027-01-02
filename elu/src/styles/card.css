@@ -43,6 +43,6 @@
 .well[data-mode='done'] .well__sizes { translate: 0 -101%; }
 .well[data-mode='size'] .well__go svg:first-child { opacity: 0; rotate: 90deg; scale: .4; }
 .well[data-mode='size'] .well__go svg:last-child { opacity: 1; rotate: 0deg; scale: 1; }
-@container (max-width: 250px) { .well__facts dl div:first-child { display: none; } .well__facts { padding-right: 62px; } .well__go { width: 54px; height: 54px; margin-top: -27px; right: 10px; } }
+@container (max-width: 288px) { .well__facts dl div:first-child { display: none; } .well__facts { padding-right: 62px; } .well__go { width: 54px; height: 54px; margin-top: -27px; right: 10px; } }
 
 .flyer { position: fixed; left: 0; top: 0; z-index: 200; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #fff; pointer-events: none; box-shadow: 0 12px 26px rgb(10 14 40 / .35), inset 0 0 0 2px rgb(255 255 255 / .35); will-change: transform; }

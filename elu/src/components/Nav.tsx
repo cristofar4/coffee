@@ -30,7 +30,7 @@ export function Nav({ onMenu }: { onMenu: () => void }) {
     <header className="nav" data-show={show} data-flat={!home && !down} inert={!show}>
       <a href="#top" className="nav__logo"><Logo size={26} /><span className="sr">Home</span></a>
       <nav aria-label="Main">{LINKS.slice(0, 4).map((l) => <a key={l.href} href={l.href}>{l.name}</a>)}</nav>
-      <div className="nav__end"><Toggle size={40} /><BagButton /><button type="button" className="nav__menu" aria-label="Menu" onClick={onMenu}><Icon name="grid" size={20} /></button></div>
+      <div className="nav__end"><Toggle size={44} /><BagButton /><button type="button" className="nav__menu" aria-label="Menu" onClick={onMenu}><Icon name="grid" size={20} /></button></div>
     </header>
   )
 }

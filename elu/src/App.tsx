@@ -2,8 +2,9 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { Bag } from './components/Bag'
 import { Footer } from './components/Footer'
 import { Menu, Nav } from './components/Nav'
+import { catName, mustPiece } from './data/pieces'
 import { ScrollTrigger, still } from './lib/motion'
-import { parse, useRoute } from './lib/route'
+import { parse, useRoute, type Route } from './lib/route'
 import { Home } from './pages/Home'
 
 const Shop = lazy(() => import('./pages/Shop'))
@@ -11,9 +12,15 @@ const PiecePage = lazy(() => import('./pages/PiecePage'))
 const Checkout = lazy(() => import('./pages/Checkout'))
 const OrderPage = lazy(() => import('./pages/OrderPage'))
 
+const HOME = document.title
+const titleOf = (r: Route) => { const t = r.page === 'piece' ? mustPiece(r.id).name : r.page === 'shop' ? (r.cat ? catName(r.cat) : 'All clothes') : r.page === 'checkout' ? 'Check out' : r.page === 'order' ? 'Your order' : ''; return t ? `${t} | Èlú` : HOME }
+
 export function App() {
   const route = useRoute(); const [menu, setMenu] = useState(false)
   const before = useRef(route.page); const from = before.current; useEffect(() => { before.current = route.page }, [route])
+  // a new page says its name, and the keyboard starts again at the top of it
+  const page = route.page === 'piece' ? route.id : route.page; const was = useRef(page)
+  useEffect(() => { document.title = titleOf(route); if (was.current !== page) { was.current = page; document.getElementById('main')?.focus({ preventScroll: true }) } }, [route, page])
   // #names inside the home page glide; everything else starts at the top
   useEffect(() => {
     setMenu(false)

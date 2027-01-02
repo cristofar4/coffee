@@ -9,8 +9,9 @@ export type Route =
   | { page: 'order' }
 
 /** Everything lives behind plain #names, so the built site works from any folder. */
+const plain = (s: string) => { try { return decodeURIComponent(s) } catch { return '' } }
 export function parse(hash: string): Route {
-  const h = decodeURIComponent(hash.replace(/^#/, ''))
+  const h = plain(hash.replace(/^#/, ''))
   if (h === 'shop') return { page: 'shop' }
   if (h.startsWith('shop-')) { const c = h.slice(5); return CATS.some((x) => x.id === c) ? { page: 'shop', cat: c as Cat } : { page: 'shop' } }
   if (h.startsWith('wear-') && piece(h.slice(5))) return { page: 'piece', id: h.slice(5) }

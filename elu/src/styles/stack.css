@@ -1,6 +1,9 @@
-.stack { position: relative; width: 100%; aspect-ratio: 998 / 824; }
+/* only a picture: it must never catch a press meant for the list under it */
+.stack { position: relative; width: 100%; aspect-ratio: 998 / 824; pointer-events: none; }
 .stack__empty { position: absolute; width: 78%; left: 4%; bottom: 0; translate: 0 0; transition: translate .7s var(--out), opacity .35s; filter: drop-shadow(18px 26px 22px rgb(10 16 44 / .25)); }
 .stack:not([data-n='0']) .stack__empty { translate: -30% 40%; opacity: 0; }
+/* at night a soft lamp behind the hand keeps black cloth from disappearing */
+.stack::before { content: ''; position: absolute; inset: 6% 2% -4%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, #6f80ea calc(var(--n) * .62), transparent), transparent); }
 .stack__full { position: absolute; inset: 0; filter: drop-shadow(16px 26px 20px rgb(10 16 44 / .28)); }
 .stack__layer { position: absolute; inset: 0; isolation: isolate; background: var(--src) center / 100% 100% no-repeat; animation: lay .75s var(--spring) backwards; }
 .stack__layer i { position: absolute; inset: 0; background: var(--c); mix-blend-mode: multiply; -webkit-mask: var(--src) center / 100% 100% no-repeat; mask: var(--src) center / 100% 100% no-repeat; }

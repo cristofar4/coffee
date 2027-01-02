@@ -7,7 +7,7 @@
 /* on a page's first screen the bar is part of the page; it becomes a bar when you scroll */
 .nav { transition: translate .6s var(--out), background .3s, box-shadow .3s; } .nav[data-flat='true'] { background: transparent; box-shadow: 0 1.5px 0 0 color-mix(in oklab, var(--line) 80%, transparent); border-radius: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .nav nav { display: flex; gap: 4px; margin-inline: auto; }
-.nav nav a { padding: 10px 15px; border-radius: 99px; font-weight: 560; font-size: .94rem; transition: background .2s; } .nav nav a:hover { background: color-mix(in oklab, var(--ink) 9%, transparent); }
+.nav__logo { padding: 10px 8px; margin: -10px -8px; } .nav nav a { display: flex; align-items: center; min-height: 44px; padding: 0 15px; border-radius: 99px; font-weight: 560; font-size: .94rem; transition: background .2s; } .nav nav a:hover { background: color-mix(in oklab, var(--ink) 9%, transparent); }
 .nav__end { display: flex; align-items: center; gap: 10px; }
 .nav__menu { display: none; width: 44px; height: 44px; place-items: center; border-radius: 50%; }
 .bagbtn { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 4px 0 17px; border-radius: 99px; font-weight: 600; font-size: .94rem; box-shadow: inset 0 0 0 1.5px var(--line); }

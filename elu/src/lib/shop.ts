@@ -49,7 +49,7 @@ export const stepAt = (o: Pick<Order, 'placedAt'>, now: number) => Math.max(0, M
 
 /* ---------- phone numbers ---------- */
 export function cleanPhone(s: string): string | null {
-  const d = s.replace(/[^\d+]/g, '').replace(/^\+?234/, '0')
+  const d = s.replace(/[^\d+]/g, '').replace(/^\+?2340?/, '0').replace(/^(?=[789][01]\d{8}$)/, '0')
   return /^0[789][01]\d{8}$/.test(d) ? d : null
 }
 
@@ -59,7 +59,7 @@ function read(): Pick<ShopState, 'lines' | 'order'> {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) ?? 'null') as Partial<ShopState> | null
     const ok = (l: Line) => l && piece(l.id) && l.qty > 0
-    return { lines: (raw?.lines ?? []).filter(ok), order: raw?.order && raw.order.lines.every(ok) ? raw.order : null }
+    return { lines: (raw?.lines ?? []).filter(ok), order: raw?.order && raw.order.lines.every(ok) && ZONES.some((z) => z.id === raw.order!.zone) ? raw.order : null }
   } catch { return { lines: [], order: null } }
 }
 let state: ShopState = { ...(typeof localStorage === 'undefined' ? { lines: [], order: null } : read()), open: false, lastAdded: null }

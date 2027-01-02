@@ -6,7 +6,7 @@ import { wear } from '../lib/route'
 import { Icon } from './Icon'
 import '../styles/platform.css'
 
-const CAST = [['agbada', 'agbada'], ['ink-dress', 'ink-dress'], ['royal-2', 'royal'], ['sun-set', 'sun-set'], ['butter', 'butter'], ['her-flare', 'flare-jean'], ['her-wide', 'wide-trouser']].map(([pic, id]) => ({ pic: pic!, p: mustPiece(id!) }))
+const CAST = [['agbada', 'agbada'], ['ink-dress', 'ink-dress'], ['royal-2', 'royal'], ['sun-set', 'sun-set'], ['butter', 'butter'], ['flare', 'flare-jean'], ['wide', 'wide-trouser']].map(([pic, id]) => ({ pic: pic!, p: mustPiece(id!) }))
 const N = CAST.length; const STEP = (Math.PI * 2) / N
 /** the same camera for the cloth-covered disc (CSS 3D) and for the people standing on it (sums below) */
 const TILT = 75; const RAD = (TILT * Math.PI) / 180; const C = Math.cos(RAD); const SN = Math.sin(RAD)
@@ -20,7 +20,8 @@ export function Platform({ want }: { want?: string | undefined }) {
     const o = { a: 0, up: 1 }; let R = 400; let D = 1360; let tween: gsap.core.Tween | null = null; let was = -1
     const proj = (r: number, t: number, h: number) => { const Y = r * Math.cos(t); const z = Y * SN + h * C; const s = D / (D - z); return { x: r * Math.sin(t) * s, y: (Y * C - h * SN) * s, s } }
     const size = () => {
-      const W = el.clientWidth; R = W < 700 ? Math.min(W * 0.62, 330) : Math.min(W * (W < 1000 ? 0.4 : 0.29), el.clientHeight * (W < 1000 ? 0.37 : 0.54), 500); D = R * 3.5
+      const W = el.clientWidth; if (!W || !el.clientHeight) return
+      R = W < 700 ? Math.min(W * 0.62, 330) : Math.min(W * (W < 1000 ? 0.4 : 0.29), el.clientHeight * (W < 1000 ? 0.37 : 0.54), 500); D = R * 3.5
       el.style.setProperty('--R', `${R}px`); el.style.setProperty('--D', `${D}px`); el.style.setProperty('--tall', `${R * 1.02}px`)
       const ring = (h: number, r = R) => Array.from({ length: 73 }, (_, i) => { const q = proj(r, (i / 72) * Math.PI * 2, h); return `${q.x.toFixed(1)} ${q.y.toFixed(1)}` }).join('L')
       const T = R * 0.075; side.setAttribute('d', [0, 0.25, 0.5, 0.75, 1].map((k) => `M${ring(-T * k)}Z`).join('')); foot.setAttribute('d', `M${ring(-T * 1.55, R * 0.93)}Z`); draw()

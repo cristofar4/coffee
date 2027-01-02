@@ -55,7 +55,7 @@ export function Fitting() {
   }, [pick])
 
   const turn = () => { const n = (pose + 1) % look.pics.length; setPose(n); void mirror.current?.wear(src(look.pics[n]!), p.dye, false) }
-  const swap = (who: 'him' | 'her') => { if (look.who === who) return; touched.current = true; let best = -1; let bd = 99; LOOKS.forEach((l, i) => { if (l.who !== who) return; const d = Math.min(mod(i - at), mod(at - i)); if (d < bd) { bd = d; best = i } }); pick(best) }
+  const swap = (rack: typeof look.rack) => { if (look.rack === rack) return; touched.current = true; let best = -1; let bd = 99; LOOKS.forEach((l, i) => { if (l.rack !== rack) return; const d = Math.min(mod(i - at), mod(at - i)); if (d < bd) { bd = d; best = i } }); pick(best) }
 
   const drag = useRef<{ a: number; pos: number; moved: boolean } | null>(null)
   const axis = (e: React.PointerEvent) => (getComputedStyle(wheel.current!).getPropertyValue('--flat').trim() === '1' ? e.clientX : e.clientY)
@@ -69,9 +69,9 @@ export function Fitting() {
         </div>
         <div ref={stage} className="fit__stage" data-busy={busy}>
           <span className="fit__glow" /><span className="fit__pool"><i key={at} /><i key={`${at}b`} /></span>
-          <canvas ref={cv} role="img" aria-label={`${look.who === 'him' ? 'A man' : 'A woman'} wearing the ${p.name}${look.worn ? `, ${look.worn}` : ''}`} />
+          <canvas ref={cv} role="img" aria-label={`A model wearing the ${p.name}${look.worn ? `, ${look.worn}` : ''}`} />
           <div className="fit__tools">
-            <div className="seg" role="group" aria-label="Who is wearing it">{(['him', 'her'] as const).map((w) => <button key={w} type="button" aria-pressed={look.who === w} onClick={() => swap(w)}>{w === 'him' ? 'Him' : 'Her'}</button>)}</div>
+            <div className="seg" role="group" aria-label="Which rail">{(['kaftans', 'casual'] as const).map((w) => <button key={w} type="button" aria-pressed={look.rack === w} onClick={() => swap(w)}>{w === 'kaftans' ? 'Kaftans' : 'Casual'}</button>)}</div>
             {look.pics.length > 1 && <button type="button" className="fit__turn" onClick={turn}><Icon name="turn" size={19} /><span>Move</span></button>}
           </div>
         </div>

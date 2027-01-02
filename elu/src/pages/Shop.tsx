@@ -3,10 +3,12 @@ import { flushSync } from 'react-dom'
 import { Icon } from '../components/Icon'
 import { PieceCard } from '../components/PieceCard'
 import { Platform } from '../components/Platform'
+import { Stack } from '../components/Stack'
 import { CATS, PIECES, SIZES, catName, type Cat } from '../data/pieces'
 import { FASTEST, FLOOR, OPEN, SLOWEST, TOP, UNDER, apply, extras, type Filter, type Sort, type Weight } from '../lib/filter'
 import { naira } from '../lib/money'
 import { still } from '../lib/motion'
+import { parse } from '../lib/route'
 import { seek } from '../lib/seek'
 import '../styles/shop.css'
 
@@ -16,15 +18,18 @@ const TABS: { id: Filter['tab']; name: string }[] = [{ id: 'all', name: 'Everyth
 const WEIGHTS: { id: Weight; name: string }[] = [{ id: 'any', name: 'Any' }, { id: 'light', name: 'Light' }, { id: 'middle', name: 'Medium' }, { id: 'heavy', name: 'Heavy' }]
 const SORTS: { id: Sort; name: string }[] = [{ id: 'new', name: 'New first' }, { id: 'low', name: 'Lowest price' }, { id: 'high', name: 'Highest price' }, { id: 'fast', name: 'Ready soonest' }]
 
-type VT = Document & { startViewTransition?: (f: () => void) => unknown }
+const TRY = ['a wedding', 'something blue', 'rain', 'the gym']
+
+type VT = Document & { startViewTransition?: (f: () => void) => { ready: Promise<void>; finished: Promise<void> } }
 
 export default function Shop({ cat, back }: { cat?: Cat | undefined; back: boolean }) {
-  const [f, setF] = useState<Filter>(() => { const q = seek.take(); if (q) return { ...OPEN, q }; if (back && kept.f && kept.cat === cat) return kept.f; return { ...OPEN, cat: cat ?? 'all' } })
+  const [f, setF] = useState<Filter>(() => { const q = seek.peek(); if (q) return { ...OPEN, q }; if (back && kept.f && kept.cat === cat) return kept.f; return { ...OPEN, cat: cat ?? 'all' } })
   const [more, setMore] = useState(false); const list = useMemo(() => apply(f), [f]); const grid = useRef<HTMLDivElement>(null)
   // cards that stay glide to their new place, the others fade
-  const set = (patch: Partial<Filter>) => { const run = () => setF((old) => ({ ...old, ...patch })); const d = document as VT; if (d.startViewTransition && !still() && !document.hidden) d.startViewTransition(() => flushSync(run)); else run() }
+  const set = (patch: Partial<Filter>) => { const run = () => setF((old) => ({ ...old, ...patch })); const d = document as VT; if (d.startViewTransition && !still() && !document.hidden) { const t = d.startViewTransition(() => flushSync(run)); /* pressing fast cuts the last glide short, and that is fine */ t.ready.catch(() => undefined); t.finished.catch(() => undefined) } else run() }
   useEffect(() => { kept.f = f; kept.cat = cat }, [f, cat])
-  useEffect(() => { if (back && kept.y) window.scrollTo(0, kept.y); else if (f.q) grid.current?.scrollIntoView(); const s = () => { kept.y = window.scrollY }; window.addEventListener('scroll', s, { passive: true }); return () => window.removeEventListener('scroll', s)
+  useEffect(() => seek.clear(), [])
+  useEffect(() => { if (back && kept.y) window.scrollTo(0, kept.y); else if (f.q) grid.current?.scrollIntoView(); const s = () => { if (parse(window.location.hash).page === 'shop') kept.y = window.scrollY }; /* not the jump to the top of the next page */ window.addEventListener('scroll', s, { passive: true }); return () => window.removeEventListener('scroll', s)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const first = useRef(true)
@@ -36,7 +41,7 @@ export default function Shop({ cat, back }: { cat?: Cat | undefined; back: boole
     ...(f.max < TOP ? [[`Up to ${naira(f.max)}`, { max: TOP }] as [string, Partial<Filter>]] : []), ...(f.weight !== 'any' ? [[`${WEIGHTS.find((w) => w.id === f.weight)!.name} cloth`, { weight: 'any' }] as [string, Partial<Filter>]] : []), ...(f.days < SLOWEST ? [[`Within ${f.days} days`, { days: SLOWEST }] as [string, Partial<Filter>]] : []),
   ]
   return (
-    <div className="sh">
+    <div className="sh" onClickCapture={() => { kept.y = window.scrollY }}>
       <section className="sh__panel" aria-labelledby="sh-h">
         <div className="sh__sky" aria-hidden="true" />
         <div className="sh__top">
@@ -67,7 +72,7 @@ export default function Shop({ cat, back }: { cat?: Cat | undefined; back: boole
           <label className="sh__sort"><span className="sr">Sort by</span><select value={f.sort} onChange={(e) => set({ sort: e.target.value as Sort })}>{SORTS.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select><Icon name="chev" size={18} w={2.2} /></label>
         </header>
         {list.length ? <div className="sh__cards">{list.map((p, i) => <div key={p.id} style={{ viewTransitionName: `p-${p.id}` }}><PieceCard p={p} eager={i < 3} /></div>)}</div>
-          : <div className="sh__none"><p className="h-m">Nothing fits all of that.</p><p>Loosen one thing, or start again.</p><button type="button" className="btn btn--plain" onClick={() => set(OPEN)}>Show all clothes</button></div>}
+          : <div className="sh__none"><Stack dyes={[]} /><p className="h-m">Nothing fits all of that.</p><p>Take one thing off the list above, or try one of these.</p><div className="sh__try">{TRY.map((q) => <button key={q} type="button" onClick={() => set({ ...OPEN, q })}>{q}</button>)}</div><button type="button" className="btn btn--plain" onClick={() => set(OPEN)}>Show all clothes</button></div>}
       </section>
     </div>
   )

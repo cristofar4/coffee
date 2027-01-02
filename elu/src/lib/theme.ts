@@ -34,6 +34,13 @@ export const theme = {
     const night = saved ? saved === 'night' : host === 'dark' ? true : host === 'light' ? false : window.matchMedia('(prefers-color-scheme: dark)').matches
     const mode: Mode = night ? 'night' : 'day'
     paint(night ? 1 : 0, { mode, from: mode })
+    // a host page may switch its own theme later: follow it until the visitor has chosen here
+    new MutationObserver(() => {
+      let chosen: string | null = null
+      try { chosen = localStorage.getItem(KEY) } catch { /* fine */ }
+      const host = document.documentElement.dataset.theme
+      if (!chosen && (host === 'dark' || host === 'light')) { tween?.kill(); const m: Mode = host === 'dark' ? 'night' : 'day'; paint(m === 'night' ? 1 : 0, { mode: m, from: m }) }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
   },
   /** while a finger drags the switch */
   drag(t: number) { tween?.kill(); paint(Math.max(0, Math.min(1, t))) },

@@ -23,7 +23,7 @@ export default function OrderPage() {
       <div className="or__in">
         <div className="or__art"><Motif chart={CHART[step]!} size="100%" /></div>
         <div className="or__say" aria-live="polite"><p className="num">{o.id}</p><h1 key={step} className="h-xl">{say[0]}</h1><p className="lead">{say[1]}</p>{over && <p className="or__next"><a href="#talk" className="btn btn--stitch">Say how it fits<span className="disc"><Icon name="ne" size={19} w={2.2} /></span></a><a href="#shop" className="btn btn--line btn--plain">Order something else</a></p>}</div>
-        <div ref={line} className="or__line" role="progressbar" aria-label="Order progress" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={step + 1} aria-valuetext={STEPS[step]}>
+        <div ref={line} className="or__line" data-over={over} role="progressbar" aria-label="Order progress" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={step + 1} aria-valuetext={STEPS[step]}>
           <i className="or__thread" /><svg className="or__needle" viewBox="0 0 92 22" width="74" height="18" aria-hidden="true"><path d="M2 11 74 6.500c8-.500 16 1.500 16 4.500s-8 5-16 4.500L2 11Z" /></svg>
           <ol>{STEPS.map((s, i) => <li key={s} data-on={i <= step} data-now={i === step}><svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true"><circle cx="30" cy="30" r="27" className="or__btn" /><circle cx="30" cy="30" r="20" className="or__dip" /><g className="or__holes"><circle cx="23" cy="23" r="3.600" /><circle cx="37" cy="23" r="3.600" /><circle cx="23" cy="37" r="3.600" /><circle cx="37" cy="37" r="3.600" /></g><path className="or__sew" d="M23 23 37 37M37 23 23 37" pathLength={1} /></svg><span>{s}</span></li>)}</ol>
         </div>

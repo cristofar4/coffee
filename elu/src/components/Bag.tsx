@@ -27,7 +27,7 @@ export function Bag() {
             <ul className="bag__lines">
               {lines.map((l) => { const p = mustPiece(l.id); return (
                 <li key={l.key}>
-                  <a href={wear(p.id)} onClick={() => shop.open(false)} className="bag__pic" style={{ background: l.custom?.dye ?? p.ground }}><img src={img(`card/${p.pics[0]}`)} alt="" width={64} height={80} /></a>
+                  <a href={wear(p.id)} onClick={() => shop.open(false)} className="bag__pic" aria-label={`${p.name}, look closer`} style={{ background: l.custom?.dye ?? p.ground }}><img src={img(`card/${p.pics[0]}`)} alt="" width={64} height={80} /></a>
                   <div className="bag__what"><b>{p.name}</b><span>Size {l.size}{l.custom ? `, ${l.custom.dyeName.toLowerCase()} dye${l.custom.words ? `, “${l.custom.words}”` : ''}` : ''}</span>
                     <div className="qty" role="group" aria-label={`How many of ${p.name}`}>
                       <button type="button" aria-label="One less" onClick={() => shop.qty(l.key, l.qty - 1)}><Icon name="minus" size={16} w={2.4} /></button><span className="num">{l.qty}</span><button type="button" aria-label="One more" onClick={() => shop.qty(l.key, l.qty + 1)}><Icon name="plus" size={16} w={2.4} /></button>

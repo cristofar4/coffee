@@ -44,7 +44,7 @@ export function Talk() {
     })
     tl.fromTo(box, { width: 14, height: 14 }, { width: '100%', height: '100%', duration: 0.7, ease: 'power3.inOut', clearProps: 'width,height' }, 1.75)
     gsap.set(words, { opacity: 0 })
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); tl.play(); setOn(true) } }, { rootMargin: '0px 0px -22% 0px' }); io.observe(el.querySelector('.talk__h')!)
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); tl.play(); setOn(true) } }, { rootMargin: '0px 0px -22% 0px' }); io.observe(el)
     // your own pointer gets a name tag too
     const x = gsap.quickTo(you, 'x', { duration: 0.35, ease: 'power3' }); const y = gsap.quickTo(you, 'y', { duration: 0.35, ease: 'power3' }); let home = { x: 0, y: 0 }; let out = false
     const move = (e: PointerEvent) => { if (e.pointerType !== 'mouse' || tl.progress() < 1) return; if (!out) { const r = you.getBoundingClientRect(); home = { x: r.left + scrollX, y: r.top + scrollY }; out = true; you.dataset.out = 'true' } x(e.clientX + scrollX - home.x + 8); y(e.clientY + scrollY - home.y + 8) }
@@ -113,7 +113,7 @@ function Write({ open, close, post }: { open: boolean; close: () => void; post: 
     <form className="prof__side prof__back" inert={!open} onSubmit={send} onKeyDown={(e) => { if (e.key === 'Escape') close() }} noValidate>
       <header><h3>Your comment</h3><button type="button" className="round" aria-label="Back to profiles" onClick={close}><Icon name="x" /></button></header>
       <label>Name<input ref={box} value={name} maxLength={22} autoComplete="given-name" onChange={(e) => setName(e.target.value)} /></label>
-      <label>What you wore<select value={piece} onChange={(e) => setPiece(e.target.value)}>{PIECES.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
+      <label>What you wore<select value={piece} onChange={(e) => setPiece(e.target.value)}>{PIECES.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select><Icon name="chev" size={18} w={2.2} /></label>
       <label>What happened<textarea ref={say} value={words} maxLength={110} rows={3} onChange={(e) => setWords(e.target.value)} /><em className="num">{110 - words.length}</em></label>
       <p className="prof__bad" role="alert">{bad}</p>
       <button type="submit" className="btn btn--stitch">Post comment<span className="disc"><Icon name="ne" size={19} w={2.2} /></span></button>

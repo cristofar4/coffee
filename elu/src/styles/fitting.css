@@ -21,7 +21,8 @@
 .oc.up span { bottom: auto; top: 11px; }
 .oc[aria-pressed='true'] { box-shadow: 0 0 0 4px var(--sheet-2), 0 0 0 7px var(--stitch), 0 22px 46px rgb(14 20 50 / .28); } .oc:focus-visible { border-radius: 20px; }
 
-@media (max-width: 1080px) {
+/* stacked on phones and upright tablets; a tablet on its side keeps the person and the outfits next to each other */
+@media (max-width: 860px), (max-width: 1080px) and (max-aspect-ratio: 6/5) {
   .fit__in { height: auto; display: flex; flex-direction: column; padding-inline: var(--pad); padding-bottom: 26px; }
   .fit__words { padding-top: 56px; text-align: center; display: grid; justify-items: center; } .fit__words h2 { font-size: clamp(2.35rem, 9.4vw, 4.6rem); margin: 16px 0 12px; }
   .fit__stage { height: min(74svh, 700px); margin-top: 4px; } .fit__stage canvas { height: calc(100% - 70px); margin-bottom: 60px; } .fit__tools { bottom: 8px; } .fit__glow { width: 620px; }
@@ -29,3 +30,4 @@
   .oc { left: 50%; top: 14px; width: 132px; aspect-ratio: .8; transform-origin: 50% 60%; } .oc img { margin-top: 0; height: 100%; object-fit: cover; } .oc span { left: 7px; right: 7px; bottom: 7px; padding: 5px 6px; font-size: .8125rem; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .fit__buy { order: 4; align-self: center; width: 100%; max-width: 480px; padding: 6px 0 0; }
 }
+@media (min-width: 861px) and (max-width: 1080px) and (min-aspect-ratio: 6/5) { .fit__tools { left: 58%; } }
