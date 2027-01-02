@@ -1,0 +1,27 @@
+.tg {
+  --u: calc(var(--k) * 1px); --p: 1; --s: .5; --mid: 0;
+  --lit: color-mix(in oklab, color-mix(in oklab, #5f70ff var(--n), #ffab1a), #fff calc(var(--mid) * 55%));
+  --core: color-mix(in oklab, color-mix(in oklab, #d5dbff var(--n), #ffe79a), #fff calc(var(--mid) * 60%));
+  position: relative; display: block; flex: none; width: calc(163 * var(--u)); height: calc(84 * var(--u)); border-radius: calc(29 * var(--u)); touch-action: pan-y; cursor: grab;
+}
+.tg:active { cursor: grabbing; }
+.tg__well {
+  position: absolute; inset: 0; border-radius: inherit; background: color-mix(in oklab, #060818 var(--n), #dcdfe3);
+  box-shadow: inset 0 calc(4 * var(--u)) calc(9 * var(--u)) color-mix(in oklab, #000 calc(var(--n) * .9), rgb(70 80 100 / .42)), inset 0 calc(-1 * var(--u)) calc(2 * var(--u)) rgb(255 255 255 / .25), 0 calc(1.5 * var(--u)) 0 color-mix(in oklab, rgb(255 255 255 / .1) var(--n), rgb(255 255 255 / .9));
+}
+.tg__thumb {
+  position: absolute; top: calc(4 * var(--u)); height: calc(76 * var(--u)); width: calc((76 + 13 * var(--mid)) * var(--u));
+  left: calc((4 + (163 - 84) * var(--p) - 6.5 * var(--mid)) * var(--u)); border-radius: calc(21 * var(--u));
+}
+.tg__face {
+  position: absolute; inset: 0; border-radius: inherit; display: grid; place-items: center; overflow: hidden;
+  background:
+    radial-gradient(circle at var(--gx) var(--gy), color-mix(in oklab, var(--lit) 78%, transparent), transparent 62%),
+    linear-gradient(color-mix(in oklab, #474b5c var(--n), #fbfbfa), color-mix(in oklab, #22253a var(--n), #ebebe9));
+  box-shadow: 0 calc(5 * var(--u)) calc(11 * var(--u)) rgb(10 14 34 / .28), inset 0 calc(1.2 * var(--u)) calc(1 * var(--u)) color-mix(in oklab, rgb(255 255 255 / .28) var(--n), #fff);
+}
+.tg__halo { position: absolute; left: calc(50% + (var(--gx) - 50%) * .8); top: calc(50% + (var(--gy) - 50%) * .8); width: calc(150 * var(--u)); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in oklab, var(--lit) 58%, transparent), color-mix(in oklab, var(--lit) 20%, transparent) 55%, transparent); pointer-events: none; }
+.tg__rim { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.tg__rim path { fill: none; stroke-dasharray: .36 .64; stroke-dashoffset: calc(.18 - var(--s)); stroke-linecap: round; }
+.tg__soft { stroke: var(--lit); stroke-width: 8; opacity: .55; filter: blur(calc(2.4 * var(--u))); }
+.tg__core { stroke: var(--core); stroke-width: 3.2; filter: drop-shadow(0 0 calc(3 * var(--u)) var(--lit)) drop-shadow(0 0 calc(9 * var(--u)) var(--lit)); }

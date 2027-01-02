@@ -1,0 +1,96 @@
+/* One number runs the whole shop: 0 is undyed cotton, 1 is indigo. */
+@property --t { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+:root {
+  --t: 0;
+  --n: calc(var(--t) * 100%);
+
+  --ground: color-mix(in oklab, #10163a var(--n), #dfe5ec);
+  --hi: color-mix(in oklab, #1b2455 var(--n), #ffffff);
+  --lo: color-mix(in oklab, #070a20 var(--n), #b3becb);
+  --sheet: color-mix(in oklab, #19214f var(--n), #f6f8fb);
+  --sheet-2: color-mix(in oklab, #222c66 var(--n), #ffffff);
+  --ink: color-mix(in oklab, #eef2fd var(--n), #11162e);
+  --ink-2: color-mix(in oklab, #a9b4dc var(--n), #525d75);
+  --line: color-mix(in oklab, #3a4685 var(--n), #c3ccd8);
+  --btn: color-mix(in oklab, #eef2fd var(--n), #11162e);
+  --btn-ink: color-mix(in oklab, #11162e var(--n), #f6f8fb);
+  --indigo: color-mix(in oklab, #93a3ff var(--n), #2a3bc4);
+  --stitch: color-mix(in oklab, #ff9c4f var(--n), #f2853a);
+  --on-stitch: #1d1206;
+
+  --pad: clamp(16px, 3.4vw, 56px);
+  --gap: clamp(10px, 1.1vw, 16px);
+  --r: 28px;
+  --r2: 20px;
+  --font: 'Anybody Variable', 'Arial Narrow', system-ui, sans-serif;
+  --out: cubic-bezier(.2, .8, .2, 1);
+  --spring: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017 19.4%, 1.067 22.4%, 1.089 25.8%, 1.073 31.4%, 1.011 41.8%, .995 50%, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; scroll-padding-top: 84px; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.5; font-weight: 420; font-stretch: 100%; -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+h1, h2, h3, p, dl, dd, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, svg, canvas { display: block; }
+img { max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; font-stretch: inherit; color: inherit; letter-spacing: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--stitch); outline-offset: 3px; border-radius: 8px; }
+::selection { background: var(--stitch); color: var(--on-stitch); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* type: letters are taken in and let out, like cloth */
+.h-xl { font-size: clamp(2.5rem, 6.2vw, 5.6rem); line-height: .98; font-weight: 520; font-stretch: 112%; letter-spacing: -.025em; text-wrap: balance; }
+.h-l { font-size: clamp(2rem, 4.2vw, 3.7rem); line-height: 1.02; font-weight: 540; font-stretch: 112%; letter-spacing: -.022em; text-wrap: balance; }
+.h-m { font-size: clamp(1.35rem, 2.1vw, 1.8rem); line-height: 1.12; font-weight: 560; font-stretch: 108%; letter-spacing: -.01em; }
+.lead { font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.5; color: var(--ink-2); max-width: 46ch; text-wrap: pretty; }
+.small { font-size: .875rem; color: var(--ink-2); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 52px; padding: 7px 7px 7px 22px; border-radius: 99px;
+  background: var(--btn); color: var(--btn-ink); font-weight: 600; font-size: .95rem; white-space: nowrap; transition: scale .2s var(--out), background .2s;
+}
+.btn .disc { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--btn-ink); color: var(--btn); overflow: hidden; flex: none; }
+.btn .disc svg { transition: translate .35s var(--out); }
+.btn:hover .disc svg { animation: pass .45s var(--out); }
+.btn:active { scale: .97; }
+.btn--stitch { background: var(--stitch); color: var(--on-stitch); }
+.btn--stitch .disc { background: color-mix(in oklab, var(--on-stitch) 22%, var(--stitch)); color: #fff; }
+.btn--sheet { background: var(--sheet-2); color: var(--ink); }
+.btn--sheet .disc { background: var(--btn); color: var(--btn-ink); }
+.btn--plain { padding: 7px 22px; justify-content: center; }
+.btn--line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+@keyframes pass { 49% { translate: 120% -120%; } 50% { translate: -120% 120%; } }
+
+.pill { display: inline-flex; align-items: center; gap: 8px; min-height: 30px; padding: 4px 13px; border-radius: 99px; font-size: .84rem; font-weight: 560; box-shadow: inset 0 0 0 1.5px currentColor; white-space: nowrap; }
+.pill--on { background: var(--stitch); color: var(--on-stitch); box-shadow: none; }
+
+.wrap { padding-inline: var(--pad); max-width: 1680px; margin-inline: auto; }
+.sec { position: relative; padding-block: clamp(72px, 10vw, 148px); }
+.sec-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: clamp(24px, 3.4vw, 48px); }
+
+/* a corner cut out of a card, with a round button sitting in the gap */
+.notch { position: absolute; background: var(--nb, var(--ground)); z-index: 2; }
+.notch::before, .notch::after { content: ''; position: absolute; width: 22px; height: 22px; }
+.notch--tr { top: -1px; right: -1px; padding: 0 0 9px 9px; border-bottom-left-radius: 32px; }
+.notch--tr::before { top: 0; left: -22px; background: radial-gradient(circle at 0 100%, transparent 21.5px, var(--nb, var(--ground)) 22px); }
+.notch--tr::after { right: 0; bottom: -22px; background: radial-gradient(circle at 0 100%, transparent 21.5px, var(--nb, var(--ground)) 22px); }
+.notch--bl { bottom: -1px; left: -1px; padding: 10px 18px 4px 4px; border-top-right-radius: 22px; }
+.notch--bl::before { left: 0; top: -22px; background: radial-gradient(circle at 100% 0, transparent 21.5px, var(--nb, var(--ground)) 22px); }
+.notch--bl::after { right: -22px; bottom: 0; background: radial-gradient(circle at 100% 0, transparent 21.5px, var(--nb, var(--ground)) 22px); }
+.round { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--btn); color: var(--btn-ink); flex: none; transition: scale .2s var(--out); }
+.round:active { scale: .92; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+.skip { position: fixed; left: 12px; top: -80px; z-index: 300; background: var(--btn); color: var(--btn-ink); padding: 12px 18px; border-radius: 99px; font-weight: 600; } .skip:focus { top: 12px; }
+main:focus { outline: none; }
+.wait { min-height: 100svh; }
